@@ -101,7 +101,10 @@ func TestIntegration_ApplyIsAllowedAgainAfterTheCycleEnds(t *testing.T) {
 	if !fw.Accept() {
 		t.Fatal("Accept found no open window")
 	}
-	waitForAcceptanceCleared(t, fw)
+	// The cycle ends when its goroutine releases the slot, which is after the
+	// status has left "pending". Waiting for the status alone asked for the
+	// second apply in that gap, and CI failed about one run in forty.
+	waitForApplySlotFree(t, fw)
 
 	if resp := d.dispatch(shared.Command{Type: shared.CmdApplyRules}); !resp.Success {
 		t.Errorf("APPLY after a completed cycle was refused: %s — the slot was never released", resp.Error)
@@ -121,6 +124,22 @@ func waitForAcceptance(t *testing.T, fw *Firewall, want shared.AcceptanceStatus)
 		time.Sleep(20 * time.Millisecond)
 	}
 	t.Fatalf("acceptance never reached %q (still %q)", want, fw.acceptance.Status())
+}
+
+// waitForApplySlotFree waits until no cycle holds the apply slot.
+func waitForApplySlotFree(t *testing.T, fw *Firewall) {
+	t.Helper()
+	deadline := time.Now().Add(5 * time.Second)
+	for time.Now().Before(deadline) {
+		fw.applyMu.Lock()
+		busy := fw.applying
+		fw.applyMu.Unlock()
+		if !busy {
+			return
+		}
+		time.Sleep(20 * time.Millisecond)
+	}
+	t.Fatalf("the apply slot was never released")
 }
 
 // After a cycle ends the status returns to idle (Reset) or settles on a terminal
