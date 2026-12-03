@@ -298,6 +298,8 @@ func limiterKey(ip string) string {
 }
 
 // loginClock is the limiter's clock, so a test can walk it through ten minutes.
+// A test changes it, and whatever it returns, only while holding loginLimiter.mu:
+// the sweeper goroutine reads it from outside the test.
 var loginClock = time.Now
 
 type rateBucket struct {
@@ -333,7 +335,13 @@ func LoginRateLimit(resolve func(*http.Request) (string, bool),
 			ticker := time.NewTicker(time.Minute)
 			defer ticker.Stop()
 			for range ticker.C {
-				sweepLoginBuckets(loginClock())
+				// Read under the lock a test swaps the clock under: this goroutine
+				// outlives every test, and a bare read was a data race whenever the
+				// ticker fired mid-test.
+				loginLimiter.mu.Lock()
+				now := loginClock()
+				loginLimiter.mu.Unlock()
+				sweepLoginBuckets(now)
 			}
 		}()
 	})
