@@ -216,8 +216,11 @@ func TestLoginVerify_TheSixteenthCodeAttemptDoesNotGetThrough(t *testing.T) {
 
 	resetLoginLimiter()
 	now := time.Unix(1_800_000_000, 0)
-	loginClock = func() time.Time { return now }
-	t.Cleanup(func() { loginClock = time.Now; resetLoginLimiter() })
+	// The process-wide sweeper calls the clock too, so the clock and now are only
+	// written under its lock.
+	locked := func(f func()) { loginLimiter.mu.Lock(); defer loginLimiter.mu.Unlock(); f() }
+	locked(func() { loginClock = func() time.Time { return now } })
+	t.Cleanup(func() { locked(func() { loginClock = time.Now }); resetLoginLimiter() })
 
 	const addr = "203.0.113.200:44444"
 	post := func(path, body string, cookies ...*http.Cookie) *httptest.ResponseRecorder {
@@ -235,7 +238,10 @@ func TestLoginVerify_TheSixteenthCodeAttemptDoesNotGetThrough(t *testing.T) {
 	// A password round every 30 seconds for half an hour; each one let through
 	// spends its three code attempts.
 	var granted []time.Time
-	for step := 0; step < 60; step, now = step+1, now.Add(30*time.Second) {
+	for step := 0; step < 60; step++ {
+		if step > 0 {
+			locked(func() { now = now.Add(30 * time.Second) })
+		}
 		login := post("/login", "username=admin&password=testpassword123%21")
 		if login.Code == http.StatusTooManyRequests {
 			continue
