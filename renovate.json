@@ -7,7 +7,7 @@
   ],
   "timezone": "Europe/Berlin",
   "schedule": ["after 2am and before 5am"],
-  "prConcurrentLimit": 10,
+  "prConcurrentLimit": 20,
   "prHourlyLimit": 4,
   "labels": ["renovate", "dependencies"],
   "reviewers": ["jp1337"],
