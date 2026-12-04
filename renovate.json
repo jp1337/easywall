@@ -192,9 +192,10 @@
   },
 
   "lockFileMaintenance": {
-    "description": "The only way a transitive npm dependency moves. vulnerabilityAlerts raises a pull request only for a dependency Renovate extracted from package.json; an advisory against something mermaid pulls in (lodash-es in #183, dompurify in GHSA-hrxw-jjj6-2g2j) produced a Dependabot alert and no pull request, and the lock file held the vulnerable version until someone noticed. Weekly, in Renovate's default window. Not auto-merged, like every minor update here.",
+    "description": "The only way a transitive npm dependency moves. vulnerabilityAlerts raises a pull request only for a dependency Renovate extracted from package.json; an advisory against something mermaid pulls in (lodash-es in #183, dompurify in GHSA-hrxw-jjj6-2g2j) produced a Dependabot alert and no pull request, and the lock file held the vulnerable version until someone noticed. Weekly, in Renovate's default window. Auto-merged once CI is green, unlike every other minor update here, for one reason only: no npm package reaches a shipped artefact. The container, the .deb and the release binaries are built without npm, htmx.min.js and the flags are vendored copies whose job diffs them against node_modules, and the diagrams are committed SVGs. If npm ever enters a release path, this goes back to false.",
     "enabled": true,
-    "automerge": false,
-    "labels": ["renovate", "dependencies", "needs-review"]
+    "automerge": true,
+    "automergeType": "pr",
+    "labels": ["renovate", "dependencies", "automerge"]
   }
 }
