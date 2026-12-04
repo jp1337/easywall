@@ -189,5 +189,12 @@
     "schedule": ["at any time"],
     "labels": ["renovate", "security"],
     "semanticCommitType": "fix"
+  },
+
+  "lockFileMaintenance": {
+    "description": "The only way a transitive npm dependency moves. vulnerabilityAlerts raises a pull request only for a dependency Renovate extracted from package.json; an advisory against something mermaid pulls in (lodash-es in #183, dompurify in GHSA-hrxw-jjj6-2g2j) produced a Dependabot alert and no pull request, and the lock file held the vulnerable version until someone noticed. Weekly, in Renovate's default window. Not auto-merged, like every minor update here.",
+    "enabled": true,
+    "automerge": false,
+    "labels": ["renovate", "dependencies", "needs-review"]
   }
 }
