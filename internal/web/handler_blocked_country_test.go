@@ -247,7 +247,7 @@ func TestStageACountryFromALogRow(t *testing.T) {
 	s, got, fc := stageCore(t, shared.Rules{TCP: open19999.TCP, Feeds: []string{"dshield", "country-aq"}})
 	// The first fetch starts at once, as the card's does. The core already
 	// holds a copy here, so it asks GET_FEEDS and fetches nothing.
-	s.feeds = newFeedRunner(s.client, s.feedStore)
+	withFeedRunner(t, s)
 	fc.SetResponse(shared.CmdGetFeeds, successResp(shared.GetFeedsResult{Feeds: []shared.FeedStatus{{ID: "country-de", Stored: true}}}))
 	var asked atomic.Int32
 	fc.OnCommand(shared.CmdGetFeeds, func(shared.Command) { asked.Add(1) })

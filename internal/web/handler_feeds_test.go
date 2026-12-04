@@ -138,7 +138,7 @@ func TestSavingTheFeedsFetchesOnlyTheNewOnes(t *testing.T) {
 		all = append(all, shared.FeedStatus{ID: f.ID, Stored: true})
 	}
 	s, fc, got := feedsCore(t, shared.RulesState{Staged: shared.Rules{Feeds: []string{"dshield"}}}, all)
-	s.feeds = newFeedRunner(s.client, s.feedStore)
+	withFeedRunner(t, s)
 	var asked atomic.Int32
 	fc.OnCommand(shared.CmdGetFeeds, func(shared.Command) { asked.Add(1) })
 
@@ -162,7 +162,7 @@ func TestAnImportFetchesTheFeedsItSwitchesOn(t *testing.T) {
 		all = append(all, shared.FeedStatus{ID: f.ID, Stored: true})
 	}
 	s, fc, _ := feedsCore(t, shared.RulesState{Staged: shared.Rules{Feeds: []string{"dshield"}}}, all)
-	s.feeds = newFeedRunner(s.client, s.feedStore)
+	withFeedRunner(t, s)
 	fc.SetResponse(shared.CmdImportRules, shared.Response{Success: true})
 	var asked atomic.Int32
 	fc.OnCommand(shared.CmdGetFeeds, func(shared.Command) { asked.Add(1) })
