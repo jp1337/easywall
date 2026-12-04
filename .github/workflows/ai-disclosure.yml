@@ -5,7 +5,10 @@ name: AI disclosure
 # write token, so nothing from the fork is checked out or run: the text is only
 # read from an environment variable and matched. A here-string, not a pipe —
 # TestNoWorkflowPipesIntoAReaderThatStopsEarly.
-on:
+# GitHub blocks pull_request_target in public repositories since 2026-12-02 (startup_failure)
+# unless an Actions policy allows it: Settings → Actions → Policies, "AI disclosure may use
+# pull_request_target", scoped to this file, allowing exactly the two events below.
+on: # zizmor: ignore[dangerous-triggers] — safe as above; internal/shared/ai_disclosure_test.go pins it
   issues:
     types: [opened, edited]
   pull_request_target:
@@ -16,6 +19,7 @@ permissions: {}
 jobs:
   label:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     permissions:
       issues: write
       pull-requests: write
