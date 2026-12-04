@@ -25,7 +25,7 @@ podman run --rm \
   -v "$PWD/docs:/srv:Z" \
   -v easywall-docs-gems:/usr/local/bundle \
   -w /srv \
-  docker.io/library/ruby:4.0.9 \
+  docker.io/library/ruby:4.0.10 \
   sh -c 'bundle install --quiet && JEKYLL_ENV=production bundle exec jekyll build'
 
 # The exact version .github/actions/build-search-index pins, with the exact same
