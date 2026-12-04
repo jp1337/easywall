@@ -37,6 +37,26 @@ func waitUntil(t *testing.T, within time.Duration, cond func() bool) {
 	t.Fatalf("condition did not hold within %v", within)
 }
 
+// withFeedRunner gives s a feed runner and, before t's TempDir is removed,
+// waits for every fetch it started. A first fetch runs on its own goroutine
+// and still writes feed_fetch.json after the core was asked (the store's first
+// load draws the offset and saves it); a cleanup racing that write fails with
+// "directory not empty" (TestStageACountryFromALogRow, CI, 2026-12-04).
+// Registered after newTestServer's TempDir, so it runs first. A test must have
+// seen the fetch start (the core asked) for the wait to cover it.
+func withFeedRunner(t *testing.T, s *Server) {
+	t.Helper()
+	r := newFeedRunner(s.client, s.feedStore)
+	s.feeds = r
+	t.Cleanup(func() {
+		waitUntil(t, 2*time.Second, func() bool {
+			r.mu.Lock()
+			defer r.mu.Unlock()
+			return len(r.inflight) == 0
+		})
+	})
+}
+
 // fakeCore is a minimal Unix socket server that returns canned responses.
 type fakeCore struct {
 	socketPath  string

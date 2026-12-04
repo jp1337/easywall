@@ -89,7 +89,7 @@ func TestSavingTheFeedsCardKeepsTheCountries(t *testing.T) {
 func TestAddingACountryFetchesItAndRemovingDoesNot(t *testing.T) {
 	s, fc, _ := feedsCore(t, shared.RulesState{Staged: shared.Rules{Feeds: []string{"country-cn"}}},
 		[]shared.FeedStatus{{ID: "country-de", Stored: true}, {ID: "country-cn", Stored: true}})
-	s.feeds = newFeedRunner(s.client, s.feedStore)
+	withFeedRunner(t, s)
 	var asked atomic.Int32
 	fc.OnCommand(shared.CmdGetFeeds, func(shared.Command) { asked.Add(1) })
 
@@ -101,14 +101,6 @@ func TestAddingACountryFetchesItAndRemovingDoesNot(t *testing.T) {
 	}
 	doAuthFormRequest(t, s, "/blocklist/countries", "add=country-de")
 	waitUntil(t, 2*time.Second, func() bool { return asked.Load() >= 1 })
-	// The fetch runs on its own goroutine and still writes feed_fetch.json
-	// after the core was asked; let it finish, or TempDir's cleanup races it
-	// ("directory not empty").
-	waitUntil(t, 2*time.Second, func() bool {
-		s.feeds.mu.Lock()
-		defer s.feeds.mu.Unlock()
-		return len(s.feeds.inflight) == 0
-	})
 }
 
 // Spec D7: a country's name is CLDR's, in the page's language.

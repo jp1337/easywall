@@ -711,7 +711,7 @@ func TestSavingAnOwnFeed(t *testing.T) {
 	}
 
 	// A held update belongs to the old list and goes with it.
-	s.feeds = newFeedRunner(s.client, s.feedStore)
+	withFeedRunner(t, s)
 	s.feeds.pending["own-1"] = pendingFeedUpdate{payload: shared.UpdateFeedPayload{ID: "own-1"}}
 	if err := s.saveOwnFeed(1, OwnFeed{Name: "Renamed", URL: "https://example.org/third.txt", User: "u"}); err != nil {
 		t.Fatal(err)
@@ -792,7 +792,7 @@ func TestSavingAnOwnFeedTreatsSchemeAndPortAsAnotherServer(t *testing.T) {
 // next fetch hands the stored credential to that host over Basic auth.
 func TestSavingAnOwnFeedRefusesAnEmptyPasswordWithAChangedHost(t *testing.T) {
 	s := newTestServer(t, newFakeCore(t))
-	s.feeds = newFeedRunner(s.client, s.feedStore)
+	withFeedRunner(t, s)
 	defer func() { s.feeds = nil }()
 	good := OwnFeed{Name: "CrowdSec", URL: "https://admin.api.crowdsec.net/v1/integrations/abc/content", User: "u", Password: "SECRET"}
 	if err := s.saveOwnFeed(1, good); err != nil {
