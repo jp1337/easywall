@@ -21,7 +21,7 @@ RUN CGO_ENABLED=0 GOOS=linux go build \
       -o /out/easywall-web ./cmd/easywall-web
 
 # ── Stage 2: Runtime ─────────────────────────────────────────────────────────
-FROM alpine:3.24
+FROM alpine:3.25
 
 # Provenance, set here rather than in one of the workflows, because there are
 # three build paths — GoReleaser for a release, publish-edge for :edge, and a
