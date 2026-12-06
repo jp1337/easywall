@@ -1,0 +1,3738 @@
+[
+  {
+    "id": "nav_dashboard",
+    "translation": "仪表盘"
+  },
+  {
+    "id": "nav_ports",
+    "translation": "端口"
+  },
+  {
+    "id": "nav_blocklist",
+    "translation": "屏蔽名单"
+  },
+  {
+    "id": "nav_allowlist",
+    "translation": "允许名单"
+  },
+  {
+    "id": "nav_forwarding",
+    "translation": "端口转发"
+  },
+  {
+    "id": "nav_custom",
+    "translation": "自定义规则"
+  },
+  {
+    "id": "nav_options",
+    "translation": "选项"
+  },
+  {
+    "id": "nav_settings",
+    "translation": "网络设置"
+  },
+  {
+    "id": "nav_password",
+    "translation": "密码"
+  },
+  {
+    "id": "nav_system",
+    "translation": "系统"
+  },
+  {
+    "id": "nav_notify",
+    "translation": "通知"
+  },
+  {
+    "id": "nav_log",
+    "translation": "审计日志"
+  },
+  {
+    "id": "nav_apply",
+    "translation": "应用规则"
+  },
+  {
+    "id": "nav_logout",
+    "translation": "退出登录"
+  },
+  {
+    "id": "nav_light_mode",
+    "translation": "浅色模式"
+  },
+  {
+    "id": "nav_group_rules",
+    "translation": "规则"
+  },
+  {
+    "id": "nav_group_activity",
+    "translation": "活动"
+  },
+  {
+    "id": "nav_group_system",
+    "translation": "系统"
+  },
+  {
+    "id": "login_title",
+    "translation": "登录"
+  },
+  {
+    "id": "login_username",
+    "translation": "用户名"
+  },
+  {
+    "id": "login_password",
+    "translation": "密码"
+  },
+  {
+    "id": "login_submit",
+    "translation": "登录"
+  },
+  {
+    "id": "login_demo_notice",
+    "translation": "这里连接不到真实防火墙，因此无需密码。服务器重启后状态会重置。"
+  },
+  {
+    "id": "login_demo_enter",
+    "translation": "进入演示"
+  },
+  {
+    "id": "verify_title",
+    "translation": "二次验证"
+  },
+  {
+    "id": "passkey_login_button",
+    "translation": "使用通行密钥"
+  },
+  {
+    "id": "verify_prompt",
+    "translation": "输入身份验证器应用中的验证码，或恢复码"
+  },
+  {
+    "id": "verify_submit",
+    "translation": "继续"
+  },
+  {
+    "id": "verify_cancel",
+    "translation": "取消并重新登录"
+  },
+  {
+    "id": "verify_failed",
+    "translation": "该验证码或恢复码无效。"
+  },
+  {
+    "id": "login_again",
+    "translation": "请重新登录。"
+  },
+  {
+    "id": "recovery_left",
+    "translation": "恢复码已使用。还剩 {{.N}} 个——请到“密码”页面生成新的。"
+  },
+  {
+    "id": "recovery_not_consumed",
+    "translation": "恢复码已接受，但无法将其标记为已使用，因此它仍然有效。请检查磁盘，并到“密码”页面生成新的恢复码。"
+  },
+  {
+    "id": "legal_notice",
+    "translation": "法律声明"
+  },
+  {
+    "id": "legal_privacy",
+    "translation": "隐私"
+  },
+  {
+    "id": "demo_label",
+    "translation": "演示"
+  },
+  {
+    "id": "demo_notice",
+    "translation": "不会触达真实防火墙；状态会定期重置。"
+  },
+  {
+    "id": "demo_readonly",
+    "translation": "这是演示模式——表单可用，但更改不会被保存。"
+  },
+  {
+    "id": "panic_banner_title",
+    "translation": "紧急模式：本机防火墙已停止过滤"
+  },
+  {
+    "id": "panic_banner_body",
+    "translation": "防火墙已从控制台关闭，并且在重启后仍保持关闭。在本机运行以下命令以恢复规则："
+  },
+  {
+    "id": "apply_chip_unconfirmed",
+    "translation": "未确认"
+  },
+  {
+    "id": "apply_chip_confirmed",
+    "translation": "已确认"
+  },
+  {
+    "id": "apply_chip_rolled_back",
+    "translation": "已回滚"
+  },
+  {
+    "id": "firstrun_title",
+    "translation": "欢迎使用 easywall"
+  },
+  {
+    "id": "firstrun_subtitle",
+    "translation": "设置您的账户，以及本机的初始状态"
+  },
+  {
+    "id": "firstrun_username",
+    "translation": "用户名"
+  },
+  {
+    "id": "firstrun_password",
+    "translation": "密码"
+  },
+  {
+    "id": "firstrun_confirm",
+    "translation": "确认密码"
+  },
+  {
+    "id": "firstrun_submit",
+    "translation": "完成设置"
+  },
+  {
+    "id": "firstrun_password_hint",
+    "translation": "至少 12 个字符，须包含数字和符号"
+  },
+  {
+    "id": "firstrun_account_title",
+    "translation": "您的账户"
+  },
+  {
+    "id": "firstrun_account_desc",
+    "translation": "只有一个账户。无法通过邮件找回——密码丢失需要本服务器的 shell 权限。"
+  },
+  {
+    "id": "firstrun_choices_title",
+    "translation": "初始选项"
+  },
+  {
+    "id": "firstrun_choices_desc",
+    "translation": "仅暂存，不会立即应用。检查并应用后，防火墙才会发生变化；如果应用后没有确认，更改将自动撤销。"
+  },
+  {
+    "id": "firstrun_ssh_port",
+    "translation": "SSH 端口"
+  },
+  {
+    "id": "firstrun_ssh_port_help",
+    "translation": "这项配置一旦填写错误，就可能导致您无法访问这台机器。该端口会被暂存为开放端口，并启用暴力破解防护。"
+  },
+  {
+    "id": "firstrun_ssh_port_invalid",
+    "translation": "这不是端口号。请使用 1 到 65535。"
+  },
+  {
+    "id": "firstrun_web_port",
+    "translation": "端口 {{.Port}} 保持开放"
+  },
+  {
+    "id": "firstrun_web_port_desc",
+    "translation": "本界面所在端口。它与其他规则一起被暂存——因为防火墙会丢弃一切未明确允许的内容，包括您正在阅读的这个页面。"
+  },
+  {
+    "id": "firstrun_open_web",
+    "translation": "同时开放 80 和 443"
+  },
+  {
+    "id": "firstrun_open_web_desc",
+    "translation": "适用于提供网站服务的主机。之后可以在端口页面更改。"
+  },
+  {
+    "id": "firstrun_ipv6",
+    "translation": "IPv6"
+  },
+  {
+    "id": "firstrun_telemetry",
+    "translation": "计入安装量统计"
+  },
+  {
+    "id": "firstrun_telemetry_desc",
+    "translation": "默认关闭，需手动开启。每天发送一次随机标识符和版本号——足以了解关键修复是否覆盖到所有人，而不涉及您的身份信息。可随时在“系统”页面更改。"
+  },
+  {
+    "id": "firstrun_totp_help",
+    "translation": "只有设置好二次验证后，账户才会创建。您需要使用手机上的身份验证器应用。"
+  },
+  {
+    "id": "firstrun_totp_code_wrong",
+    "translation": "该验证码无效。请核对上方的服务器时间后重试。"
+  },
+  {
+    "id": "firstrun_totp_recover_title",
+    "translation": "如果验证码始终不匹配"
+  },
+  {
+    "id": "firstrun_totp_recover_help",
+    "translation": "验证码不匹配几乎总是因为本机时钟不准，而不是输错了数字。您可以借助八个恢复码完成设置。用一个恢复码登录，校正时钟后，上面已配对的身份验证器就会开始工作——两种方式保存的是同一个密钥。"
+  },
+  {
+    "id": "firstrun_totp_recover_ack",
+    "translation": "我已知晓验证码无法通过验证，希望改用恢复码完成设置。"
+  },
+  {
+    "id": "firstrun_totp_recover_submit",
+    "translation": "用恢复码完成设置"
+  },
+  {
+    "id": "firstrun_totp_done",
+    "translation": "继续登录"
+  },
+  {
+    "id": "firstrun_done",
+    "translation": "账户已创建，您的选择已暂存。登录后请检查这些设置，然后应用。"
+  },
+  {
+    "id": "firstrun_done_choices_failed",
+    "translation": "账户已创建，二次验证已设置。恢复码如下，仅显示一次。初始选项未能暂存——核心服务没有响应。请登录后自行设置。"
+  },
+  {
+    "id": "firstrun_notice",
+    "translation": "这是唯一的账户。重置丢失的密码需要本服务器的 shell 权限。"
+  },
+  {
+    "id": "firstrun_token_label",
+    "translation": "设置令牌"
+  },
+  {
+    "id": "firstrun_token_help",
+    "translation": "用于证明您能读取本服务器的日志——easywall 启动时已将其打印到日志。Docker：`docker compose logs easywall | grep 'setup token' | tail -1` · Debian：`sudo journalctl -u easywall-web -g 'setup token' | tail -1`。重启后会打印新的令牌。"
+  },
+  {
+    "id": "firstrun_token_wrong",
+    "translation": "设置令牌不匹配。请从日志中重新复制——重启后只有最新的令牌有效。"
+  },
+  {
+    "id": "dashboard_title",
+    "translation": "仪表盘"
+  },
+  {
+    "id": "dashboard_unknown_bridge",
+    "translation": "Docker 网络 {{.Iface}}（{{.CIDRs}}）存在，但不在当前生效的规则中。应用规则以将其纳入。"
+  },
+  {
+    "id": "dashboard_active",
+    "translation": "运行中"
+  },
+  {
+    "id": "dashboard_pending",
+    "translation": "待处理更改"
+  },
+  {
+    "id": "dashboard_last_apply",
+    "translation": "上次应用"
+  },
+  {
+    "id": "dashboard_acceptance",
+    "translation": "规则确认"
+  },
+  {
+    "id": "dashboard_selftest",
+    "translation": "自检"
+  },
+  {
+    "id": "dashboard_import_rules",
+    "translation": "导入规则"
+  },
+  {
+    "id": "dashboard_export_rules",
+    "translation": "导出规则"
+  },
+  {
+    "id": "dashboard_tcp_ports",
+    "translation": "TCP 端口"
+  },
+  {
+    "id": "dashboard_udp_ports",
+    "translation": "UDP 端口"
+  },
+  {
+    "id": "dashboard_blocklist",
+    "translation": "屏蔽名单 IP 数"
+  },
+  {
+    "id": "dashboard_allowlist",
+    "translation": "允许名单 IP 数"
+  },
+  {
+    "id": "dashboard_custom",
+    "translation": "自定义规则"
+  },
+  {
+    "id": "dashboard_forwarding",
+    "translation": "端口转发"
+  },
+  {
+    "id": "ports_title",
+    "translation": "端口规则"
+  },
+  {
+    "id": "ports_tcp",
+    "translation": "TCP"
+  },
+  {
+    "id": "ports_udp",
+    "translation": "UDP"
+  },
+  {
+    "id": "ports_port",
+    "translation": "端口"
+  },
+  {
+    "id": "ports_description",
+    "translation": "描述"
+  },
+  {
+    "id": "ports_ssh",
+    "translation": "SSH 防护"
+  },
+  {
+    "id": "ports_sources",
+    "translation": "来源"
+  },
+  {
+    "id": "ports_add",
+    "translation": "添加端口"
+  },
+  {
+    "id": "ports_save",
+    "translation": "保存更改"
+  },
+  {
+    "id": "ports_last_used",
+    "translation": "最近使用"
+  },
+  {
+    "id": "ports_scope",
+    "translation": "作用范围"
+  },
+  {
+    "id": "ports_scope_host",
+    "translation": "本机"
+  },
+  {
+    "id": "ports_scope_forwarded",
+    "translation": "转发流量"
+  },
+  {
+    "id": "ports_scope_both",
+    "translation": "两者"
+  },
+  {
+    "id": "ports_scope_help",
+    "translation": "规则在哪个环节生效。容器发布端口的流量通过转发方式到达，并非发往本机——因此针对这些端口的规则需要选择“转发流量”作用范围。"
+  },
+  {
+    "id": "ports_scope_inactive",
+    "translation": "转发规则在启用发布端口过滤前不生效。请在 easywall.toml 中设置 published_ports。"
+  },
+  {
+    "id": "blocklist_title",
+    "translation": "屏蔽名单"
+  },
+  {
+    "id": "allowlist_title",
+    "translation": "允许名单"
+  },
+  {
+    "id": "forwarding_title",
+    "translation": "端口转发"
+  },
+  {
+    "id": "forwarding_protocol",
+    "translation": "协议"
+  },
+  {
+    "id": "forwarding_source_port",
+    "translation": "入口端口"
+  },
+  {
+    "id": "forwarding_dest_port",
+    "translation": "转发到"
+  },
+  {
+    "id": "forwarding_add",
+    "translation": "添加规则"
+  },
+  {
+    "id": "custom_title",
+    "translation": "自定义规则"
+  },
+  {
+    "id": "custom_hint",
+    "translation": "请谨慎使用——一条格式错误的规则可能把您挡在本机之外。"
+  },
+  {
+    "id": "options_title",
+    "translation": "防火墙选项"
+  },
+  {
+    "id": "options_save",
+    "translation": "保存选项"
+  },
+  {
+    "id": "options_saved",
+    "translation": "选项已保存。应用规则后生效。"
+  },
+  {
+    "id": "options_invalid_limit",
+    "translation": "未保存任何内容：某项限制不是允许范围内的整数。输入框本身已限制该范围。"
+  },
+  {
+    "id": "settings_title",
+    "translation": "网络设置"
+  },
+  {
+    "id": "settings_save",
+    "translation": "保存设置"
+  },
+  {
+    "id": "settings_saved",
+    "translation": "网络设置已保存。"
+  },
+  {
+    "id": "password_title",
+    "translation": "修改密码"
+  },
+  {
+    "id": "password_current",
+    "translation": "当前密码"
+  },
+  {
+    "id": "password_new",
+    "translation": "新密码"
+  },
+  {
+    "id": "password_confirm",
+    "translation": "确认新密码"
+  },
+  {
+    "id": "password_submit",
+    "translation": "修改密码"
+  },
+  {
+    "id": "password_changed",
+    "translation": "密码修改成功。"
+  },
+  {
+    "id": "password_wrong",
+    "translation": "当前密码不正确。"
+  },
+  {
+    "id": "apply_title",
+    "translation": "应用规则"
+  },
+  {
+    "id": "apply_start",
+    "translation": "立即应用"
+  },
+  {
+    "id": "apply_confirm",
+    "translation": "确认——一切正常"
+  },
+  {
+    "id": "apply_waiting",
+    "translation": "等待确认中……"
+  },
+  {
+    "id": "apply_rollback",
+    "translation": "若未确认，规则将自动回滚。"
+  },
+  {
+    "id": "apply_rollback_now",
+    "translation": "立即回滚"
+  },
+  {
+    "id": "apply_live_title",
+    "translation": "已生效——未确认"
+  },
+  {
+    "id": "save",
+    "translation": "保存"
+  },
+  {
+    "id": "yes",
+    "translation": "是"
+  },
+  {
+    "id": "saved",
+    "translation": "更改已保存。"
+  },
+  {
+    "id": "save_error",
+    "translation": "保存更改失败。请检查与核心服务的连接。"
+  },
+  {
+    "id": "save_invalid_entries",
+    "translation": "未保存任何内容：部分行不是有效的 IP 地址或 CIDR 网络。行号列在编辑器上方。"
+  },
+  {
+    "id": "invalid_rules",
+    "translation": "规则格式无效。"
+  },
+  {
+    "id": "save_invalid_ports",
+    "translation": "未保存任何内容：每行都需要一个 1 到 65535 的端口，或以 8000:9000 形式书写的范围。各行仍显示在屏幕上。"
+  },
+  {
+    "id": "save_invalid_forwarding",
+    "translation": "未保存任何内容：每行都需要入口端口和目标端口，均为 1 到 65535。各行仍显示在屏幕上。"
+  },
+  {
+    "id": "invalid_credentials",
+    "translation": "用户名或密码不正确。"
+  },
+  {
+    "id": "username_required",
+    "translation": "用户名为必填项。"
+  },
+  {
+    "id": "password_too_short",
+    "translation": "密码长度至少为 12 个字符。"
+  },
+  {
+    "id": "password_needs_digit",
+    "translation": "密码必须至少包含一个数字。"
+  },
+  {
+    "id": "password_needs_symbol",
+    "translation": "密码必须至少包含一个符号、标点或空格。"
+  },
+  {
+    "id": "password_mismatch",
+    "translation": "两次输入的密码不一致。"
+  },
+  {
+    "id": "internal_error",
+    "translation": "发生内部错误。"
+  },
+  {
+    "id": "apply_error",
+    "translation": "应用规则失败。"
+  },
+  {
+    "id": "apply_already_running",
+    "translation": "另一项更改正在写入，请稍候再试。如果规则确认窗口处于打开状态，请先确认或等待其超时。"
+  },
+  {
+    "id": "apply_panic_engaged",
+    "translation": "未应用任何内容：紧急模式已启用。请在本机运行 easywall-core resume 以结束紧急模式。"
+  },
+  {
+    "id": "accept_error",
+    "translation": "确认规则失败。"
+  },
+  {
+    "id": "rules_accepted",
+    "translation": "规则已确认并成功应用。"
+  },
+  {
+    "id": "accept_too_late",
+    "translation": "太迟了——规则确认窗口已经关闭，之前的规则已恢复。您的修改仍保留在暂存区，准备好后可以重新应用。"
+  },
+  {
+    "id": "rules_rolled_back",
+    "translation": "规则已回滚。您上次确认的集合已重新生效。"
+  },
+  {
+    "id": "rollback_too_late",
+    "translation": "窗口已经关闭，因此没有执行回滚——之前的规则已自行恢复。"
+  },
+  {
+    "id": "rollback_error",
+    "translation": "无法将回滚指令发送给核心服务。"
+  },
+  {
+    "id": "export_error",
+    "translation": "导出规则失败。"
+  },
+  {
+    "id": "import_no_file",
+    "translation": "未上传文件。"
+  },
+  {
+    "id": "import_read_error",
+    "translation": "读取上传文件失败。"
+  },
+  {
+    "id": "import_too_large",
+    "translation": "该文件超过 512 KB。请拆分规则集，或使用核心服务的命令行导入。"
+  },
+  {
+    "id": "import_error",
+    "translation": "导入规则失败。请检查文件格式。"
+  },
+  {
+    "id": "import_success",
+    "translation": "规则导入成功。请检查并在准备好后应用。"
+  },
+  {
+    "id": "system_title",
+    "translation": "系统设置"
+  },
+  {
+    "id": "system_acceptance_title",
+    "translation": "规则确认窗口"
+  },
+  {
+    "id": "system_acceptance_enabled",
+    "translation": "启用规则确认窗口"
+  },
+  {
+    "id": "system_acceptance_enabled_desc",
+    "translation": "超时未确认则自动回滚规则"
+  },
+  {
+    "id": "system_acceptance_duration",
+    "translation": "超时时间"
+  },
+  {
+    "id": "system_acceptance_duration_unit",
+    "translation": "秒"
+  },
+  {
+    "id": "system_acceptance_duration_desc",
+    "translation": "规则自动回滚前的秒数（10–3600）。默认值：120。"
+  },
+  {
+    "id": "system_save_acceptance",
+    "translation": "保存规则确认窗口设置"
+  },
+  {
+    "id": "system_save_counting",
+    "translation": "保存统计开关"
+  },
+  {
+    "id": "system_saved",
+    "translation": "系统设置已保存。"
+  },
+  {
+    "id": "system_invalid_duration",
+    "translation": "时长必须在 10 到 3600 秒之间。"
+  },
+  {
+    "id": "notify_title",
+    "translation": "通知"
+  },
+  {
+    "id": "notify_subtitle",
+    "translation": "easywall 有事要告诉您时的送达方式。"
+  },
+  {
+    "id": "notify_kind_label",
+    "translation": "发送到"
+  },
+  {
+    "id": "notify_kind_off",
+    "translation": "不发送——通知已关闭"
+  },
+  {
+    "id": "notify_url_label",
+    "translation": "地址"
+  },
+  {
+    "id": "notify_events_legend",
+    "translation": "通知我"
+  },
+  {
+    "id": "notify_on_rolled_back",
+    "translation": "应用被自动撤销时"
+  },
+  {
+    "id": "notify_on_accepted",
+    "translation": "应用被确认时"
+  },
+  {
+    "id": "notify_on_panic",
+    "translation": "紧急模式开始或结束时"
+  },
+  {
+    "id": "notify_on_failed_logins",
+    "translation": "多次登录失败时"
+  },
+  {
+    "id": "notify_save",
+    "translation": "保存通知设置"
+  },
+  {
+    "id": "notify_saved",
+    "translation": "通知设置已保存。"
+  },
+  {
+    "id": "notify_kind_invalid",
+    "translation": "请选择 webhook 或 ntfy。"
+  },
+  {
+    "id": "notify_url_invalid",
+    "translation": "地址必须以 http:// 或 https:// 开头"
+  },
+  {
+    "id": "notify_url_required",
+    "translation": "请设置地址，或选择“不发送”以关闭通知。"
+  },
+  {
+    "id": "notify_test_button",
+    "translation": "发送测试"
+  },
+  {
+    "id": "notify_test_sent",
+    "translation": "测试已发送。"
+  },
+  {
+    "id": "notify_test_failed",
+    "translation": "测试未送达。请检查地址，以及本机能否访问该地址。"
+  },
+  {
+    "id": "notify_not_configured",
+    "translation": "请先设置地址。"
+  },
+  {
+    "id": "notify_destination_required",
+    "translation": "请先选择目标。"
+  },
+  {
+    "id": "notify_demo_no_send",
+    "translation": "演示模式不发送任何内容。"
+  },
+  {
+    "id": "notify_aside_secret_title",
+    "translation": "地址即凭据"
+  },
+  {
+    "id": "notify_aside_secret_body",
+    "translation": "任何知道 ntfy 主题的人都能读到 easywall 发往它的内容。请取一个没人猜得到的名称，或自建服务器。"
+  },
+  {
+    "id": "notify_aside_redirect_title",
+    "translation": "拒绝重定向"
+  },
+  {
+    "id": "notify_aside_redirect_body",
+    "translation": "目的地址返回重定向时绝不跟随。否则，能够控制该域名 DNS 的人就可能将您的通知重定向到其他服务器。"
+  },
+  {
+    "id": "notify_aside_queue_title",
+    "translation": "不做排队"
+  },
+  {
+    "id": "notify_aside_queue_body",
+    "translation": "投递失败只会重试一次，之后丢弃。审计日志才是记录；通知只是便利。"
+  },
+  {
+    "id": "notify_never_sent",
+    "translation": "尚未发送过"
+  },
+  {
+    "id": "notify_last_ok",
+    "translation": "上次发送 {{.At}}"
+  },
+  {
+    "id": "notify_last_failed",
+    "translation": "上次尝试失败：{{.Err}}"
+  },
+  {
+    "id": "log_title",
+    "translation": "审计日志"
+  },
+  {
+    "id": "log_recent",
+    "translation": "最近活动"
+  },
+  {
+    "id": "log_subtitle",
+    "translation": "本机记录的最后 200 条更改。"
+  },
+  {
+    "id": "log_col_time",
+    "translation": "时间"
+  },
+  {
+    "id": "log_col_action",
+    "translation": "操作"
+  },
+  {
+    "id": "log_col_ruletype",
+    "translation": "规则类型"
+  },
+  {
+    "id": "log_col_detail",
+    "translation": "详情"
+  },
+  {
+    "id": "log_col_user",
+    "translation": "用户"
+  },
+  {
+    "id": "log_empty",
+    "translation": "尚无审计日志条目。规则和设置的更改会显示在这里。"
+  },
+  {
+    "id": "tagline",
+    "translation": "Linux 防火墙管理"
+  },
+  {
+    "id": "table_actions",
+    "translation": "操作"
+  },
+  {
+    "id": "action_remove_rule",
+    "translation": "删除规则"
+  },
+  {
+    "id": "filter_no_match",
+    "translation": "没有匹配该筛选条件的规则。"
+  },
+  {
+    "id": "core_unreachable",
+    "translation": "无法连接核心服务："
+  },
+  {
+    "id": "staged_note",
+    "translation": "更改会一直保持暂存状态，直到您{}。"
+  },
+  {
+    "id": "port_range_hint",
+    "translation": "1–65535"
+  },
+  {
+    "id": "count_rule_one",
+    "translation": "条规则"
+  },
+  {
+    "id": "count_rule_many",
+    "translation": "条规则"
+  },
+  {
+    "id": "count_entry_one",
+    "translation": "个条目"
+  },
+  {
+    "id": "count_entry_many",
+    "translation": "个条目"
+  },
+  {
+    "id": "count_filtered",
+    "translation": "共 {total} {noun}，显示 {shown}"
+  },
+  {
+    "id": "order_matters_title",
+    "translation": "顺序很重要"
+  },
+  {
+    "id": "link_apply_rules",
+    "translation": "应用规则"
+  },
+  {
+    "id": "link_allowlist",
+    "translation": "允许名单"
+  },
+  {
+    "id": "link_blocklist",
+    "translation": "屏蔽名单"
+  },
+  {
+    "id": "link_port_rules",
+    "translation": "端口规则"
+  },
+  {
+    "id": "link_options",
+    "translation": "选项"
+  },
+  {
+    "id": "link_system_settings",
+    "translation": "系统设置"
+  },
+  {
+    "id": "link_acceptance_window",
+    "translation": "规则确认窗口"
+  },
+  {
+    "id": "state_inactive",
+    "translation": "未激活"
+  },
+  {
+    "id": "state_idle",
+    "translation": "空闲"
+  },
+  {
+    "id": "state_pending",
+    "translation": "待处理"
+  },
+  {
+    "id": "state_accepted",
+    "translation": "已确认"
+  },
+  {
+    "id": "state_unknown",
+    "translation": "未知——核心服务不可达"
+  },
+  {
+    "id": "state_rolled_back",
+    "translation": "已回滚"
+  },
+  {
+    "id": "state_unapplied",
+    "translation": "未应用的更改"
+  },
+  {
+    "id": "state_none",
+    "translation": "无"
+  },
+  {
+    "id": "audit_apply_started",
+    "translation": "开始应用"
+  },
+  {
+    "id": "audit_apply_accepted",
+    "translation": "规则已应用"
+  },
+  {
+    "id": "audit_apply_rolledback",
+    "translation": "规则已回滚"
+  },
+  {
+    "id": "audit_apply_failed",
+    "translation": "应用失败"
+  },
+  {
+    "id": "audit_rollback_failed",
+    "translation": "回滚失败"
+  },
+  {
+    "id": "audit_rules_saved",
+    "translation": "规则已保存"
+  },
+  {
+    "id": "audit_rules_imported",
+    "translation": "规则已导入"
+  },
+  {
+    "id": "audit_options_saved",
+    "translation": "选项已保存"
+  },
+  {
+    "id": "audit_settings_saved",
+    "translation": "设置已保存"
+  },
+  {
+    "id": "audit_system_saved",
+    "translation": "系统设置已保存"
+  },
+  {
+    "id": "audit_audit_rotated",
+    "translation": "审计日志已轮转"
+  },
+  {
+    "id": "audit_boot_enforced",
+    "translation": "启动时已恢复规则"
+  },
+  {
+    "id": "audit_boot_not_configured",
+    "translation": "未过滤——尚未配置任何内容"
+  },
+  {
+    "id": "audit_boot_enforce_failed",
+    "translation": "规则无法恢复"
+  },
+  {
+    "id": "audit_panic_engaged",
+    "translation": "紧急模式已启用"
+  },
+  {
+    "id": "audit_panic_resumed",
+    "translation": "紧急模式已结束"
+  },
+  {
+    "id": "audit_apply_refused_panic",
+    "translation": "应用被拒绝——紧急模式已启用"
+  },
+  {
+    "id": "audit_rollback_skipped",
+    "translation": "已保存，但未写入防火墙——紧急模式"
+  },
+  {
+    "id": "audit_resume_restore_skipped",
+    "translation": "恢复（resume）无法还原规则"
+  },
+  {
+    "id": "audit_selftest_passed",
+    "translation": "自检通过"
+  },
+  {
+    "id": "audit_selftest_failed",
+    "translation": "自检失败"
+  },
+  {
+    "id": "audit_health_degraded",
+    "translation": "健康状态下降"
+  },
+  {
+    "id": "audit_feed_updated",
+    "translation": "订阅源已更新"
+  },
+  {
+    "id": "audit_feed_refused",
+    "translation": "订阅源更新被拒绝"
+  },
+  {
+    "id": "audit_feed_shrink_accepted",
+    "translation": "列表缩小状态持续一天后，已接受该列表"
+  },
+  {
+    "id": "audit_login_ok",
+    "translation": "已登录"
+  },
+  {
+    "id": "audit_login_failed",
+    "translation": "登录失败"
+  },
+  {
+    "id": "audit_login_2fa_failed",
+    "translation": "二次验证失败"
+  },
+  {
+    "id": "audit_login_recovery_used",
+    "translation": "使用了恢复码"
+  },
+  {
+    "id": "audit_login_ratelimited",
+    "translation": "登录尝试被拦截"
+  },
+  {
+    "id": "audit_logout",
+    "translation": "已退出登录"
+  },
+  {
+    "id": "audit_totp_enabled",
+    "translation": "二次验证已开启"
+  },
+  {
+    "id": "audit_totp_disabled",
+    "translation": "二次验证已关闭"
+  },
+  {
+    "id": "audit_recovery_codes_regenerated",
+    "translation": "已生成新的恢复码"
+  },
+  {
+    "id": "audit_passkey_used",
+    "translation": "使用通行密钥登录"
+  },
+  {
+    "id": "audit_passkey_enrolled",
+    "translation": "已添加通行密钥"
+  },
+  {
+    "id": "audit_passkey_removed",
+    "translation": "已移除通行密钥"
+  },
+  {
+    "id": "audit_passkey_clone_suspected",
+    "translation": "通行密钥被拒绝——计数器未递增"
+  },
+  {
+    "id": "health_state_ok",
+    "translation": "运行中"
+  },
+  {
+    "id": "health_state_degraded",
+    "translation": "降级"
+  },
+  {
+    "id": "health_state_fail",
+    "translation": "未执行流量过滤"
+  },
+  {
+    "id": "health_proof_passed",
+    "translation": "通过"
+  },
+  {
+    "id": "health_proof_failed",
+    "translation": "失败"
+  },
+  {
+    "id": "health_proof_unprovable",
+    "translation": "在此无法验证"
+  },
+  {
+    "id": "health_reason_healthy",
+    "translation": "规则已在内核中生效，有状态部分正在匹配数据包。"
+  },
+  {
+    "id": "health_reason_not_enforcing",
+    "translation": "内核未加载 easywall 的规则，因此没有任何过滤。"
+  },
+  {
+    "id": "health_reason_panic",
+    "translation": "紧急模式已启用——本机被有意设为不过滤。"
+  },
+  {
+    "id": "health_reason_stateful_dead",
+    "translation": "开放端口正在匹配数据包，但 established/related 规则没有匹配到任何内容。本机发起的连接，其回复可能无法返回。"
+  },
+  {
+    "id": "health_reason_build_findings",
+    "translation": "一条写入内核的规则未能通过表达式检查。防火墙仍在过滤；审计日志会指明是哪条规则。"
+  },
+  {
+    "id": "health_reason_selftest_failed",
+    "translation": "自检推翻了 easywall 关于其规则构建器的某项声明。请在本机运行 easywall-core selftest 查看详情。"
+  },
+  {
+    "id": "health_reason_core_unreachable",
+    "translation": "核心服务没有响应，因此这里无法确认内核中的状态。"
+  },
+  {
+    "id": "dashboard_subtitle",
+    "translation": "此防火墙当前正在执行的内容。"
+  },
+  {
+    "id": "dashboard_update_available",
+    "translation": "有可用更新："
+  },
+  {
+    "id": "dashboard_view_release",
+    "translation": "查看版本发布信息"
+  },
+  {
+    "id": "dashboard_hero_active",
+    "translation": "核心服务正在运行，规则已生效。"
+  },
+  {
+    "id": "dashboard_hero_inactive",
+    "translation": "核心服务未在执行任何规则。"
+  },
+  {
+    "id": "dashboard_rulesets",
+    "translation": "规则集"
+  },
+  {
+    "id": "dashboard_rulesets_note",
+    "translation": "统计来自当前已加载的规则"
+  },
+  {
+    "id": "tile_tcp_note",
+    "translation": "正在接受连接"
+  },
+  {
+    "id": "tile_tcp_unused",
+    "translation": "{{.N}} 个已 30 天以上未使用"
+  },
+  {
+    "id": "used_never",
+    "translation": "从未"
+  },
+  {
+    "id": "used_just_now",
+    "translation": "刚刚"
+  },
+  {
+    "id": "used_minutes_one",
+    "translation": "1 分钟前"
+  },
+  {
+    "id": "used_minutes_many",
+    "translation": "{{.N}} 分钟前"
+  },
+  {
+    "id": "used_hours_one",
+    "translation": "1 小时前"
+  },
+  {
+    "id": "used_hours_many",
+    "translation": "{{.N}} 小时前"
+  },
+  {
+    "id": "used_days_one",
+    "translation": "昨天"
+  },
+  {
+    "id": "used_days_many",
+    "translation": "{{.N}} 天前"
+  },
+  {
+    "id": "tile_udp_note",
+    "translation": "正在接受数据报文"
+  },
+  {
+    "id": "tile_blocklist_note",
+    "translation": "在允许名单之前被丢弃"
+  },
+  {
+    "id": "tile_allowlist_note",
+    "translation": "绕过所有端口规则"
+  },
+  {
+    "id": "tile_custom_note",
+    "translation": "原始 nftables 语句"
+  },
+  {
+    "id": "tile_forwarding_note",
+    "translation": "NAT 重定向"
+  },
+  {
+    "id": "dashboard_activity",
+    "translation": "最近活动"
+  },
+  {
+    "id": "dashboard_activity_desc",
+    "translation": "本机记录的最新更改。"
+  },
+  {
+    "id": "dashboard_full_log",
+    "translation": "完整日志"
+  },
+  {
+    "id": "dashboard_activity_empty",
+    "translation": "尚无记录。您保存的更改会显示在这里。"
+  },
+  {
+    "id": "dashboard_staging_title",
+    "translation": "保存不会立即生效"
+  },
+  {
+    "id": "dashboard_staging_body",
+    "translation": "编辑规则集只是暂存。只有应用后，运行中的防火墙才会改变；且只有在规则确认窗口内确认后，更改才会保留。"
+  },
+  {
+    "id": "dashboard_staging_note",
+    "translation": "这正是错误可以挽回的原因：失去连接时，之前的规则会自行恢复。"
+  },
+  {
+    "id": "dashboard_lockout_title",
+    "translation": "防止自己被锁在服务器之外"
+  },
+  {
+    "id": "dashboard_lockout_body",
+    "translation": "将您自己的管理地址加入{}。即使端口规则关闭了 SSH，您的管理连接仍然可以访问；不过，优先执行的防护模块仍会对该地址生效。"
+  },
+  {
+    "id": "ports_subtitle",
+    "translation": "在所有接口上接受入站连接的端口。"
+  },
+  {
+    "id": "ports_filter",
+    "translation": "筛选端口"
+  },
+  {
+    "id": "ports_filter_label",
+    "translation": "筛选规则"
+  },
+  {
+    "id": "ports_port_hint",
+    "translation": "80 或 8000:9000"
+  },
+  {
+    "id": "ports_desc_hint",
+    "translation": "这个端口是做什么的？"
+  },
+  {
+    "id": "ports_sources_hint",
+    "translation": "任意来源——或 10.0.0.0/8、192.168.1.5"
+  },
+  {
+    "id": "ports_empty",
+    "translation": "没有开放的 {{.Type}} 端口。请添加一个以接受入站连接。"
+  },
+  {
+    "id": "ports_syntax_title",
+    "translation": "端口写法"
+  },
+  {
+    "id": "ports_syntax_body",
+    "translation": "单个端口写作 `443`。连续范围用冒号写作 `8000:9000`。"
+  },
+  {
+    "id": "ports_scope_body",
+    "translation": "这里的每条规则作用于所有接口。*来源*留空表示对所有人开放；填写地址或网络则仅对它们开放。要让某个地址一次性访问所有端口，{}仍然是办法。"
+  },
+  {
+    "id": "ports_ssh_card_title",
+    "translation": "SSH 防护"
+  },
+  {
+    "id": "ports_ssh_card_body",
+    "translation": "标记一条规则即对其启用 SSH 暴力破解限速，来自同一地址的重复连接尝试会被限流。"
+  },
+  {
+    "id": "ports_ssh_card_note",
+    "translation": "限速器本身在{}中开启。没有它，标记不起作用。"
+  },
+  {
+    "id": "ports_sources_card_title",
+    "translation": "谁可以访问"
+  },
+  {
+    "id": "ports_sources_card_body",
+    "translation": "地址或网络，以逗号分隔：`192.168.1.5`、`10.0.0.0/8`。每一项都会生成一条独立规则。留空表示所有人；2.11 之前写入的每条规则均为此含义。"
+  },
+  {
+    "id": "ports_sources_card_ipv6",
+    "translation": "服务目录中的*私有网络*建议会填入 RFC 1918 和 `fc00::/7`。如果您的局域网使用全球 IPv6 地址段，请自行添加该范围——它无法被猜出，而省略它的限制会让您通过 IPv6 把自己锁在外面。"
+  },
+  {
+    "id": "ports_catalogue_add",
+    "translation": "从目录添加"
+  },
+  {
+    "id": "ports_catalogue_title",
+    "translation": "添加服务"
+  },
+  {
+    "id": "ports_catalogue_note",
+    "translation": "添加该服务监听的端口规则，并预填建议的来源限制。所有内容均可编辑，点击“应用”后才会生效。"
+  },
+  {
+    "id": "ports_suggest_private",
+    "translation": "私有网络"
+  },
+  {
+    "id": "ports_suggest_anywhere",
+    "translation": "任意来源"
+  },
+  {
+    "id": "action_close",
+    "translation": "关闭"
+  },
+  {
+    "id": "blocklist_subtitle",
+    "translation": "在允许名单、订阅源和端口规则之前就被丢弃的来源。"
+  },
+  {
+    "id": "blocklist_section",
+    "translation": "被屏蔽的地址"
+  },
+  {
+    "id": "blocklist_section_desc",
+    "translation": "来自这些来源的流量无法到达任何开放端口。"
+  },
+  {
+    "id": "iplist_format_note",
+    "translation": "每行一条——IPv4、IPv6 或 CIDR。以 `#` 开头的行是注释。"
+  },
+  {
+    "id": "iplist_forms_note",
+    "translation": "接受的格式：单个地址 `192.0.2.42`、网络 `198.51.100.0/24`，或两种形式的 IPv6。"
+  },
+  {
+    "id": "blocklist_what_title",
+    "translation": "什么会被屏蔽"
+  },
+  {
+    "id": "blocklist_what_body",
+    "translation": "屏蔽名单在允许名单和端口规则之前评估。列在这里的地址会被丢弃，即使某条端口规则本会接受它。在 `ipv6.mode = \"passthrough\"` 下，IPv6 条目不生效：所有 IPv6 流量都在此名单之前被接受。"
+  },
+  {
+    "id": "allowlist_subtitle",
+    "translation": "可信来源，可以到达每个端口，包括您从未开放的端口。"
+  },
+  {
+    "id": "allowlist_section",
+    "translation": "始终允许的地址"
+  },
+  {
+    "id": "allowlist_section_desc",
+    "translation": "在端口规则之前被接受。防护模块仍然先运行——只有 Bogon 过滤对此名单例外。"
+  },
+  {
+    "id": "allowlist_wayback_title",
+    "translation": "把它当作您的后路"
+  },
+  {
+    "id": "allowlist_wayback_body",
+    "translation": "您自己的管理地址属于这里。即使端口规则关闭了 SSH，它也能让您保持可达。限速仍然会计数它：防护模块先运行。"
+  },
+  {
+    "id": "allowlist_wayback_note",
+    "translation": "允许名单中的来源完全跳过端口规则，因此它能到达{}中根本没有列出的服务。"
+  },
+  {
+    "id": "allowlist_narrow_title",
+    "translation": "保持名单精简"
+  },
+  {
+    "id": "allowlist_narrow_body",
+    "translation": "这里的条目可以到达每个端口，无论是否开放。能用单个地址就不用范围，能用范围就不用整个网络。"
+  },
+  {
+    "id": "allowlist_order_note",
+    "translation": "{}先被评估：同时存在于两个名单中的地址会被丢弃，而不是被允许。"
+  },
+  {
+    "id": "allowlist_feeds_note",
+    "translation": "允许名单也排在{}之前：即使某个订阅源列出了某地址，在允许名单上的它仍被接受。"
+  },
+  {
+    "id": "link_feeds",
+    "translation": "订阅源"
+  },
+  {
+    "id": "blocklist_order_step_blocklist",
+    "translation": "您的屏蔽名单"
+  },
+  {
+    "id": "blocklist_order_step_blocklist_desc",
+    "translation": "被丢弃。下面的任何环节都无法放行它——即使在被屏蔽网段内的允许名单条目也不行。"
+  },
+  {
+    "id": "blocklist_order_step_allowlist",
+    "translation": "允许名单"
+  },
+  {
+    "id": "blocklist_order_step_allowlist_desc",
+    "translation": "被接受——订阅源永远不会看到它。"
+  },
+  {
+    "id": "blocklist_order_step_feeds",
+    "translation": "订阅源"
+  },
+  {
+    "id": "blocklist_order_step_feeds_desc",
+    "translation": "被丢弃，除非允许名单先接受了它。"
+  },
+  {
+    "id": "feeds_title",
+    "translation": "订阅源"
+  },
+  {
+    "id": "feeds_start_with",
+    "translation": "建议从 Spamhaus DROP 和 DShield 开始。"
+  },
+  {
+    "id": "feeds_intro",
+    "translation": "由他人发布的攻击者列表，在您的允许名单之后检查。每个源默认关闭，开启也像任何规则一样先暂存。"
+  },
+  {
+    "id": "feeds_refresh_note",
+    "translation": "刷新加载新副本时不经过规则确认窗口，因此请将您管理本机所用的地址加入允许名单。"
+  },
+  {
+    "id": "feeds_demo_note",
+    "translation": "演示模式不抓取任何列表。下面的行只是示例，在这里开启的订阅源永远不会被抓取。"
+  },
+  {
+    "id": "feeds_core_unread",
+    "translation": "核心服务没有响应，因此不显示条目、时间和数据包计数。"
+  },
+  {
+    "id": "feeds_fact_verdict",
+    "translation": "判定"
+  },
+  {
+    "id": "feeds_fact_fp",
+    "translation": "误报"
+  },
+  {
+    "id": "feeds_fact_links",
+    "translation": "关于该列表"
+  },
+  {
+    "id": "feeds_fact_source",
+    "translation": "来源"
+  },
+  {
+    "id": "feeds_fact_state",
+    "translation": "状态"
+  },
+  {
+    "id": "feeds_fact_status",
+    "translation": "上次刷新"
+  },
+  {
+    "id": "feeds_fact_error",
+    "translation": "错误"
+  },
+  {
+    "id": "feeds_fact_entries",
+    "translation": "条目数"
+  },
+  {
+    "id": "feeds_fact_changed",
+    "translation": "有变化"
+  },
+  {
+    "id": "feeds_fact_checked",
+    "translation": "已检查"
+  },
+  {
+    "id": "feeds_fact_packets",
+    "translation": "上次应用以来拦截数"
+  },
+  {
+    "id": "feeds_col_feed",
+    "translation": "订阅源"
+  },
+  {
+    "id": "feeds_col_packets",
+    "translation": "已拦截"
+  },
+  {
+    "id": "feeds_col_on",
+    "translation": "开启"
+  },
+  {
+    "id": "feeds_state_off",
+    "translation": "关闭"
+  },
+  {
+    "id": "feeds_own_list",
+    "translation": "自定义列表"
+  },
+  {
+    "id": "feeds_state_on",
+    "translation": "生效中"
+  },
+  {
+    "id": "feeds_state_staged_on",
+    "translation": "应用后开启"
+  },
+  {
+    "id": "feeds_state_staged_off",
+    "translation": "应用后关闭——此前保持生效"
+  },
+  {
+    "id": "feed_status_never_fetched",
+    "translation": "从未抓取"
+  },
+  {
+    "id": "feed_status_updated",
+    "translation": "已更新"
+  },
+  {
+    "id": "feed_status_unchanged",
+    "translation": "无变化"
+  },
+  {
+    "id": "feed_status_failed_copy",
+    "translation": "失败——旧副本继续生效"
+  },
+  {
+    "id": "feed_status_failed_no_copy",
+    "translation": "失败——尚无副本"
+  },
+  {
+    "id": "feed_error_timeout",
+    "translation": "30 秒内无响应"
+  },
+  {
+    "id": "feed_error_unreachable",
+    "translation": "无法连接到服务器"
+  },
+  {
+    "id": "feed_error_transfer",
+    "translation": "下载中断"
+  },
+  {
+    "id": "feed_error_redirected",
+    "translation": "服务器返回了重定向，已被拒绝"
+  },
+  {
+    "id": "feed_error_http_status",
+    "translation": "服务器返回了 {{.Status}}"
+  },
+  {
+    "id": "feed_error_rate_limited",
+    "translation": "请求过多；下次重试需等待整整一个间隔"
+  },
+  {
+    "id": "feed_error_too_large",
+    "translation": "列表过大"
+  },
+  {
+    "id": "feed_error_html",
+    "translation": "是一个网页，不是列表"
+  },
+  {
+    "id": "feed_error_empty",
+    "translation": "其中没有一个地址"
+  },
+  {
+    "id": "feed_error_refused",
+    "translation": "被核心服务的检查拒绝；审计日志说明了原因"
+  },
+  {
+    "id": "feed_error_core_unreachable",
+    "translation": "核心服务没有响应"
+  },
+  {
+    "id": "feed_error_panic",
+    "translation": "紧急模式已启用——防火墙已在控制台关闭"
+  },
+  {
+    "id": "feeds_warn_empty",
+    "translation": "以空集合载入内核：在副本到达之前它不拦截任何东西。"
+  },
+  {
+    "id": "feeds_warn_stale",
+    "translation": "30 天没有变化——停止变化的列表可能已不再维护。"
+  },
+  {
+    "id": "feeds_warn_overlap",
+    "translation": "包含允许名单中的条目（{{.N}} 个），这些条目仍保持可达。"
+  },
+  {
+    "id": "feeds_warn_failed",
+    "translation": "已连续失败 {{.N}} 次。"
+  },
+  {
+    "id": "feed_error_shrank",
+    "translation": "列表已缩小到不足已存副本的 70%"
+  },
+  {
+    "id": "feeds_warn_shrank",
+    "translation": "已拒绝：条目数从 {{.From}} 缩减至 {{.To}}。如果这种缩小状态持续一天并经过三次抓取，系统就会接受该列表。要立即接受，请先关闭该订阅源并应用，再重新开启并应用。"
+  },
+  {
+    "id": "feeds_warn_rejected",
+    "translation": "有 {{.N}} 行不是地址："
+  },
+  {
+    "id": "feed_blocklist_de_confirm",
+    "translation": "我知道它还会拒绝搜索引擎爬虫、运行状态监测服务和 Cloudflare 的地址。"
+  },
+  {
+    "id": "feed_ipsum_3_confirm",
+    "translation": "我知道它还会拒绝 Tor 用户以及其列表中的云主机地址。"
+  },
+  {
+    "id": "feed_hagezi_tif_confirm",
+    "translation": "我知道它还会拒绝 Tor 用户和其来源中的云主机。"
+  },
+  {
+    "id": "feed_tor_exits_confirm",
+    "translation": "我知道它会拒绝所有 Tor 用户，无论是否合法。"
+  },
+  {
+    "id": "feeds_refused_confirm",
+    "translation": "未暂存任何内容：标有 ✗ 的订阅源只有在勾选其下方复选框（说明它会拒绝谁）后才能开启。"
+  },
+  {
+    "id": "feeds_refused_unconfigured",
+    "translation": "未暂存任何内容：自定义订阅源只有在填写地址后才能开启。"
+  },
+  {
+    "id": "feeds_own_title",
+    "translation": "自定义订阅源"
+  },
+  {
+    "id": "feeds_own_note",
+    "translation": "最多三个按地址添加的列表：纯文本，每行一个地址或网络，每天抓取一次。"
+  },
+  {
+    "id": "feeds_own_default",
+    "translation": "自定义订阅源 {{.N}}"
+  },
+  {
+    "id": "feeds_own_desc",
+    "translation": "您按地址添加的列表，每天抓取一次。"
+  },
+  {
+    "id": "feeds_own_unconfigured",
+    "translation": "未配置：请在下方填写地址，或将其关闭。"
+  },
+  {
+    "id": "feeds_own_name",
+    "translation": "名称"
+  },
+  {
+    "id": "feeds_own_url",
+    "translation": "地址（URL）"
+  },
+  {
+    "id": "feeds_own_url_help",
+    "translation": "可使用 `https://`；仅当地址指向本机时，才可使用 `http://`。用户名和密码填在下方字段中，切勿写进地址。"
+  },
+  {
+    "id": "feeds_own_user",
+    "translation": "用户名（可选）"
+  },
+  {
+    "id": "feeds_own_password",
+    "translation": "密码（可选）"
+  },
+  {
+    "id": "feeds_own_password_kept",
+    "translation": "已保存——留空则保持不变"
+  },
+  {
+    "id": "feeds_own_remove",
+    "translation": "移除"
+  },
+  {
+    "id": "feeds_own_saved",
+    "translation": "自定义订阅源已保存。请在上方卡片中开启它。"
+  },
+  {
+    "id": "feeds_own_err_name",
+    "translation": "未保存：名称需要 1 到 64 个可打印字符。"
+  },
+  {
+    "id": "feeds_own_err_url",
+    "translation": "未保存：地址必须使用 https://；仅当地址指向本机时才允许使用 http://，且地址中不得包含用户名或密码。"
+  },
+  {
+    "id": "feeds_own_err_login",
+    "translation": "未保存：用户名和密码须为可打印字符，各不超过 256 个字符，且用户名不含冒号。"
+  },
+  {
+    "id": "feeds_own_err_password_again",
+    "translation": "未保存：此地址需要其专属密码——请输入。"
+  },
+  {
+    "id": "feeds_own_err_demo",
+    "translation": "公共演示不保存自定义订阅源：在这里输入的密码会存到它的主机上。"
+  },
+  {
+    "id": "feeds_own_err_in_use",
+    "translation": "未移除：该订阅源处于开启状态。请先将其关闭并应用。"
+  },
+  {
+    "id": "blocked_rule_feed_named",
+    "translation": "订阅源：{{.Name}}"
+  },
+  {
+    "id": "countries_title",
+    "translation": "国家/地区"
+  },
+  {
+    "id": "countries_intro",
+    "translation": "按地址注册的国家/地区进行屏蔽；与所有订阅源一样，在允许名单之后检查。各项默认关闭，添加并应用后才会生效；每天刷新一次。"
+  },
+  {
+    "id": "countries_crawlers",
+    "translation": "屏蔽美国也会屏蔽 Googlebot 和 Bingbot。{}"
+  },
+  {
+    "id": "countries_crawlers_link",
+    "translation": "它做不到什么"
+  },
+  {
+    "id": "countries_col_country",
+    "translation": "国家/地区"
+  },
+  {
+    "id": "countries_none",
+    "translation": "未屏蔽任何国家/地区。"
+  },
+  {
+    "id": "countries_select_prompt",
+    "translation": "请选择国家/地区……"
+  },
+  {
+    "id": "countries_add_label",
+    "translation": "要屏蔽的国家/地区"
+  },
+  {
+    "id": "countries_add",
+    "translation": "添加"
+  },
+  {
+    "id": "countries_remove",
+    "translation": "移除"
+  },
+  {
+    "id": "countries_remove_named",
+    "translation": "移除 {{.Name}}"
+  },
+  {
+    "id": "feeds_error_too_many_countries",
+    "translation": "未暂存任何内容：最多只能开启 {{.Max}} 个国家/地区。请先移除一个。"
+  },
+  {
+    "id": "blocked_rule_country_named",
+    "translation": "国家/地区：{{.Name}}"
+  },
+  {
+    "id": "apply_country_not_loaded",
+    "translation": "未应用任何内容：{{.Name}} 尚无副本。等其条目出现在屏蔽名单页面上再应用——或者如果一直没有，就在那里面关闭它。"
+  },
+  {
+    "id": "forwarding_subtitle",
+    "translation": "把到达一个端口的流量重定向到本机的另一个端口。"
+  },
+  {
+    "id": "forwarding_section",
+    "translation": "NAT 重定向"
+  },
+  {
+    "id": "forwarding_empty",
+    "translation": "当前没有任何重定向。添加一条规则来转发端口。"
+  },
+  {
+    "id": "forwarding_reads_title",
+    "translation": "一条重定向如何解读"
+  },
+  {
+    "id": "forwarding_reads_body",
+    "translation": "一条规则把到达入口端口的流量转发到本机的目标端口——`8080 → 80` 表示发往 8080 的请求由监听 80 的服务来响应。"
+  },
+  {
+    "id": "forwarding_reads_note",
+    "translation": "必须开放的是*目标*端口，而不是入口端口：重定向发生在过滤器看到数据包之前，因此那时它已是指向目标端口的数据包。请在{}中开放它。"
+  },
+  {
+    "id": "forwarding_privileged_title",
+    "translation": "1024 以下的端口"
+  },
+  {
+    "id": "forwarding_privileged_body",
+    "translation": "把特权端口重定向到高端口，是无需 root 运行服务的常见做法。请检查没有其他服务已占用目标端口。"
+  },
+  {
+    "id": "custom_subtitle",
+    "translation": "原始 nftables 规则，在 easywall 生成的所有内容之后应用。"
+  },
+  {
+    "id": "custom_section",
+    "translation": "规则语句"
+  },
+  {
+    "id": "custom_section_desc",
+    "translation": "每行一条语句，插入到 `inet easywall` 表中。"
+  },
+  {
+    "id": "custom_placeholder",
+    "translation": "# 示例：开放特定端口\ntcp dport 8443 accept\n\n# 允许来自特定 IP 的流量\nip saddr 203.0.113.1 accept"
+  },
+  {
+    "id": "custom_comment_note",
+    "translation": "注释以 `#` 开头。"
+  },
+  {
+    "id": "custom_errors_title",
+    "translation": "发现语法错误："
+  },
+  {
+    "id": "custom_sharp_title",
+    "translation": "该功能存在风险"
+  },
+  {
+    "id": "custom_sharp_note",
+    "translation": "这里的内容只对照 nftables 语法校验，不对照您的意图校验。{}是保护您的机制：如果某条规则切断了您的连接，不确认即可恢复之前的规则集。"
+  },
+  {
+    "id": "custom_form_title",
+    "translation": "语句写法"
+  },
+  {
+    "id": "custom_form_body",
+    "translation": "只写规则主体。easywall 会在每行前添加 `add rule inet easywall input`，因此每条语句都进入 input 链。"
+  },
+  {
+    "id": "custom_form_example",
+    "translation": "写 `tcp dport 8443 accept`——而不是完整的 `add rule` 命令。"
+  },
+  {
+    "id": "options_subtitle",
+    "translation": "应用于每个接口的防护模块。开启的模块左侧带有一条彩色竖线。"
+  },
+  {
+    "id": "options_group_attack",
+    "translation": "攻击防护"
+  },
+  {
+    "id": "options_group_attack_note",
+    "translation": "针对恶意流量的限速与丢弃规则"
+  },
+  {
+    "id": "options_group_filter",
+    "translation": "流量过滤"
+  },
+  {
+    "id": "options_group_filter_note",
+    "translation": "要丢弃的地址类别，以及记录到日志的内容"
+  },
+  {
+    "id": "options_saved_note",
+    "translation": "立即保存，并在下次{}时生效——此前显示为待处理更改。"
+  },
+  {
+    "id": "param_log",
+    "translation": "日志"
+  },
+  {
+    "id": "param_max_conn",
+    "translation": "最大连接数"
+  },
+  {
+    "id": "param_max_rate",
+    "translation": "最大速率"
+  },
+  {
+    "id": "param_max_connections",
+    "translation": "最大连接数"
+  },
+  {
+    "id": "param_log_limit",
+    "translation": "日志限制/分钟"
+  },
+  {
+    "id": "param_limit_per_s",
+    "translation": "限制/秒"
+  },
+  {
+    "id": "opt_ssh_brute_force",
+    "translation": "SSH 暴力破解防护"
+  },
+  {
+    "id": "opt_ssh_brute_force_desc",
+    "translation": "拖慢密码穷举：每个地址每分钟只能建立少量新的 SSH 连接。"
+  },
+  {
+    "id": "opt_ssh_brute_force_protects",
+    "translation": "对端口页标记为 SSH 的端口（若没有则对 22）的密码穷举。来自同一地址每分钟超过 5 个新连接（或下方限制值）后，后续连接被丢弃。"
+  },
+  {
+    "id": "opt_ssh_brute_force_breaks",
+    "translation": "会从同一地址连续建立多个 SSH 连接的工具，如部署或备份脚本。允许名单中的地址也计数。已建立的会话永远不会被切断。"
+  },
+  {
+    "id": "opt_ssh_brute_force_when",
+    "translation": "SSH 可从互联网访问时。默认开启。"
+  },
+  {
+    "id": "opt_icmp_allow_echo_request",
+    "translation": "响应 ping"
+  },
+  {
+    "id": "opt_icmp_allow_echo_request_desc",
+    "translation": "响应 IPv4 和 IPv6 的 ping。ICMP 洪水防护仍会限制速率。"
+  },
+  {
+    "id": "opt_icmp_allow_echo_request_protects",
+    "translation": "不防护任何内容——它只是放行 echo 请求。本机需要的其他 ICMP 都以回程流量到达，与此开关无关。"
+  },
+  {
+    "id": "opt_icmp_allow_echo_request_breaks",
+    "translation": "关闭后：通过 ping 监测本机的服务和拨测。若只想让您的监测服务 ping，请关闭此项并把其地址加入允许名单——允许名单对它开放每个端口，而不仅仅是 ping。"
+  },
+  {
+    "id": "opt_icmp_allow_echo_request_when",
+    "translation": "任何人都能看到本机在线时。默认开启。"
+  },
+  {
+    "id": "opt_icmp_flood",
+    "translation": "ICMP Flood（ICMP 洪水）防护"
+  },
+  {
+    "id": "opt_icmp_flood_desc",
+    "translation": "限制单个地址 ping 本机的频率，IPv4 和 IPv6 均生效。"
+  },
+  {
+    "id": "opt_icmp_flood_protects",
+    "translation": "ping 洪水：来自同一地址每秒超过 10 个 echo 请求（或下方限制值）时会被丢弃，两个协议族都生效——早于“响应 ping”、允许名单或 Docker 网络的放行。"
+  },
+  {
+    "id": "opt_icmp_flood_breaks",
+    "translation": "从同一地址每秒 ping 本机超过 10 次的监测服务。允许名单中的地址也计数。"
+  },
+  {
+    "id": "opt_icmp_flood_when",
+    "translation": "几乎所有情况。默认开启。"
+  },
+  {
+    "id": "opt_syn_flood",
+    "translation": "SYN Flood（SYN 洪水）防护"
+  },
+  {
+    "id": "opt_syn_flood_desc",
+    "translation": "限制单个地址建立新 TCP 连接的频率。"
+  },
+  {
+    "id": "opt_syn_flood_protects",
+    "translation": "SYN Flood（SYN 洪水）：来自同一地址每秒超过 100 个新 TCP 连接（或下方限制值，突发可至两倍）时会被丢弃。每个端口都计数。"
+  },
+  {
+    "id": "opt_syn_flood_breaks",
+    "translation": "真的会建立那么多连接的单台客户端，如负载测试，或把众多用户汇聚到一个地址的代理。允许名单中的地址也计数。"
+  },
+  {
+    "id": "opt_syn_flood_when",
+    "translation": "几乎所有情况。默认开启。"
+  },
+  {
+    "id": "opt_port_scan",
+    "translation": "端口扫描检测"
+  },
+  {
+    "id": "opt_port_scan_desc",
+    "translation": "丢弃带有正常客户端不会发送的标志组合的 TCP 数据包。"
+  },
+  {
+    "id": "opt_port_scan_protects",
+    "translation": "隐蔽扫描：NULL、FIN、XMAS 以及另外四种不可能的标志组合，它们在不建立连接的情况下探测开放端口。"
+  },
+  {
+    "id": "opt_port_scan_breaks",
+    "translation": "正常 TCP 协议栈发送的流量均不受影响。"
+  },
+  {
+    "id": "opt_port_scan_when",
+    "translation": "任何时候。默认开启。"
+  },
+  {
+    "id": "opt_drop_invalid_packets",
+    "translation": "无效数据包"
+  },
+  {
+    "id": "opt_drop_invalid_packets_desc",
+    "translation": "丢弃不属于本机可跟踪的任何连接的数据包。"
+  },
+  {
+    "id": "opt_drop_invalid_packets_protects",
+    "translation": "游离和伪造的数据包，例如针对不存在连接的复位包。"
+  },
+  {
+    "id": "opt_drop_invalid_packets_breaks",
+    "translation": "正常使用中没有任何影响。本机发起连接的回复在此规则之前就被接受。"
+  },
+  {
+    "id": "opt_drop_invalid_packets_when",
+    "translation": "任何时候。默认开启。"
+  },
+  {
+    "id": "opt_drop_fragments",
+    "translation": "IP 分片过滤"
+  },
+  {
+    "id": "opt_drop_fragments_desc",
+    "translation": "在重组前丢弃 IPv4 碎片。会破坏分片到达的大 UDP 应答和隧道：DNSSEC 应答、WireGuard。"
+  },
+  {
+    "id": "opt_drop_fragments_protects",
+    "translation": "永不完成并占用内核重组内存的碎片洪水（RFC 8900 §3.7）。防火墙的其余部分只会看到重组后的数据包。"
+  },
+  {
+    "id": "opt_drop_fragments_breaks",
+    "translation": "每个大到无法一次到达的 IPv4 数据包：UDP 上的 DNSSEC 应答；沿途被分片的 VPN 或其他隧道——WireGuard、GRE、IP-in-IP。仅针对发往本机的流量；回环和路由流量不受影响。转发到本机地址的端口也算作发往本机的流量。"
+  },
+  {
+    "id": "opt_drop_fragments_when",
+    "translation": "您确定本机所依赖的服务不会有分片到达时。默认关闭。"
+  },
+  {
+    "id": "opt_bogon_filter",
+    "translation": "Bogon 地址过滤"
+  },
+  {
+    "id": "opt_bogon_filter_desc",
+    "translation": "丢弃私有和保留的 IPv4 源地址。在局域网中，请先把您自己的网络加入允许名单。"
+  },
+  {
+    "id": "opt_bogon_filter_protects",
+    "translation": "伪造源地址：11 个不应在公网流量中作为源地址出现的网段——私有网络、运营商 NAT、回环、链路本地、文档示例地址和保留地址。"
+  },
+  {
+    "id": "opt_bogon_filter_breaks",
+    "translation": "未加入允许名单的私有网络中的每台设备，除回环外的任何接口都包括，VPN 也算。DHCP 服务器，其客户端以 0.0.0.0 询问。网络设置页允许的 Docker 网络除外。"
+  },
+  {
+    "id": "opt_bogon_filter_when",
+    "translation": "主机是拥有静态地址的公网服务器时。在 NAT 之后，须等您自己的网络已在允许名单上。"
+  },
+  {
+    "id": "opt_connection_limit_per_ip",
+    "translation": "单 IP 最大连接数"
+  },
+  {
+    "id": "opt_connection_limit_per_ip_desc",
+    "translation": "限制单个地址可同时保持的连接数。"
+  },
+  {
+    "id": "opt_connection_limit_per_ip_protects",
+    "translation": "单个地址用大量打开的连接拖住主机：同时超过 100 个（或下方限制值）后，其新连接被丢弃。每个协议都计数。"
+  },
+  {
+    "id": "opt_connection_limit_per_ip_breaks",
+    "translation": "位于同一地址后的众多用户——办公室或运营商 NAT、本机前方的反向代理或 CDN。允许名单中的地址也计数。"
+  },
+  {
+    "id": "opt_connection_limit_per_ip_when",
+    "translation": "本机的任何单个客户端都不需要同时保持那么多连接时。默认关闭。"
+  },
+  {
+    "id": "opt_tcp_rst_flood",
+    "translation": "TCP RST 洪水防护"
+  },
+  {
+    "id": "opt_tcp_rst_flood_desc",
+    "translation": "限制单个地址可向本机发送的 TCP 复位数量，对活跃连接同样生效。"
+  },
+  {
+    "id": "opt_tcp_rst_flood_protects",
+    "translation": "复位洪水，其中包括针对活跃连接的伪造复位：来自同一地址每秒超过 100 个（或下方限制值）时会被丢弃。"
+  },
+  {
+    "id": "opt_tcp_rst_flood_breaks",
+    "translation": "每秒复位本机连接超过 100 个的对端：其余连接只能等待超时关闭，而无法正常关闭。允许名单中的地址也计数。"
+  },
+  {
+    "id": "opt_tcp_rst_flood_when",
+    "translation": "本机持有值得保护的长连接时。默认关闭。"
+  },
+  {
+    "id": "opt_drop_broadcast",
+    "translation": "丢弃广播"
+  },
+  {
+    "id": "opt_drop_broadcast_desc",
+    "translation": "丢弃局域网广播，部分 DHCP 应答会用到它。在局域网中请保持关闭。"
+  },
+  {
+    "id": "opt_drop_broadcast_protects",
+    "translation": "不防护任何恶意威胁——它只是移除广播流量；没有局域网的主机不需要这类广播流量。"
+  },
+  {
+    "id": "opt_drop_broadcast_breaks",
+    "translation": "以广播形式发送给续约客户端的 DHCP 应答，以及发往广播地址的其他任何内容。systemd-networkd 的首次租约仍可到达；其他 DHCP 客户端未经实测。"
+  },
+  {
+    "id": "opt_drop_broadcast_when",
+    "translation": "主机是无局域网的静态地址公网服务器时。"
+  },
+  {
+    "id": "opt_drop_multicast",
+    "translation": "丢弃组播"
+  },
+  {
+    "id": "opt_drop_multicast_desc",
+    "translation": "阻止本地发现（mDNS、DLNA）。在家庭网络中请保持关闭。"
+  },
+  {
+    "id": "opt_drop_multicast_protects",
+    "translation": "不防护任何恶意威胁——它只是移除组播流量；没有局域网的主机不需要这类组播流量。"
+  },
+  {
+    "id": "opt_drop_multicast_breaks",
+    "translation": "mDNS（Avahi、.local 名称）、SSDP 和 DLNA，以及所有其他组播。此开关不影响 IPv6 邻居发现：它在此规则之前就已决定。"
+  },
+  {
+    "id": "opt_drop_multicast_when",
+    "translation": "主机是无局域网的静态地址公网服务器时。"
+  },
+  {
+    "id": "opt_drop_anycast",
+    "translation": "丢弃任播"
+  },
+  {
+    "id": "opt_drop_anycast_desc",
+    "translation": "丢弃发往任播地址的流量。大多数主机没有任播地址，此开关对它们没有影响。"
+  },
+  {
+    "id": "opt_drop_anycast_protects",
+    "translation": "发往被内核归类为任播、而本机不应应答的地址的流量。"
+  },
+  {
+    "id": "opt_drop_anycast_breaks",
+    "translation": "只有刻意在任播地址上提供服务时。"
+  },
+  {
+    "id": "opt_drop_anycast_when",
+    "translation": "您知道本机持有不应应答的任播地址时。"
+  },
+  {
+    "id": "opt_log_blocked_connections",
+    "translation": "记录被拦截的连接"
+  },
+  {
+    "id": "opt_log_blocked_connections_desc",
+    "translation": "在“拦截记录”页面列出没有任何规则放行的内容。"
+  },
+  {
+    "id": "opt_log_blocked_connections_protects",
+    "translation": "不防护任何内容——它只记录，不拦截。"
+  },
+  {
+    "id": "opt_log_blocked_connections_breaks",
+    "translation": "没有影响。最多保留每分钟 60 行（或下方限制值）；easywall-core 停止时不记录任何内容。"
+  },
+  {
+    "id": "opt_log_blocked_connections_when",
+    "translation": "您想看看被拒绝的内容时，比如发现忘记开放的端口。"
+  },
+  {
+    "id": "opt_log_blocklist_connections",
+    "translation": "记录屏蔽名单"
+  },
+  {
+    "id": "opt_log_blocklist_connections_desc",
+    "translation": "在“拦截记录”页面列出屏蔽名单拒绝的内容。"
+  },
+  {
+    "id": "opt_log_blocklist_connections_protects",
+    "translation": "不防护任何内容——它只记录，不拦截。"
+  },
+  {
+    "id": "opt_log_blocklist_connections_breaks",
+    "translation": "没有影响。最多每分钟 60 行（或下方限制值）。"
+  },
+  {
+    "id": "opt_log_blocklist_connections_when",
+    "translation": "您想看看被屏蔽的地址是否还在尝试时。"
+  },
+  {
+    "id": "opt_log_feed_connections",
+    "translation": "记录订阅源"
+  },
+  {
+    "id": "opt_log_feed_connections_desc",
+    "translation": "在“拦截记录”页面列出订阅源拒绝的内容，以及是哪个订阅源。"
+  },
+  {
+    "id": "opt_log_feed_connections_protects",
+    "translation": "不防护任何内容——它只记录，不拦截。"
+  },
+  {
+    "id": "opt_log_feed_connections_breaks",
+    "translation": "没有影响。每个订阅源和地址族最多每分钟 60 行（或下方限制值）。"
+  },
+  {
+    "id": "opt_log_feed_connections_when",
+    "translation": "您想在信任某个订阅源之前先看看它拒绝了谁。"
+  },
+  {
+    "id": "feed_verdict_recommended",
+    "translation": "推荐"
+  },
+  {
+    "id": "feed_verdict_optional",
+    "translation": "可选"
+  },
+  {
+    "id": "feed_verdict_deliberate",
+    "translation": "仅在知道理由时"
+  },
+  {
+    "id": "feed_fp_none",
+    "translation": "几乎没有"
+  },
+  {
+    "id": "feed_fp_some",
+    "translation": "有一些"
+  },
+  {
+    "id": "feed_fp_notable",
+    "translation": "是的，较多"
+  },
+  {
+    "id": "feed_fp_yes",
+    "translation": "是的"
+  },
+  {
+    "id": "feed_fp_by_design",
+    "translation": "其设计如此"
+  },
+  {
+    "id": "feed_link_source",
+    "translation": "来源"
+  },
+  {
+    "id": "feed_link_terms",
+    "translation": "使用条款"
+  },
+  {
+    "id": "feed_spamhaus_drop_blocks",
+    "translation": "被劫持或落入犯罪分子手中的网段。"
+  },
+  {
+    "id": "feed_spamhaus_drop_fp_why",
+    "translation": "由人工筛选维护，且每个同类防火墙的默认集合都包含它。"
+  },
+  {
+    "id": "feed_dshield_blocks",
+    "translation": "过去三天扫描源最多的 20 个 /24 网络。"
+  },
+  {
+    "id": "feed_dshield_fp_why",
+    "translation": "二十个网络，每个都正在活跃扫描。"
+  },
+  {
+    "id": "feed_blocklist_de_blocks",
+    "translation": "fail2ban 报告的过去 48 小时内的攻击地址。"
+  },
+  {
+    "id": "feed_blocklist_de_fp_why",
+    "translation": "任何单一报告会让地址保留 48 小时。六月以来的样本中包含 Bingbot 和 StatusCake（9/9）、Googlebot（8/9）和 Applebot（最新样本）；如今还有 Cloudflare 的地址——在位于 Cloudflare 之后的网站上，它会拒绝您自己 CDN 的一部分。"
+  },
+  {
+    "id": "feed_blocklist_de_ssh_blocks",
+    "translation": "fail2ban 报告的过去 48 小时内的 SSH 攻击地址。"
+  },
+  {
+    "id": "feed_blocklist_de_ssh_fp_why",
+    "translation": "动态和回收地址，部分云主机。自 2026 年 1 月以来的任何样本中都没有搜索引擎爬虫或拨测服务。"
+  },
+  {
+    "id": "feed_blocklist_de_imap_blocks",
+    "translation": "fail2ban 报告的过去 48 小时内的 IMAP、POP3 和 SASL 攻击地址。"
+  },
+  {
+    "id": "feed_blocklist_de_imap_fp_why",
+    "translation": "与 SSH 列表相同；只在邮件主机上值得开启。"
+  },
+  {
+    "id": "feed_cins_blocks",
+    "translation": "CINS 传感器观测到的攻击地址；始终是最新的 15 000 个。"
+  },
+  {
+    "id": "feed_cins_fp_why",
+    "translation": "约十一分之一是云地址，而云地址会更换持有者。"
+  },
+  {
+    "id": "feed_et_compromised_blocks",
+    "translation": "已知被攻陷的主机。"
+  },
+  {
+    "id": "feed_et_compromised_fp_why",
+    "translation": "四分之一是 AWS 和 Google Cloud 的地址，它们会更换持有者。不适合接收来自云端的 webhook 或监测的主机。"
+  },
+  {
+    "id": "feed_ipsum_3_blocks",
+    "translation": "出现在 30 多个公开列表中至少三个上的地址。"
+  },
+  {
+    "id": "feed_ipsum_3_fp_why",
+    "translation": "多个列表的聚合，其中一些较为激进；它与上面的列表重叠，并包含 Tor 出口。"
+  },
+  {
+    "id": "feed_hagezi_tif_blocks",
+    "translation": "来自威胁情报来源、为 DNS 屏蔽而收集的地址。"
+  },
+  {
+    "id": "feed_hagezi_tif_fp_why",
+    "translation": "为 DNS 屏蔽构建的大型聚合，其中包含云主机和 Tor 出口。"
+  },
+  {
+    "id": "feed_tor_exits_blocks",
+    "translation": "每一个 Tor 出口节点。"
+  },
+  {
+    "id": "feed_tor_exits_fp_why",
+    "translation": "它会拒绝所有 Tor 用户，无论是否合法。仅适用于必须拒绝 Tor 的主机。"
+  },
+  {
+    "id": "options_help_summary",
+    "translation": "这会改变什么？"
+  },
+  {
+    "id": "options_help_protects",
+    "translation": "防护"
+  },
+  {
+    "id": "options_help_breaks",
+    "translation": "可能影响"
+  },
+  {
+    "id": "options_help_when",
+    "translation": "何时开启"
+  },
+  {
+    "id": "options_help_docs",
+    "translation": "文档中的章节"
+  },
+  {
+    "id": "options_which_title",
+    "translation": "应该开启哪些选项"
+  },
+  {
+    "id": "options_which_server",
+    "translation": "公网服务器，静态地址。"
+  },
+  {
+    "id": "options_which_server_body",
+    "translation": "除 IP 分片过滤外的所有“攻击防护”，外加 Bogon 地址过滤。"
+  },
+  {
+    "id": "options_which_nat",
+    "translation": "NAT 之后，或在局域网中。"
+  },
+  {
+    "id": "options_which_nat_body",
+    "translation": "SSH 暴力破解、SYN 洪水、端口扫描检测、无效数据包。您自己的网络加入允许名单后再加上 Bogon 过滤。广播、组播和任播保持关闭。"
+  },
+  {
+    "id": "options_which_containers",
+    "translation": "容器主机。"
+  },
+  {
+    "id": "options_which_containers_body",
+    "translation": "默认设置即可。开启 Docker 共存后 Bogon 过滤也是安全的：网桥网络被豁免。"
+  },
+  {
+    "id": "options_which_more",
+    "translation": "理由见{}。"
+  },
+  {
+    "id": "options_which_more_link",
+    "translation": "文档"
+  },
+  {
+    "id": "settings_subtitle",
+    "translation": "防火墙需要考虑的地址族和容器网络。"
+  },
+  {
+    "id": "settings_ipv6_desc",
+    "translation": "inet 表是否过滤 IPv6，以及哪些发现消息可以通过。"
+  },
+  {
+    "id": "settings_ipv6_filter",
+    "translation": "IPv6 的处理方式"
+  },
+  {
+    "id": "settings_ipv6_mode_block_desc",
+    "translation": "丢弃除回环外的所有 IPv6 流量。适用于完全不需要使用 IPv6 的主机。"
+  },
+  {
+    "id": "settings_ipv6_mode_block",
+    "translation": "丢弃"
+  },
+  {
+    "id": "settings_ipv6_mode_passthrough_desc",
+    "translation": "在查阅任何规则之前接受所有 IPv6。仅适用于已有其他设备——上游防火墙、云安全组——在过滤 IPv6 的主机。"
+  },
+  {
+    "id": "settings_ipv6_mode_passthrough",
+    "translation": "直接放行"
+  },
+  {
+    "id": "settings_ipv6_mode_filter_desc",
+    "translation": "每条规则同时适用于 IPv6 和 IPv4，IPv6 所需的 ICMPv6 类型被放行。几乎每台主机都应选此项。"
+  },
+  {
+    "id": "settings_ipv6_mode_filter",
+    "translation": "过滤"
+  },
+  {
+    "id": "settings_ipv6_filter_desc",
+    "translation": "表是 `inet`，这决定了 IPv6 是与 IPv4 走相同规则、绕过它们，还是直接丢弃。"
+  },
+  {
+    "id": "settings_ra",
+    "translation": "路由器通告"
+  },
+  {
+    "id": "settings_ra_desc",
+    "translation": "接受 ICMPv6 类型 133 和 134。大多数网络的无状态地址自动配置需要。"
+  },
+  {
+    "id": "settings_na",
+    "translation": "邻居通告"
+  },
+  {
+    "id": "settings_na_desc",
+    "translation": "接受 ICMPv6 类型 135 和 136，相当于 IPv6 的 ARP 请求与应答。"
+  },
+  {
+    "id": "settings_docker_desc",
+    "translation": "容器网桥使用私有地址段，否则会被 Bogon 过滤丢弃。"
+  },
+  {
+    "id": "settings_docker_detect",
+    "translation": "自动检测 Docker 网络"
+  },
+  {
+    "id": "settings_docker_detect_desc",
+    "translation": "查找本机上 Docker 创建的网桥网络。"
+  },
+  {
+    "id": "settings_docker_allow",
+    "translation": "允许检测到的网桥"
+  },
+  {
+    "id": "settings_docker_allow_desc",
+    "translation": "接受来自每个检测到的网桥 CIDR 的流量。没有此项，仅检测不会产生任何变化。"
+  },
+  {
+    "id": "settings_custom_networks",
+    "translation": "附加网络"
+  },
+  {
+    "id": "settings_custom_networks_help",
+    "translation": "每行一个 CIDR。无论检测是否找到，这些网络始终被允许。以 `#` 开头的行是注释。"
+  },
+  {
+    "id": "settings_invalid_network",
+    "translation": "未保存任何内容：其中一个网络不是 CIDR 网络，如 10.0.0.0/8。裸地址需要前缀长度。"
+  },
+  {
+    "id": "settings_saved_note",
+    "translation": "立即保存，并在下次{}时生效——此前显示为待处理更改。"
+  },
+  {
+    "id": "settings_ipv6_warn_title",
+    "translation": "注意：旧版 IPv6 开关名不副实"
+  },
+  {
+    "id": "settings_ipv6_warn_body",
+    "translation": "2.5.0 之前的 IPv6 开/关设置项已移除。该开关的*关闭*状态按文档应让 IPv6 保持未过滤，实际却相反：所有规则仍然适用，仅 ICMPv6 豁免被移除，导致 IPv6 被过滤且无法正常工作。现有配置已迁移到*过滤*。"
+  },
+  {
+    "id": "settings_docker_card_title",
+    "translation": "Docker 为何需要特殊处理"
+  },
+  {
+    "id": "settings_docker_card_body",
+    "translation": "Docker 会写入自己的 nftables 规则。easywall 在屏蔽名单之前放行网桥地址段，容器流量因此保持畅通。"
+  },
+  {
+    "id": "settings_docker_card_note",
+    "translation": "网桥在应用规则时检测。之后创建的网络需要重新应用，或在上方手动添加。"
+  },
+  {
+    "id": "settings_routing",
+    "translation": "路由流量"
+  },
+  {
+    "id": "settings_routing_desc",
+    "translation": "对本机转发而非接收的流量如何处理——在两个接口之间，或从容器流出。"
+  },
+  {
+    "id": "settings_routing_closed",
+    "translation": "不转发任何流量"
+  },
+  {
+    "id": "settings_routing_closed_desc",
+    "translation": "除 Docker 共存允许的内容外不做任何转发。普通服务器的正确答案，反正它本来也不路由任何东西。"
+  },
+  {
+    "id": "settings_routing_networks",
+    "translation": "路由这些网络"
+  },
+  {
+    "id": "settings_routing_networks_desc",
+    "translation": "源或目标位于下方网络之一的流量被转发，其余不转发。"
+  },
+  {
+    "id": "settings_routing_open",
+    "translation": "不干预路由流量"
+  },
+  {
+    "id": "settings_routing_open_desc",
+    "translation": "easywall 不再对转发内容发表意见，只过滤发往本机的流量。适用于对端不断变化的路由器。"
+  },
+  {
+    "id": "settings_routing_networks_label",
+    "translation": "允许路由的网络"
+  },
+  {
+    "id": "settings_routing_networks_help",
+    "translation": "每行一个 CIDR。仅在*路由这些网络*下读取。以 `#` 开头的行是注释。"
+  },
+  {
+    "id": "settings_routing_card_title",
+    "translation": "为什么这点需要专门说明"
+  },
+  {
+    "id": "settings_routing_card_body",
+    "translation": "easywall 的 forward 链默认丢弃，且那里的丢弃是最终的——其他地方的接受规则救不了同一个数据包。因此路由流量的主机必须在这里说明。"
+  },
+  {
+    "id": "settings_routing_card_note",
+    "translation": "无论此设置如何，Docker 的网络都会通过。开启共存本身就已经是这份声明。"
+  },
+  {
+    "id": "system_subtitle",
+    "translation": "当规则改错时把您救回来的安全网。"
+  },
+  {
+    "id": "system_acceptance_desc",
+    "translation": "应用后，easywall 会等待您确认。没有确认，之前的规则就会恢复。"
+  },
+  {
+    "id": "system_warn_title",
+    "translation": "不要在远程主机上关闭它"
+  },
+  {
+    "id": "system_warn_body",
+    "translation": "没有规则确认窗口时，应用即为最终结果。一条关闭您自己 SSH 端口的规则，会让您除了控制台之外无路可回。"
+  },
+  {
+    "id": "system_timeout_title",
+    "translation": "如何选择超时时间"
+  },
+  {
+    "id": "system_timeout_body",
+    "translation": "时间要足够长，让您能打开第二个连接并测试更改；也要足够短，确保即使把自己锁在门外，也能自动恢复，不至于耗费整个下午。"
+  },
+  {
+    "id": "system_timeout_note",
+    "translation": "120 秒适合多数情况。如果您的检查不止是一次 SSH 登录，请调大。"
+  },
+  {
+    "id": "acme_port_label",
+    "translation": "端口 80，用于证书续期"
+  },
+  {
+    "id": "acme_port_open",
+    "translation": "已在您的规则中开放"
+  },
+  {
+    "id": "acme_port_restricted",
+    "translation": "在您的规则中，但限于特定来源。证书颁发机构从公网访问您——请检查您的限制是否允许。"
+  },
+  {
+    "id": "acme_port_closed",
+    "translation": "不在您的规则中——续期将失败。请在端口页面添加端口 80。"
+  },
+  {
+    "id": "acme_port_unknown",
+    "translation": "核心服务不可达时无法检查"
+  },
+  {
+    "id": "system_telemetry_title",
+    "translation": "安装量统计"
+  },
+  {
+    "id": "system_telemetry_desc",
+    "translation": "一个关键修复在十台安装和一万台安装中的意义不同。统计是分辨两者的唯一办法——也是判断修复是否覆盖了大多数安装的办法。"
+  },
+  {
+    "id": "system_telemetry_switch_desc",
+    "translation": "每天一次，发送本机生成的随机标识符和 easywall 运行的版本。不是主机名，不是地址，不是规则，不是任何配置项的计数。关闭后次日即不再发送；标识符保存在您的数据目录中，可删除。"
+  },
+  {
+    "id": "system_telemetry_endpoint",
+    "translation": "发送到"
+  },
+  {
+    "id": "telemetry_prompt_title",
+    "translation": "可以计入本次安装吗？"
+  },
+  {
+    "id": "telemetry_prompt_body",
+    "translation": "统计当前处于关闭状态。每天它会发送本机生成的随机标识符和版本，仅此而已——让我们能看到有多少安装正在运行，以及关键修复是否覆盖了它们。"
+  },
+  {
+    "id": "telemetry_prompt_detail",
+    "translation": "另一端不会记录您的地址。您可以随时在“系统”页面更改。"
+  },
+  {
+    "id": "telemetry_prompt_more",
+    "translation": "具体发送什么"
+  },
+  {
+    "id": "telemetry_prompt_yes",
+    "translation": "好的，计入"
+  },
+  {
+    "id": "telemetry_prompt_no",
+    "translation": "不了，谢谢"
+  },
+  {
+    "id": "telemetry_prompt_never",
+    "translation": "不再询问"
+  },
+  {
+    "id": "telemetry_prompt_saved_yes",
+    "translation": "统计已开启。谢谢。"
+  },
+  {
+    "id": "telemetry_prompt_saved_no",
+    "translation": "统计保持关闭。下次功能更新后您会被再次询问。"
+  },
+  {
+    "id": "telemetry_prompt_saved_never",
+    "translation": "不会再询问。您仍可在“系统”页面开启统计。"
+  },
+  {
+    "id": "provenance_from_env",
+    "translation": "由环境变量设置——{{.Variable}}"
+  },
+  {
+    "id": "provenance_overridden",
+    "translation": "环境变量要求 {{.Variable}} = {{.Env}}——在此被覆盖"
+  },
+  {
+    "id": "provenance_reset",
+    "translation": "重置为环境变量的值"
+  },
+  {
+    "id": "provenance_reset_done",
+    "translation": "已删除保存的值。环境变量的值现已生效。"
+  },
+  {
+    "id": "apply_subtitle",
+    "translation": "将暂存的规则推送到内核，然后在窗口关闭前确认它们工作正常。"
+  },
+  {
+    "id": "apply_lead_pending",
+    "translation": "新规则已生效但尚未确认。请打开第二个连接，确认仍能访问本机——然后确认。"
+  },
+  {
+    "id": "apply_lead_accepted",
+    "translation": "规则已确认并保持生效。"
+  },
+  {
+    "id": "apply_lead_rolled_back",
+    "translation": "窗口在无人确认的情况下关闭，之前的规则已恢复。您暂存的内容没有丢失——检查后再重新应用。"
+  },
+  {
+    "id": "apply_lead_rolled_back_operator",
+    "translation": "您回滚了更改，之前的规则已重新生效。您暂存的内容没有丢失——检查后再重新应用。"
+  },
+  {
+    "id": "apply_lead_rolled_back_panic",
+    "translation": "紧急模式已结束规则确认窗口。已存储的规则已恢复为本次应用前的状态；在控制台结束紧急模式之前，规则表会一直保持停用状态。您暂存的内容不会丢失。"
+  },
+  {
+    "id": "apply_lead_staged",
+    "translation": "您有暂存的更改，运行中的防火墙尚未加载它们。"
+  },
+  {
+    "id": "apply_lead_clean",
+    "translation": "运行中的防火墙与暂存内容一致。没有可应用的内容。"
+  },
+  {
+    "id": "apply_confirm_action",
+    "translation": "确认规则"
+  },
+  {
+    "id": "apply_changes_action",
+    "translation": "应用更改"
+  },
+  {
+    "id": "apply_nothing_staged",
+    "translation": "没有可应用的暂存内容"
+  },
+  {
+    "id": "apply_staged_warning",
+    "translation": "暂存的更改正在等待。在您应用它们之前，它们不生效。"
+  },
+  {
+    "id": "apply_rolled_back_toast",
+    "translation": "规则已回滚——窗口在无人确认的情况下关闭。"
+  },
+  {
+    "id": "apply_rolled_back_operator_toast",
+    "translation": "规则已应您的要求回滚。"
+  },
+  {
+    "id": "apply_rolled_back_panic_toast",
+    "translation": "窗口被紧急模式结束。"
+  },
+  {
+    "id": "apply_how_title",
+    "translation": "应用的工作原理"
+  },
+  {
+    "id": "apply_step1_title",
+    "translation": "规则生效"
+  },
+  {
+    "id": "apply_step1_desc",
+    "translation": "暂存的集合立即推送到内核并开始过滤流量。"
+  },
+  {
+    "id": "apply_step2_title",
+    "translation": "您检查"
+  },
+  {
+    "id": "apply_step2_desc",
+    "translation": "打开*第二个*连接——保持当前这个——确认 SSH 和您的服务仍有响应。"
+  },
+  {
+    "id": "apply_step3_title",
+    "translation": "确认，或什么都不做"
+  },
+  {
+    "id": "apply_step3_desc",
+    "translation": "确认会保留新规则。什么都不做，窗口关闭时就会恢复之前的集合——这正是您刚把自己锁在外面时的救命机制。"
+  },
+  {
+    "id": "apply_window_title",
+    "translation": "窗口时长"
+  },
+  {
+    "id": "apply_window_body",
+    "translation": "未确认的应用会在多久后回滚，可在{}中设置。"
+  },
+  {
+    "id": "apply_window_note",
+    "translation": "短到锁在外面时能迅速自愈，又长到足以真正测试。默认为 120 秒。"
+  },
+  {
+    "id": "apply_preview_incomplete",
+    "translation": "此预览的一部分无法从核心服务读取。下方显示的内容可能不完整——决定前请重新加载。"
+  },
+  {
+    "id": "apply_preview_title",
+    "translation": "变更内容"
+  },
+  {
+    "id": "apply_set_tcp",
+    "translation": "TCP 端口"
+  },
+  {
+    "id": "apply_set_udp",
+    "translation": "UDP 端口"
+  },
+  {
+    "id": "apply_set_blocklist",
+    "translation": "屏蔽名单"
+  },
+  {
+    "id": "apply_set_allowlist",
+    "translation": "允许名单"
+  },
+  {
+    "id": "apply_set_feeds",
+    "translation": "订阅源"
+  },
+  {
+    "id": "apply_set_forwarding",
+    "translation": "端口转发"
+  },
+  {
+    "id": "apply_set_custom",
+    "translation": "自定义规则"
+  },
+  {
+    "id": "apply_set_options",
+    "translation": "选项"
+  },
+  {
+    "id": "apply_live_unconfirmed_one",
+    "translation": "{{.N}} 项更改已生效但未确认。"
+  },
+  {
+    "id": "apply_live_unconfirmed_many",
+    "translation": "{{.N}} 项更改已生效但未确认。"
+  },
+  {
+    "id": "apply_config_unrecorded",
+    "translation": "进入内核的配置在此版本之前未被记录，因此仅列出规则更改。下次应用会记录它。"
+  },
+  {
+    "id": "apply_anyway",
+    "translation": "仍然应用"
+  },
+  {
+    "id": "apply_verdict_open",
+    "translation": "可达"
+  },
+  {
+    "id": "apply_verdict_blocked",
+    "translation": "会阻止新连接"
+  },
+  {
+    "id": "apply_verdict_unknown",
+    "translation": "无法判断"
+  },
+  {
+    "id": "reach_no_address",
+    "translation": "无法读取此请求的来源地址，因此无法对其作出任何判断。"
+  },
+  {
+    "id": "reach_proxied",
+    "translation": "请求经由代理。那是代理的地址，不是您的。"
+  },
+  {
+    "id": "reach_trusted_proxy",
+    "translation": "您经由可信代理访问。地址是您的，但您的浏览器所连接的端口是代理的，从这里无法看到。"
+  },
+  {
+    "id": "reach_loopback",
+    "translation": "您通过回环接口连接，它在查阅任何规则之前即被接受。"
+  },
+  {
+    "id": "reach_ipv6_passthrough",
+    "translation": "IPv6 设置为直接放行，因此所有 IPv6 流量在检查任何规则之前就会被接受。"
+  },
+  {
+    "id": "reach_ipv6_blocked",
+    "translation": "IPv6 设置为丢弃，因此所有 IPv6 流量在查阅任何规则之前即被丢弃。"
+  },
+  {
+    "id": "reach_bogon_filter",
+    "translation": "Bogon 地址过滤会丢弃从外部接口进入的私有源地址。由于无法从这里得知您的数据包从哪个接口进入，因此无法确定流量会被放行还是丢弃。"
+  },
+  {
+    "id": "reach_docker_network",
+    "translation": "您的地址位于设置中列出的 Docker 网络内，已被接受。"
+  },
+  {
+    "id": "reach_docker_bridge",
+    "translation": "您的地址位于 Docker 自动分配网桥网络的范围内。这些范围在应用规则时被检测，无法从这里列出。"
+  },
+  {
+    "id": "reach_blocklisted",
+    "translation": "您的地址在屏蔽名单上，该名单先于允许名单查询——两个名单都在也仍被拦截。"
+  },
+  {
+    "id": "reach_allowlisted",
+    "translation": "您的地址在允许名单上，无论端口规则怎么说都会被接受。"
+  },
+  {
+    "id": "reach_in_feed",
+    "translation": "您的地址位于订阅源 {{.Feed}} 中，该订阅源会在任何端口规则之前丢弃流量。请将您的地址加入允许名单，以保持可达。"
+  },
+  {
+    "id": "reach_feeds_unreadable",
+    "translation": "订阅源已开启，而您的地址是否在其中一个里尚不可知：核心服务无法说明，或某个订阅源尚未抓取。其副本加载时不会经过规则确认窗口。"
+  },
+  {
+    "id": "reach_port_open",
+    "translation": "端口 {{.Port}} 在暂存的集合中是开放的。"
+  },
+  {
+    "id": "reach_port_source_mismatch",
+    "translation": "端口 {{.Port}} 仅对其规则所列的来源地址开放，而您的地址不在其中。"
+  },
+  {
+    "id": "reach_custom_rules",
+    "translation": "上述都未能判定，且存在自定义规则。它们附加在其他所有内容之后，无法从这里读取。"
+  },
+  {
+    "id": "reach_no_rule",
+    "translation": "端口 {{.Port}} 在暂存的集合中未开放，且您的地址不在允许名单上。"
+  },
+  {
+    "id": "apply_verdict_note",
+    "translation": "这说的是*新*连接。您正在读这行字的连接在应用期间会保持打开，因此证明不了什么——请打开第二个连接并在那里检查。"
+  },
+  {
+    "id": "log_filter",
+    "translation": "筛选条目"
+  },
+  {
+    "id": "log_filter_label",
+    "translation": "筛选审计日志"
+  },
+  {
+    "id": "log_no_match",
+    "translation": "没有匹配的条目。"
+  },
+  {
+    "id": "nav_blocked",
+    "translation": "拦截记录"
+  },
+  {
+    "id": "blocked_title",
+    "translation": "被拦截的流量"
+  },
+  {
+    "id": "blocked_subtitle",
+    "translation": "防火墙拒绝了什么，最新的在前。"
+  },
+  {
+    "id": "blocked_recent",
+    "translation": "被拒绝的数据包"
+  },
+  {
+    "id": "blocked_live_on",
+    "translation": "实时 · 每 5 秒"
+  },
+  {
+    "id": "blocked_live_paused",
+    "translation": "已暂停"
+  },
+  {
+    "id": "blocked_live_paused_pointer",
+    "translation": "指向表格时已暂停"
+  },
+  {
+    "id": "blocked_live_paused_focus",
+    "translation": "在表格中操作时已暂停"
+  },
+  {
+    "id": "blocked_live_pause",
+    "translation": "暂停"
+  },
+  {
+    "id": "blocked_live_resume",
+    "translation": "继续"
+  },
+  {
+    "id": "blocked_live_new_one",
+    "translation": "1 条新条目"
+  },
+  {
+    "id": "blocked_live_new_many",
+    "translation": "{{.N}} 条新条目"
+  },
+  {
+    "id": "blocked_count",
+    "translation": "{{.N}} / 共 {{.M}} 条"
+  },
+  {
+    "id": "blocked_col_time",
+    "translation": "时间"
+  },
+  {
+    "id": "blocked_col_iface",
+    "translation": "接口"
+  },
+  {
+    "id": "blocked_col_flow",
+    "translation": "源 → 目标"
+  },
+  {
+    "id": "blocked_col_proto",
+    "translation": "协议"
+  },
+  {
+    "id": "blocked_col_rule",
+    "translation": "规则"
+  },
+  {
+    "id": "blocked_col_actions",
+    "translation": "操作"
+  },
+  {
+    "id": "blocked_filter_label",
+    "translation": "筛选被拒绝的数据包"
+  },
+  {
+    "id": "blocked_filter_src",
+    "translation": "来源"
+  },
+  {
+    "id": "blocked_filter_dst",
+    "translation": "目标"
+  },
+  {
+    "id": "blocked_filter_port",
+    "translation": "端口"
+  },
+  {
+    "id": "blocked_filter_proto",
+    "translation": "协议"
+  },
+  {
+    "id": "blocked_filter_rule",
+    "translation": "规则"
+  },
+  {
+    "id": "blocked_filter_iface",
+    "translation": "接口"
+  },
+  {
+    "id": "blocked_filter_any",
+    "translation": "任意"
+  },
+  {
+    "id": "blocked_filter_country",
+    "translation": "国家/地区"
+  },
+  {
+    "id": "blocked_only_country",
+    "translation": "仅该国/地区"
+  },
+  {
+    "id": "blocked_country_core_old",
+    "translation": "核心服务比此界面旧，无法分页其日志；国家/地区视图只显示最新条目。请将 easywall-core 升级到相同版本。"
+  },
+  {
+    "id": "blocked_filter_apply",
+    "translation": "筛选"
+  },
+  {
+    "id": "blocked_filter_clear",
+    "translation": "清除"
+  },
+  {
+    "id": "blocked_filter_unread",
+    "translation": "无法读取该筛选条件，因此显示全部内容。可填地址、网络（如 203.0.113.0/24）或 1 到 65535 的端口。"
+  },
+  {
+    "id": "blocked_detail",
+    "translation": "详情"
+  },
+  {
+    "id": "blocked_detail_time",
+    "translation": "接收时间"
+  },
+  {
+    "id": "blocked_detail_flags",
+    "translation": "TCP 标志"
+  },
+  {
+    "id": "blocked_detail_ct",
+    "translation": "连接状态"
+  },
+  {
+    "id": "blocked_detail_ttl",
+    "translation": "TTL"
+  },
+  {
+    "id": "blocked_detail_sport",
+    "translation": "源端口"
+  },
+  {
+    "id": "blocked_detail_hook",
+    "translation": "链"
+  },
+  {
+    "id": "blocked_detail_mark",
+    "translation": "标记"
+  },
+  {
+    "id": "blocked_detail_icmp",
+    "translation": "ICMP 类型/代码"
+  },
+  {
+    "id": "blocked_staged",
+    "translation": "{{.N}} 项暂存——应用"
+  },
+  {
+    "id": "blocked_core_unreachable",
+    "translation": "无法确认当前是否正在记录，因此暂不显示数据，以免展示不准确的信息。"
+  },
+  {
+    "id": "blocked_empty_off",
+    "translation": "没有记录任何内容。所有日志开关都关闭，这是默认值——打开其中一个，被拒绝的内容会显示在这里。"
+  },
+  {
+    "id": "blocked_empty_off_link",
+    "translation": "打开日志开关"
+  },
+  {
+    "id": "blocked_empty_quiet",
+    "translation": "自 {{.Since}} 以来没有任何内容被拒绝。"
+  },
+  {
+    "id": "blocked_no_match",
+    "translation": "没有匹配此筛选条件的被拒数据包。"
+  },
+  {
+    "id": "blocked_not_listening_bind",
+    "translation": "数据包日志未运行，因此这里不会出现新内容；需要记录的数据包会改为写入内核日志。NFLOG 组 {{.Group}}：{{.Reason}}"
+  },
+  {
+    "id": "blocked_not_listening_stopped",
+    "translation": "数据包日志曾运行但已停止；在 easywall-core 重启之前，任何内容都不会被记录，包括内核日志。NFLOG 组 {{.Group}}：{{.Reason}}"
+  },
+  {
+    "id": "blocked_lost",
+    "translation": "{{.N}} 批数据到达速度超过读取速度，在到达此页面之前就被内核丢弃。"
+  },
+  {
+    "id": "blocked_rule_ssh",
+    "translation": "SSH 暴力破解"
+  },
+  {
+    "id": "blocked_rule_icmp_flood",
+    "translation": "ICMP Flood（ICMP 洪水）"
+  },
+  {
+    "id": "blocked_rule_syn_flood",
+    "translation": "SYN Flood（SYN 洪水）"
+  },
+  {
+    "id": "blocked_rule_tcp_rst",
+    "translation": "TCP RST 洪水"
+  },
+  {
+    "id": "blocked_rule_portscan",
+    "translation": "端口扫描"
+  },
+  {
+    "id": "blocked_rule_invalid",
+    "translation": "无效数据包"
+  },
+  {
+    "id": "blocked_rule_fragment",
+    "translation": "分片数据包"
+  },
+  {
+    "id": "blocked_rule_bogon",
+    "translation": "Bogon 源地址"
+  },
+  {
+    "id": "blocked_rule_blocklist",
+    "translation": "屏蔽名单"
+  },
+  {
+    "id": "blocked_rule_feed",
+    "translation": "订阅源"
+  },
+  {
+    "id": "blocked_rule_drop",
+    "translation": "默认丢弃"
+  },
+  {
+    "id": "blocked_rule_other",
+    "translation": "其他规则"
+  },
+  {
+    "id": "blocked_why_ipv6_blocked",
+    "translation": "IPv6 现在会在检查任何规则之前直接丢弃，且不记录日志。这条数据包是在该设置生效之前被记录的。"
+  },
+  {
+    "id": "blocked_why_ipv6_passthrough",
+    "translation": "IPv6 现在会在检查任何规则之前直接放行。这条数据包是在该设置生效之前被记录的。"
+  },
+  {
+    "id": "blocked_why_icmp_accepted_now",
+    "translation": "{{.Proto}} 类型 {{.Type}} 现在已被接受——这一条来自那之前。"
+  },
+  {
+    "id": "blocked_why_blocklisted_now",
+    "translation": "此来源现在已在屏蔽名单上——这一条来自那之前。"
+  },
+  {
+    "id": "blocked_why_allowlisted_now",
+    "translation": "此来源现在已在允许名单上——这一条来自那之前。"
+  },
+  {
+    "id": "blocked_why_ping_off",
+    "translation": "ping 已在{}中关闭。"
+  },
+  {
+    "id": "blocked_why_ping_off_link",
+    "translation": "选项"
+  },
+  {
+    "id": "blocked_why_icmp_type",
+    "translation": "{{.Proto}} 类型 {{.Type}} 不被接受。"
+  },
+  {
+    "id": "blocked_why_icmp_untyped",
+    "translation": "该 {{.Proto}} 类型不被接受；它是在 easywall 开始记录类型之前被记录的。"
+  },
+  {
+    "id": "blocked_why_no_port",
+    "translation": "它不携带任何规则可开放的端口——只有允许名单或自定义规则能放行它。"
+  },
+  {
+    "id": "blocked_why_port_closed",
+    "translation": "端口 {{.Port}}/{{.Proto}} 未开放。"
+  },
+  {
+    "id": "blocked_why_port_forwarded",
+    "translation": "{{.Port}}/{{.Proto}} 仅对转发到容器的流量开放，不对本机开放。"
+  },
+  {
+    "id": "blocked_why_port_sources",
+    "translation": "{{.Port}}/{{.Proto}} 仅对 {{.Sources}} 开放。"
+  },
+  {
+    "id": "blocked_why_port_open_now",
+    "translation": "{{.Port}}/{{.Proto}} 现在已开放——这一条来自那之前。"
+  },
+  {
+    "id": "blocked_action_allowlist",
+    "translation": "加入允许名单"
+  },
+  {
+    "id": "blocked_action_blocklist",
+    "translation": "加入屏蔽名单"
+  },
+  {
+    "id": "blocked_action_open",
+    "translation": "开放 {{.Port}}"
+  },
+  {
+    "id": "blocked_action_edit_blocklist",
+    "translation": "编辑屏蔽名单"
+  },
+  {
+    "id": "blocked_port_description",
+    "translation": "从“拦截记录”中开放"
+  },
+  {
+    "id": "blocked_staged_allowlist",
+    "translation": "已暂存到允许名单。在您应用之前不会有任何变化。"
+  },
+  {
+    "id": "blocked_staged_blocklist",
+    "translation": "已暂存到屏蔽名单。在您应用之前不会有任何变化。"
+  },
+  {
+    "id": "blocked_staged_port",
+    "translation": "端口规则已暂存。在您应用之前不会有任何变化。"
+  },
+  {
+    "id": "blocked_refused_lockout",
+    "translation": "未暂存：那将阻断来自您自己地址的新连接。它是您当前登录所用的地址。"
+  },
+  {
+    "id": "blocked_refused_proxy",
+    "translation": "未暂存：那是所有请求到达此界面所经由的代理。屏蔽它会切断包括您在内的所有使用者。"
+  },
+  {
+    "id": "blocked_refused_already",
+    "translation": "已经在那里了——无需暂存。"
+  },
+  {
+    "id": "blocked_refused_invalid",
+    "translation": "未暂存：无法读取该操作或地址。"
+  },
+  {
+    "id": "blocked_refused_unknown",
+    "translation": "未暂存：无法读取防火墙设置，因此无法检查这是否会把您锁在外面。"
+  },
+  {
+    "id": "blocked_lookup_redirected",
+    "translation": "下载被重定向到 GitHub 之外的主机，已被拒绝"
+  },
+  {
+    "id": "blocked_col_country",
+    "translation": "国家/地区"
+  },
+  {
+    "id": "blocked_col_country_title",
+    "translation": "该地址块注册所属的国家/地区。VPN、云服务和 Tor 出口的实际位置或流量来源不一定与该注册地一致。"
+  },
+  {
+    "id": "blocked_action_block_country",
+    "translation": "屏蔽国家/地区"
+  },
+  {
+    "id": "blocked_action_country_named",
+    "translation": "屏蔽国家/地区：{{.Name}}"
+  },
+  {
+    "id": "blocked_staged_country",
+    "translation": "国家/地区已暂存。其列表现在开始抓取；在您应用之前不会有任何变化。"
+  },
+  {
+    "id": "blocked_lookup_loaded",
+    "translation": "国家/地区列：ipverse 的列表，{{.Ranges}} 个范围，覆盖 {{.Countries}} 个国家/地区，检查于 {{.Checked}}。"
+  },
+  {
+    "id": "blocked_lookup_loading",
+    "translation": "国家/地区列：ipverse 的列表尚未加载，因此每行都显示 —。"
+  },
+  {
+    "id": "blocked_lookup_failed",
+    "translation": "上次检查失败：{{.Reason}}。当前使用的列表保持不变。"
+  },
+  {
+    "id": "blocked_lookup_off",
+    "translation": "没有国家/地区列：在 web.toml 中设置 `country_lookup = true` 即可添加。{}"
+  },
+  {
+    "id": "blocked_lookup_off_link",
+    "translation": "它下载什么"
+  },
+  {
+    "id": "password_subtitle",
+    "translation": "登录此界面所用的密码。修改后您在本设备上保持登录状态。"
+  },
+  {
+    "id": "password_hint",
+    "translation": "至少 12 个字符，须包含数字和符号。"
+  },
+  {
+    "id": "password_storage_title",
+    "translation": "它是如何存储的"
+  },
+  {
+    "id": "password_storage_body",
+    "translation": "使用 Argon2id 和每密码独立的盐进行哈希。明文永远不会被写入任何地方，这也意味着它无法被找回——只能重置。"
+  },
+  {
+    "id": "password_lost_title",
+    "translation": "如果丢失"
+  },
+  {
+    "id": "password_lost_body",
+    "translation": "没有密码重置链接——此界面不会发送邮件，也不会访问任何外部服务。找回账户需要在本机上编辑 Web 配置：修改 `password` 行；如果已设置二次验证，还需要修改 `totp_secret`、`recovery_codes`，以及数据目录中的 `passkeys.json` 文件。{}"
+  },
+  {
+    "id": "totp_read_more",
+    "translation": "关于二次验证的更多内容"
+  },
+  {
+    "id": "gate_title",
+    "translation": "设置二次验证后才能继续"
+  },
+  {
+    "id": "gate_body",
+    "translation": "仅靠密码可能被猜到、被复用，或从其他网站的泄露中读到。easywall 在让您接触防火墙之前还需要一样东西。请在下方设置身份验证器应用——大约需要一分钟，您还会得到八个恢复码，以防手机丢失。"
+  },
+  {
+    "id": "totp_card_title",
+    "translation": "二次验证"
+  },
+  {
+    "id": "totp_state_on",
+    "translation": "开启"
+  },
+  {
+    "id": "totp_state_off",
+    "translation": "关闭"
+  },
+  {
+    "id": "totp_on_body",
+    "translation": "八个恢复码还剩 {{.N}} 个。"
+  },
+  {
+    "id": "totp_off_body",
+    "translation": "尚未设置。设置之后，仅凭被盗的密码将无法打开此界面。"
+  },
+  {
+    "id": "totp_set_up",
+    "translation": "设置二次验证"
+  },
+  {
+    "id": "totp_new_codes",
+    "translation": "生成新恢复码"
+  },
+  {
+    "id": "totp_turn_off",
+    "translation": "关闭"
+  },
+  {
+    "id": "totp_setup_title",
+    "translation": "扫码"
+  },
+  {
+    "id": "totp_scan",
+    "translation": "用身份验证器应用扫描此二维码。"
+  },
+  {
+    "id": "totp_or_type",
+    "translation": "或手动输入此密钥："
+  },
+  {
+    "id": "totp_qr_alt",
+    "translation": "身份验证器应用的二维码"
+  },
+  {
+    "id": "totp_server_time",
+    "translation": "服务器时间："
+  },
+  {
+    "id": "totp_code_label",
+    "translation": "应用中的验证码"
+  },
+  {
+    "id": "totp_confirm",
+    "translation": "确认"
+  },
+  {
+    "id": "totp_recover_title",
+    "translation": "如果验证码始终不匹配"
+  },
+  {
+    "id": "totp_recover_help",
+    "translation": "验证码不匹配几乎总是因为本机时钟不准，而不是输错了数字。您可以借助上面已显示密钥对应的八个恢复码完成设置。校正时钟后，您刚配对的身份验证器就会开始工作——无需重新设置。"
+  },
+  {
+    "id": "totp_recover_ack",
+    "translation": "我已知晓验证码无法通过验证，希望改用恢复码完成设置。"
+  },
+  {
+    "id": "totp_recover_submit",
+    "translation": "用恢复码完成"
+  },
+  {
+    "id": "totp_codes_title",
+    "translation": "恢复码"
+  },
+  {
+    "id": "totp_codes_once",
+    "translation": "这些不会再显示第二次。"
+  },
+  {
+    "id": "totp_copy",
+    "translation": "复制恢复码"
+  },
+  {
+    "id": "totp_copied",
+    "translation": "恢复码已复制"
+  },
+  {
+    "id": "totp_copy_failed",
+    "translation": "无法复制——请选中上方的恢复码手动复制"
+  },
+  {
+    "id": "totp_enabled",
+    "translation": "二次验证已开启。请把八个恢复码保存在安全的地方——它们不会再显示第二次。"
+  },
+  {
+    "id": "totp_disabled",
+    "translation": "二次验证已关闭。"
+  },
+  {
+    "id": "factor_last",
+    "translation": "这是您唯一的二次验证方式。关闭它之前请先添加另一种。"
+  },
+  {
+    "id": "totp_recovery_renewed",
+    "translation": "已生成新的恢复码。之前的八个不再有效。"
+  },
+  {
+    "id": "totp_recovery_needs_factor",
+    "translation": "尚未开启二次验证，无法生成恢复码。请先在下方设置。"
+  },
+  {
+    "id": "totp_code_wrong",
+    "translation": "该验证码无效。"
+  },
+  {
+    "id": "totp_setup_expired",
+    "translation": "设置已超时。请重新开始。"
+  },
+  {
+    "id": "totp_not_saved",
+    "translation": "验证码正确，但二次验证设置未能保存。请检查磁盘后重试——当前设置页面会保持打开。"
+  },
+  {
+    "id": "totp_clock_behind_one",
+    "translation": "验证码正确，但本服务器时钟约慢 {{.N}} 分钟。请校正服务器时钟后重试。"
+  },
+  {
+    "id": "totp_clock_behind_many",
+    "translation": "验证码正确，但本服务器时钟约慢 {{.N}} 分钟。请校正服务器时钟后重试。"
+  },
+  {
+    "id": "totp_clock_ahead_one",
+    "translation": "验证码正确，但本服务器时钟约快 {{.N}} 分钟。请校正服务器时钟后重试。"
+  },
+  {
+    "id": "totp_clock_ahead_many",
+    "translation": "验证码正确，但本服务器时钟约快 {{.N}} 分钟。请校正服务器时钟后重试。"
+  },
+  {
+    "id": "passkey_card_title",
+    "translation": "通行密钥"
+  },
+  {
+    "id": "passkey_card_empty",
+    "translation": "尚未添加任何通行密钥。"
+  },
+  {
+    "id": "passkey_added_on",
+    "translation": "添加于"
+  },
+  {
+    "id": "passkey_add",
+    "translation": "添加通行密钥"
+  },
+  {
+    "id": "passkey_remove",
+    "translation": "移除"
+  },
+  {
+    "id": "passkey_name_label",
+    "translation": "该给它起什么名字？"
+  },
+  {
+    "id": "passkey_name_required",
+    "translation": "请给这个通行密钥起个名字——最多 64 个字符——以便日后区分。"
+  },
+  {
+    "id": "passkey_added_no_codes",
+    "translation": "通行密钥已添加，但恢复码无法写入。请点击下方的“生成新恢复码”——没有它们，丢失设备就等于丢失账户。"
+  },
+  {
+    "id": "passkey_added",
+    "translation": "通行密钥已添加。"
+  },
+  {
+    "id": "passkey_removed",
+    "translation": "通行密钥已移除。"
+  },
+  {
+    "id": "passkey_not_found",
+    "translation": "该通行密钥已不存在——也许早已被移除。"
+  },
+  {
+    "id": "passkey_setup_expired",
+    "translation": "设置已超时。请重新开始。"
+  },
+  {
+    "id": "passkey_ceremony_failed",
+    "translation": "验证未通过。请用同一设备重试。"
+  },
+  {
+    "id": "passkey_no_hostname",
+    "translation": "通行密钥需要主机名。easywall 当前通过 IP 地址访问，而通行密钥绑定的是主机名——请设置 tls.hostname，并通过该主机名访问 easywall。"
+  },
+  {
+    "id": "passkey_self_signed",
+    "translation": "通行密钥需要浏览器信任的证书。此安装使用的是自签名证书——请开启 tls.acme，或将 tls.cert 和 tls.key 设为受信任机构颁发的证书。"
+  },
+  {
+    "id": "passkey_demo",
+    "translation": "演示模式中已关闭。任何人都能打开此页面，留下的通行密钥会一直在那里。"
+  },
+  {
+    "id": "nav_menu",
+    "translation": "菜单"
+  },
+  {
+    "id": "settings_ipv6",
+    "translation": "IPv6"
+  },
+  {
+    "id": "settings_docker",
+    "translation": "Docker"
+  },
+  {
+    "id": "nav_language",
+    "translation": "语言"
+  },
+  {
+    "id": "language_name",
+    "translation": "简体中文"
+  },
+  {
+    "id": "lang_apply",
+    "translation": "应用"
+  },
+  {
+    "id": "lang_unreviewed",
+    "translation": "未校对"
+  },
+  {
+    "id": "validate_line",
+    "translation": "第 {{.Line}} 行"
+  },
+  {
+    "id": "validate_invalid_entries",
+    "translation": "无效条目："
+  },
+  {
+    "id": "validate_invalid_ip",
+    "translation": "不是有效的 IP 地址"
+  },
+  {
+    "id": "validate_invalid_cidr",
+    "translation": "不是有效的 CIDR 网络："
+  },
+  {
+    "id": "validate_iplist_ok",
+    "translation": "所有条目均为有效的 IPv4、IPv6 或 CIDR。"
+  },
+  {
+    "id": "validate_custom_ok",
+    "translation": "符合 nftables 语法。"
+  },
+  {
+    "id": "validate_unavailable",
+    "translation": "实时校验未运行——核心服务已离线。错误会在保存时显示。"
+  },
+  {
+    "id": "audit_detail_timeout",
+    "translation": "规则确认窗口超时"
+  },
+  {
+    "id": "audit_detail_cancelled_by_operator",
+    "translation": "由操作者回滚"
+  },
+  {
+    "id": "audit_detail_panic_mode",
+    "translation": "由紧急模式结束"
+  },
+  {
+    "id": "audit_detail_core_stopped",
+    "translation": "规则确认窗口期间核心服务已停止"
+  },
+  {
+    "id": "audit_detail_via_proxy",
+    "translation": "经由代理"
+  },
+  {
+    "id": "og_description",
+    "translation": "带 Web 界面的 Linux 防火墙管理。Go、nftables、安全优先。"
+  }
+]
