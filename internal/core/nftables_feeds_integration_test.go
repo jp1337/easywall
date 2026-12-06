@@ -428,10 +428,7 @@ func TestIntegration_EveryWriterLoadsTheStoredFeeds(t *testing.T) {
 	if err := fw.rules.SaveStaged("feeds", []string{"dshield"}); err != nil {
 		t.Fatal(err)
 	}
-	go func() {
-		time.Sleep(200 * time.Millisecond)
-		fw.Accept()
-	}()
+	acceptOnceOpen(fw)
 	if err := fw.Apply("integration-test"); err != nil {
 		t.Fatal(err)
 	}
