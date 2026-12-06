@@ -17,7 +17,7 @@ import (
 )
 
 func TestSecurityHeaders(t *testing.T) {
-	handler := SecurityHeaders(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+	handler := SecurityHeaders(false)(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusOK)
 	}))
 
@@ -46,7 +46,7 @@ func TestSecurityHeaders(t *testing.T) {
 
 func TestSecurityHeaders_NonceInCSPAndContext(t *testing.T) {
 	var ctxNonce string
-	handler := SecurityHeaders(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+	handler := SecurityHeaders(false)(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		ctxNonce, _ = r.Context().Value(nonceCtxKey).(string)
 		w.WriteHeader(http.StatusOK)
 	}))
@@ -67,7 +67,7 @@ func TestSecurityHeaders_NonceInCSPAndContext(t *testing.T) {
 func TestSecurityHeaders_NonceDiffersPerRequest(t *testing.T) {
 	var nonces [2]string
 	i := 0
-	handler := SecurityHeaders(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+	handler := SecurityHeaders(false)(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		nonces[i], _ = r.Context().Value(nonceCtxKey).(string)
 		i++
 	}))
@@ -87,7 +87,7 @@ func TestSecurityHeaders_NonceDiffersPerRequest(t *testing.T) {
 }
 
 func TestSecurityHeaders_NoUnsafeInlineInScriptSrc(t *testing.T) {
-	handler := SecurityHeaders(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+	handler := SecurityHeaders(false)(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusOK)
 	}))
 
@@ -124,7 +124,7 @@ func TestTemplatesCarryNoInlineEventHandler(t *testing.T) {
 
 func TestSecurityHeaders_PassesThrough(t *testing.T) {
 	called := false
-	handler := SecurityHeaders(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+	handler := SecurityHeaders(false)(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		called = true
 		w.WriteHeader(http.StatusNoContent)
 	}))
@@ -893,5 +893,32 @@ func TestFloodingTheLimiterDoesNotResetABudget(t *testing.T) {
 	}
 	if code := try("203.0.113.50:4000"); code != http.StatusTooManyRequests {
 		t.Errorf("an exhausted address got %d after a flood of new ones, want 429", code)
+	}
+}
+
+// cloudflare_web_analytics adds exactly the beacon's two origins, and off the
+// policy is byte-for-byte what it was.
+func TestSecurityHeaders_CloudflareWebAnalytics(t *testing.T) {
+	csp := func(on bool) string {
+		var nonce string
+		h := SecurityHeaders(on)(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			nonce, _ = r.Context().Value(nonceCtxKey).(string)
+		}))
+		rec := httptest.NewRecorder()
+		h.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/", nil))
+		return strings.ReplaceAll(rec.Header().Get("Content-Security-Policy"), nonce, "N")
+	}
+	off := csp(false)
+	if strings.Contains(off, "cloudflareinsights") {
+		t.Errorf("off, the CSP names Cloudflare: %s", off)
+	}
+	on := csp(true)
+	want := "default-src 'self'; script-src 'self' 'nonce-N' https://static.cloudflareinsights.com; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com"
+	if on != want {
+		t.Errorf("on:\n got %s\nwant %s", on, want)
+	}
+	stripped := strings.NewReplacer(" https://static.cloudflareinsights.com", "", " https://cloudflareinsights.com", "").Replace(on)
+	if stripped != off {
+		t.Errorf("on adds more than the two origins:\n on %s\noff %s", on, off)
 	}
 }
