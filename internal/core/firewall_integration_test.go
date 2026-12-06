@@ -68,16 +68,26 @@ func newTestFirewallWithRealNft(t *testing.T) *Firewall {
 	}
 }
 
+// acceptOnceOpen confirms the next window as soon as it is open. Accept is a
+// no-op until Start has run, so a fixed sleep before it races the work apply
+// does before the window opens (counter read, backup, snapshot, promote): when
+// that took longer than the sleep on a loaded CI runner, the accept was lost,
+// the window ran its full 30 s and rolled back, and the test went on from an
+// unconfirmed state.
+func acceptOnceOpen(fw *Firewall) {
+	go func() {
+		for deadline := time.Now().Add(10 * time.Second); time.Now().Before(deadline) && !fw.Accept(); {
+			time.Sleep(5 * time.Millisecond)
+		}
+	}()
+}
+
 func TestIntegration_Firewall_Apply_Accepted(t *testing.T) {
 	fw := newTestFirewallWithRealNft(t)
 
 	_ = fw.rules.SaveStaged("tcp", []shared.PortRule{{Port: "443", Description: "HTTPS"}})
 
-	// Accept the new rules 200 ms after Apply starts waiting.
-	go func() {
-		time.Sleep(200 * time.Millisecond)
-		fw.Accept()
-	}()
+	acceptOnceOpen(fw)
 
 	if err := fw.Apply("integration-test"); err != nil {
 		t.Fatalf("Firewall.Apply: %v", err)
@@ -146,7 +156,7 @@ func TestIntegration_CoreDiesInsideTheWindow_RestartRestoresTheConfirmedSet(t *t
 	fw := newTestFirewallWithRealNft(t)
 
 	_ = fw.rules.SaveStaged("tcp", []shared.PortRule{{Port: "22", Description: "SSH", SSH: true}})
-	go func() { time.Sleep(200 * time.Millisecond); fw.Accept() }()
+	acceptOnceOpen(fw)
 	if err := fw.Apply("integration-test"); err != nil {
 		t.Fatal(err)
 	}
@@ -188,10 +198,7 @@ func TestIntegration_CoreDiesInsideTheWindow_RestartRestoresTheConfirmedSet(t *t
 func TestIntegration_Firewall_Apply_SnapshotSaved(t *testing.T) {
 	fw := newTestFirewallWithRealNft(t)
 
-	go func() {
-		time.Sleep(100 * time.Millisecond)
-		fw.Accept()
-	}()
+	acceptOnceOpen(fw)
 
 	if err := fw.Apply("integration-test"); err != nil {
 		t.Fatalf("Apply: %v", err)
