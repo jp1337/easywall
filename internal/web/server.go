@@ -562,7 +562,7 @@ func (s *Server) buildRouter(cfg *Config) chi.Router {
 	// See GHSA-3fxj-6jh8-hvhx, GHSA-rjr7-jggh-pgcp, GHSA-9g5q-2w5x-hmxf, and
 	// docs-tech/threat-model.md for why the setting is a list and never a flag.
 	r.Use(middleware.Recoverer)
-	r.Use(SecurityHeaders)
+	r.Use(SecurityHeaders(cfg.CloudflareWebAnalytics))
 	bodyLimits := map[string]int64{
 		"/import": maxImportBytes,
 		// Every editor an imported list lands in, so what /import accepts can

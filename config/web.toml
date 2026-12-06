@@ -14,6 +14,13 @@ language    = "en"
 # See https://easywall-project.org/installation/demo/ for details.
 demo_mode = false
 
+# ─── Behind Cloudflare with Web Analytics ───────────────────────────────────
+# true admits, in the Content-Security-Policy, the beacon Cloudflare injects
+# into every page (static.cloudflareinsights.com, cloudflareinsights.com).
+# Leave false unless Cloudflare sits in front with Web Analytics switched on:
+# off, the policy names no external origin.
+cloudflare_web_analytics = false
+
 # ─── Behind a reverse proxy ─────────────────────────────────────────────────
 # The addresses and networks whose X-Forwarded-For header may be believed.
 # Empty — the default — means no header's value is ever read and the TCP peer

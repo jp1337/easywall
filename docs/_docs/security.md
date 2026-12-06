@@ -20,7 +20,7 @@ holds no privilege worth stealing.
 | Escalation from the web process | It has no kernel access. Reaching nftables needs a command the typed protocol accepts |
 | Auth brute force | Argon2id, plus 5 attempts per 10 minutes per source address |
 | CSRF | Go 1.25 `net/http.CrossOriginProtection` — `Origin` and `Sec-Fetch-Site` on every unsafe method |
-| XSS | `html/template` escapes by default; CSP with no `'unsafe-inline'` and no external origin |
+| XSS | `html/template` escapes by default; CSP with no `'unsafe-inline'` and no external origin (`cloudflare_web_analytics` admits Cloudflare's beacon, off by default) |
 | Session hijacking | HTTPS only, `HttpOnly`, `Secure`, `SameSite=Lax`, ends 600 seconds after last use, and every session ends the moment the password changes |
 | Locking the admin out | The acceptance window rolls back on its own; if it already has and you are still shut out, `easywall-core panic` reaches the firewall from the console — see [Panic mode](#panic-mode) |
 | A clock that blocks the mandatory second factor | A board with no real-time clock, or one that is simply wrong, can make every code fail. Enrolling does not need console access to recover from that — see [If the clock is wrong](#if-the-clock-is-wrong) |

@@ -602,6 +602,13 @@ type WebConfig struct {
 	// real firewall. State resets when the process restarts.
 	DemoMode bool `toml:"demo_mode"`
 
+	// CloudflareWebAnalytics admits, in the Content-Security-Policy, the beacon
+	// Cloudflare injects into every page when this interface sits behind
+	// Cloudflare with Web Analytics switched on — the public demo does. Off, the
+	// policy names no external origin. Not a request easywall makes: the
+	// visitor's browser loads and reports, and only when Cloudflare injected it.
+	CloudflareWebAnalytics bool `toml:"cloudflare_web_analytics"`
+
 	// CountryLookup names, on /blocked, the country each refused source
 	// address is registered to (2.27). On, this process downloads ipverse's
 	// release archive once a day, a request that leaves the host; false makes

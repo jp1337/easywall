@@ -139,6 +139,11 @@
       "description": "Run against an in-memory mock instead of the core socket, for the public demo. No rule ever reaches a kernel and state resets when the process restarts. Never enable this on a host you are actually protecting.",
       "default": false
     },
+    "cloudflare_web_analytics": {
+      "type": "boolean",
+      "description": "Admit the beacon Cloudflare injects when this interface sits behind Cloudflare with Web Analytics switched on: the Content-Security-Policy gains https://static.cloudflareinsights.com in script-src and https://cloudflareinsights.com in connect-src. Off, the policy names no external origin.",
+      "default": false
+    },
     "tls": {
       "type": "object",
       "description": "TLS settings. Leave cert and key empty to use an auto-generated self-signed certificate; set both to use your own, or set acme to have one issued. Setting only one of cert/key is rejected at startup, as is acme together with either.",
