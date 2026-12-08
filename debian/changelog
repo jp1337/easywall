@@ -1,3 +1,11 @@
+easywall (2.29.3) unstable; urgency=medium
+
+  * Built with Go 1.27.4: net/http HTTP/1 server crash (GO-2026-6859).
+  * Image on Alpine 3.25; golang.org/x/crypto 0.60.0.
+  * cloudflare_web_analytics admits Cloudflare's beacon in the CSP.
+
+ -- JP <12394156+jp1337@users.noreply.github.com>  Tue, 08 Dec 2026 12:00:00 +0100
+
 easywall (2.29.2) unstable; urgency=medium
 
   * What an audit turned up: a rollback undoes option and network changes,
