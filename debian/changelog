@@ -1,3 +1,11 @@
+easywall (2.29.4) unstable; urgency=medium
+
+  * Built with Go 1.27.5 and golang.org/x/net 0.64.0: six reachable advisories
+    in net/http, HTTP/2, mime/multipart and encoding/json.
+  * golang.org/x/crypto 0.61.0, x/sys 0.51.0, x/text 0.45.0; flag-icons 7.8.0.
+
+ -- JP <12394156+jp1337@users.noreply.github.com>  Sat, 12 Dec 2026 12:00:00 +0100
+
 easywall (2.29.3) unstable; urgency=medium
 
   * Built with Go 1.27.4: net/http HTTP/1 server crash (GO-2026-6859).

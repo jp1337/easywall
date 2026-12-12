@@ -5,6 +5,24 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.29.4] — 2026-12-12
+
+**Built with Go 1.27.5.**
+
+### Security
+
+- **Built with Go 1.27.5 and `golang.org/x/net` 0.64.0**, which fix six
+  advisories `govulncheck` finds reachable in 2.29.3: GO-2026-7037, -7049 and
+  -7051 (`net/http`), -7052 (HTTP/2, in the standard library and in x/net),
+  -7039 (`mime/multipart`), -7038 (`encoding/json`). `easywall-web` serves
+  HTTP with `net/http`.
+- `golang.org/x/crypto` 0.61.0, `golang.org/x/sys` 0.51.0,
+  `golang.org/x/text` 0.45.0.
+
+### Changed
+
+- Country flags from flag-icons 7.8.0.
+
 ## [2.29.3] — 2026-12-08
 
 **Built with Go 1.27.4, on Alpine 3.25.**
@@ -3189,7 +3207,8 @@ After explicit configuration the following ICMPv6 types are allowed additionally
 - easywall Firewall Core Part running as root user finished
 - The New easywall will be one part running as root and one part running as easywall user which has access to config files.
 
-[Unreleased]: https://github.com/jp1337/easywall/compare/v2.29.3...HEAD
+[Unreleased]: https://github.com/jp1337/easywall/compare/v2.29.4...HEAD
+[2.29.4]: https://github.com/jp1337/easywall/compare/v2.29.3...v2.29.4
 [2.29.3]: https://github.com/jp1337/easywall/compare/v2.29.2...v2.29.3
 [2.29.2]: https://github.com/jp1337/easywall/compare/v2.29.1...v2.29.2
 [2.29.1]: https://github.com/jp1337/easywall/compare/v2.29.0...v2.29.1
