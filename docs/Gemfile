@@ -4,3 +4,4 @@ gem "jekyll", "~> 4.3"
 gem "jekyll-seo-tag", "~> 2.8"
 gem "jekyll-sitemap", "~> 1.4"
 gem "jekyll-redirect-from", "~> 0.16"
+gem "bigdecimal" # liquid 4.0.4 requires it; no longer a default gem since Ruby 3.4
