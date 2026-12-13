@@ -16,6 +16,7 @@ until you open them. This page is generated from
 which is the file GitHub and the release tooling read.
 
 <nav class="changelog-versions" aria-label="Versions">
+  <a href="#2.29.4">2.29.4</a>
   <a href="#2.29.3">2.29.3</a>
   <a href="#2.29.2">2.29.2</a>
   <a href="#2.29.1">2.29.1</a>
@@ -88,7 +89,28 @@ which is the file GitHub and the release tooling read.
   addEventListener('hashchange', openTarget);
 </script>
 
-<details open id="2.29.3" markdown="1">
+<details open id="2.29.4" markdown="1">
+<summary><strong>2.29.4</strong> · 2026-12-12 — Built with Go 1.27.5</summary>
+
+### Security
+
+- **Built with Go 1.27.5 and `golang.org/x/net` 0.64.0**, which fix six
+  advisories `govulncheck` finds reachable in 2.29.3: GO-2026-7037, -7049 and
+  -7051 (`net/http`), -7052 (HTTP/2, in the standard library and in x/net),
+  -7039 (`mime/multipart`), -7038 (`encoding/json`). `easywall-web` serves
+  HTTP with `net/http`.
+- `golang.org/x/crypto` 0.61.0, `golang.org/x/sys` 0.51.0,
+  `golang.org/x/text` 0.45.0.
+
+### Changed
+
+- Country flags from flag-icons 7.8.0.
+
+[See the code changes between 2.29.3 and 2.29.4](https://github.com/jp1337/easywall/compare/v2.29.3...v2.29.4)
+
+</details>
+
+<details id="2.29.3" markdown="1">
 <summary><strong>2.29.3</strong> · 2026-12-08 — Built with Go 1.27.4, on Alpine 3.25</summary>
 
 ### Security
