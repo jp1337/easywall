@@ -13,7 +13,7 @@ toolchain go1.27.5
 
 require (
 	github.com/BurntSushi/toml v1.6.0
-	github.com/boombuler/barcode v1.1.1
+	github.com/boombuler/barcode v1.2.0
 	github.com/descope/virtualwebauthn v1.0.5
 	github.com/florianl/go-nflog/v2 v2.3.0
 	github.com/go-chi/chi/v5 v5.5.0
