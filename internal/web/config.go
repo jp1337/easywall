@@ -119,6 +119,9 @@ func LoadConfig(path string) (*Config, error) {
 	if !meta.IsDefined("country_lookup") {
 		cfg.CountryLookup = shared.WebDefault().CountryLookup
 	}
+	if !meta.IsDefined("require_second_factor") {
+		cfg.RequireSecondFactor = shared.WebDefault().RequireSecondFactor
+	}
 	cfg.configPath = path
 	cfg.fileConfig = cfg.WebConfig // before the overlay, deliberately
 

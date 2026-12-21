@@ -43,8 +43,15 @@ func (s *Server) factorCount() int {
 	return n
 }
 
-// hasSecondFactor reports whether the mandate is satisfied.
+// hasSecondFactor reports whether a second factor is enrolled. The login asks
+// this one: an enrolled factor is asked for whatever require_second_factor says.
 func (s *Server) hasSecondFactor() bool { return s.factorCount() > 0 }
+
+// mandateMet reports whether the interface is open to this account: a factor
+// is enrolled, or require_second_factor = false says none is needed.
+func (s *Server) mandateMet() bool {
+	return !s.cfg.RequireSecondFactor || s.hasSecondFactor()
+}
 
 // mayRemoveFactor reports whether one factor may be taken away.
 //
@@ -65,5 +72,5 @@ func (s *Server) mayRemoveFactor() bool {
 	if s.passkeys != nil && s.passkeys.isCorrupt() {
 		return false
 	}
-	return s.factorCount() > 1
+	return !s.cfg.RequireSecondFactor || s.factorCount() > 1
 }

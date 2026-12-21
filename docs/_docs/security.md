@@ -42,7 +42,7 @@ holds no privilege worth stealing.
 | Logout | ends that session immediately, and only that one. The identifier is recorded as revoked, because a signed cookie is self-contained and telling the browser to drop it leaves the value working. The record is in memory: a restart within ten minutes forgets it |
 | Password change | ends every **other** session at once. Each carries a fingerprint of the password hash it was issued under and is refused once that stops matching |
 | Recovery | none by design — no mail, no outside service. [Clear the password line]({{ '/docs/installation/first-run/' | relative_url }}#if-you-lose-the-password) on the host |
-| Second factor | mandatory, per the single account — [TOTP or a passkey, plus eight recovery codes]({{ '/docs/features/two-factor/' | relative_url }}). Enabling or disabling one ends every other session, the same way a password change does |
+| Second factor | mandatory unless [the host lifts it]({{ '/docs/features/two-factor/' | relative_url }}#running-without-one), per the single account — [TOTP or a passkey, plus eight recovery codes]({{ '/docs/features/two-factor/' | relative_url }}). Enabling or disabling one ends every other session, the same way a password change does |
 
 With a second factor enrolled, the password step ends in a redirect, not a
 session. The second step is checked at `/login/verify`, in either order: a
@@ -102,7 +102,9 @@ rather than the guarantee.
 Mandatory since 2.18 means an upgrade with only a password meets the same gate
 a fresh first run does. Every authenticated route redirects to `/password`
 until a factor — TOTP or a passkey — is enrolled. Nothing about a passkey
-being available changes that; TOTP alone still satisfies the gate.
+being available changes that; TOTP alone still satisfies the gate. Only
+[`require_second_factor = false`]({{ '/docs/features/two-factor/' | relative_url }}#running-without-one)
+on the host opens it, and nobody signed in to the interface can set that.
 
 A passkey can be unavailable, and the interface says which of three reasons is
 in the way rather than showing a control that fails silently in the browser:

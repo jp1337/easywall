@@ -573,6 +573,13 @@ func (s *Server) handlePasskeyRemove(w http.ResponseWriter, r *http.Request) {
 		http.Redirect(w, r, "/password", http.StatusSeeOther)
 		return
 	}
+	// As handle2FADisable: codes without a factor recover nothing, and left in
+	// place they would keep the next enrolment from minting its own.
+	if !s.hasSecondFactor() {
+		if err := s.cfg.SaveRecoveryCodes(nil); err != nil {
+			slog.Error("could not clear the recovery codes with the last factor", "error", err)
+		}
+	}
 
 	// The fingerprint just changed — the removed credential is no longer part
 	// of the set it covers — so every session that could have signed in with

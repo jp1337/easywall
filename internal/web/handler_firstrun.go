@@ -116,7 +116,8 @@ func (s *Server) publicOrigin() string {
 }
 
 // handleFirstRunPOST validates step 1 and moves the wizard to the TOTP setup
-// step. Nothing is written here: an account with a password and no factor is
+// step — or, with require_second_factor = false, writes the account at once.
+// Otherwise nothing is written here: an account with a password and no factor is
 // exactly the state 2.18 exists to make unreachable, so the only way to reach
 // completeFirstRun's one write is through a confirmed code — see
 // beginFirstRunTOTP and handleFirstRunConfirm.
@@ -186,12 +187,40 @@ func (s *Server) handleFirstRunPOST(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	if !s.cfg.RequireSecondFactor {
+		s.finishFirstRunWithoutFactor(w, r, answers, hash)
+		return
+	}
+
 	// Nothing is written yet. The answers and the hash go into memory, the
 	// secret is generated, and step 2 is rendered as this POST's own response —
 	// not a GET with a URL, so a reload cannot mint a second secret. The
 	// account is created only once a code confirms it; see
 	// handleFirstRunConfirm and completeFirstRun.
 	s.beginFirstRunTOTP(w, r, answers, hash)
+}
+
+// finishFirstRunWithoutFactor writes the account from step 1 alone, for a host
+// that set require_second_factor = false. A factor can be added later on
+// /password.
+func (s *Server) finishFirstRunWithoutFactor(w http.ResponseWriter, r *http.Request, answers *firstRunData, hash string) {
+	written, staged, saveErr := s.completeFirstRun(w, r, FirstRunAccount{
+		Username:     answers.Username,
+		PasswordHash: hash,
+		Telemetry:    answers.Telemetry,
+	}, answers)
+	switch {
+	case saveErr != nil:
+		s.firstRunError(w, r, "save_error", answers)
+		return
+	case !written:
+		return // completeFirstRun already answered: another setup won
+	case staged:
+		s.setFlash(w, r, "firstrun_done")
+	default:
+		s.setFlash(w, r, "firstrun_account_choices_failed")
+	}
+	http.Redirect(w, r, "/login", http.StatusSeeOther)
 }
 
 // setupTokenMatches compares what the claimant typed with the token this
@@ -223,12 +252,12 @@ func (s *Server) setupTokenMatches(given string) bool {
 // follows it. written is whether the account now exists; staged is whether
 // applyFirstRunChoices also succeeded.
 //
-// finishFirstRunEnrolled is its only caller: the checkbox and the skip path
-// that used to reach this without a factor are gone, so every write here
-// carries a TOTP secret already shown to the operator — either confirmed
-// against a code, or accepted as-is through the recovery-code escape when no
-// code ever will verify. The two-bool return still matters with one caller,
-// because that caller has eight recovery codes that must reach the operator
+// finishFirstRunEnrolled calls it with a TOTP secret already shown to the
+// operator — either confirmed against a code, or accepted as-is through the
+// recovery-code escape when no code ever will verify.
+// finishFirstRunWithoutFactor calls it with none, and only when the host set
+// require_second_factor = false. The two-bool return matters because the first
+// has eight recovery codes that must reach the operator
 // regardless of what happened to the ports and the IPv6 mode — collapsing
 // written and staged into one bool would silently discard codes already
 // generated and hashed to disk.

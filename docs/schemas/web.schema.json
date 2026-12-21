@@ -134,6 +134,11 @@
       "description": "Name, on Blocked traffic, the country each refused source address is registered to. On, the web process downloads ipverse's country list from github.com once a day; off, nothing is downloaded and the page has no country column.",
       "default": true
     },
+    "require_second_factor": {
+      "type": "boolean",
+      "description": "Require a second factor before the interface opens. false lets the password alone sign in and lets the last factor be switched off; an enrolled factor is still asked for. Only for an interface that a VPN or an authenticating proxy already guards.",
+      "default": true
+    },
     "demo_mode": {
       "type": "boolean",
       "description": "Run against an in-memory mock instead of the core socket, for the public demo. No rule ever reaches a kernel and state resets when the process restarts. Never enable this on a host you are actually protecting.",

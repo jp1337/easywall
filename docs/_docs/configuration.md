@@ -304,6 +304,7 @@ Three logging switches belong to no module and are set here as well:
 | `username` | string | Login username — set via the first-run wizard |
 | `password` | string | Argon2id hash — set via the first-run wizard, do not edit by hand |
 | `totp_secret` | string | Base32 shared secret for the second factor, written by the interface — empty means none is enrolled. Clear this, `recovery_codes` and `<data_dir>/web/passkeys.json`, then restart, for password-only sign-in |
+| `require_second_factor` | bool | Require a second factor before the interface opens — `true` by default. See [Running without one]({{ '/docs/features/two-factor/' | relative_url }}#running-without-one) |
 | `recovery_codes` | array of strings | Argon2id hashes of the eight one-time recovery codes — never the codes themselves, which are shown once. One entry is removed each time a code is used |
 | `update_check` | bool | Ask github.com once a day whether a newer release exists — `true` by default. One of six possible outbound requests, and one of the two on by default; see below |
 | `telemetry` | bool | Whether this installation may be counted — off unless switched on, and asked during the first run. See below |

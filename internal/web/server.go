@@ -653,7 +653,7 @@ func (s *Server) buildRouter(cfg *Config) chi.Router {
 	// Protected routes
 	r.Group(func(r chi.Router) {
 		r.Use(RequireAuth(s.store, s.currentCredential()))
-		r.Use(RequireSecondFactor(s.hasSecondFactor, s.client.IsDemo))
+		r.Use(RequireSecondFactor(s.mandateMet, s.client.IsDemo))
 		r.Use(RequireReadableForm)
 
 		r.Get("/", func(w http.ResponseWriter, r *http.Request) {
@@ -1659,6 +1659,8 @@ func templateFuncs() template.FuncMap {
 		// amber, not red: red is for a failure with nothing to show for it,
 		// and this page is about to show working recovery codes.
 		"firstrun_done_choices_failed": true,
+		// The same, for a wizard that asked for no second factor.
+		"firstrun_account_choices_failed": true,
 		// The code was accepted and let the operator in; the disk is what
 		// failed. Amber, not red: signing in did work.
 		"recovery_not_consumed": true,
