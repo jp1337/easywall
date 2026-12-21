@@ -7,7 +7,11 @@ description: What the design defends against, what it does not, and the CVE in t
 # Security Model
 
 The whole design follows from one decision: the process reachable from the network
-holds no privilege worth stealing.
+has no access to the kernel and none to root's files.
+
+Whoever takes it over can still do what you can do in the interface: change
+rules, apply them and confirm them. If that happens, or a serious hole is
+announced: [Security Emergency]({{ '/docs/emergency/' | relative_url }}).
 
 {% include themed-figure.html base="/assets/diagrams/architecture" ext="svg"
    alt="Browser talks HTTPS to easywall-web, which runs unprivileged; easywall-web talks typed JSON over a Unix socket to easywall-core, which runs as root and speaks netlink to the nftables table inet easywall." %}
@@ -17,14 +21,14 @@ holds no privilege worth stealing.
 | Threat | Mitigation |
 |---|---|
 | Rule or command injection | Every typed rule goes to the kernel as a Go struct over netlink — no shell, no argv, nothing to escape. Custom rules are the one exception and are handled below |
-| Escalation from the web process | It has no kernel access. Reaching nftables needs a command the typed protocol accepts |
+| Escalation from the web process | Reaching nftables needs a command the typed protocol accepts. The Debian unit also refuses it namespaces and the system calls a web server never makes |
 | Auth brute force | Argon2id, plus 5 attempts per 10 minutes per source address |
 | CSRF | Go 1.25 `net/http.CrossOriginProtection` — `Origin` and `Sec-Fetch-Site` on every unsafe method |
 | XSS | `html/template` escapes by default; CSP with no `'unsafe-inline'` and no external origin (`cloudflare_web_analytics` admits Cloudflare's beacon, off by default) |
 | Session hijacking | HTTPS only, `HttpOnly`, `Secure`, `SameSite=Lax`, ends 600 seconds after last use, and every session ends the moment the password changes |
 | Locking the admin out | The acceptance window rolls back on its own; if it already has and you are still shut out, `easywall-core panic` reaches the firewall from the console — see [Panic mode](#panic-mode) |
 | A clock that blocks the mandatory second factor | A board with no real-time clock, or one that is simply wrong, can make every code fail. Enrolling does not need console access to recover from that — see [If the clock is wrong](#if-the-clock-is-wrong) |
-| Known CVEs in [dependencies]({{ '/docs/dependencies/' | relative_url }}) | `govulncheck` on every pull request and weekly, plus CodeQL and `gosec` |
+| Known CVEs in [dependencies]({{ '/docs/dependencies/' | relative_url }}) | `govulncheck` on every pull request, and every day on the released version, plus CodeQL and `gosec` |
 | Dependency hijacking | Renovate raises every update, patch releases auto-merge only once CI is green, minor and major wait for a person; plus secret scanning and dependency review |
 | A spoofed source address | `X-Forwarded-For` is **not** trusted — see [behind a reverse proxy](#behind-a-reverse-proxy) |
 
@@ -68,6 +72,11 @@ extra password round, and those are limited to five per ten minutes. Refusing
 instead would lock an operator out of their own firewall after a service
 restart.
 
+**The account has a limit too.** Somebody who knows the password and has many
+addresses is stopped after 20 authenticator codes; one more is allowed every ten
+minutes. Passkeys and recovery codes keep working, so you still get in, and a
+[notification]({{ '/docs/features/notifications/' | relative_url }}) says that the password is known.
+
 Both halves are held by tests. Three attempts end the attempt whichever door
 they came through, and the sixteenth in ten minutes does not get through.
 
@@ -79,6 +88,7 @@ Each limit closes a flood, and each has a price somebody else can make you pay.
 |---|---|---|
 | 5 attempts per 10 minutes, IPv6 per /64 | guessing; one host rotating through its /64 | whoever shares your /64, or your IPv4 address behind NAT, spends your budget |
 | One password hash at a time, 5 s wait | 64 MiB per attempt — ten at once took 668 MiB | a flood from many sources can keep the slot busy: your sign-in is answered `503` and still counts against your budget |
+| 20 authenticator codes for the account, one back every 10 minutes | guessing codes from many addresses | whoever knows your password can pause the codes: sign in with a passkey or a recovery code, and change it |
 | 65,536 sources tracked | memory chosen by strangers | while that many have tried in the last 15 minutes, a new source is answered `429` until one ages out. A source already tracked is unaffected |
 
 Nothing at the ceiling is let in by forgetting another source: that would

@@ -1,3 +1,12 @@
+easywall (2.33.0) unstable; urgency=medium
+
+  * Security: 20 authenticator codes for the account, one more every ten
+    minutes, whatever address they come from.
+  * The units refuse namespaces; easywall-web is held to the system calls it
+    needs and 1 GB of memory.
+
+ -- JP <12394156+jp1337@users.noreply.github.com>  Tue, 22 Dec 2026 00:57:26 +0100
+
 easywall (2.32.0) unstable; urgency=medium
 
   * Security: the syntax check for custom rules could be made to read files as

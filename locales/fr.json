@@ -29,6 +29,7 @@
   {"id": "verify_submit",   "translation": "Continuer"},
   {"id": "verify_cancel",   "translation": "Annuler et se reconnecter"},
   {"id": "verify_failed",   "translation": "Ce code n'a pas fonctionné."},
+  {"id": "verify_codes_paused", "translation": "Ce code n'a pas été vérifié : trop de codes étaient faux. Utilisez une clé d'accès ou un code de récupération, puis changez votre mot de passe."},
   {"id": "login_again",     "translation": "Veuillez vous reconnecter."},
   {"id": "recovery_left",   "translation": "Code de récupération utilisé. Il en reste {{.N}} — créez-en de nouveaux sous Mot de passe."},
   {"id": "recovery_not_consumed", "translation": "Code de récupération accepté, mais il n'a pas pu être marqué comme utilisé et fonctionnera encore une fois. Vérifiez le disque et créez de nouveaux codes sous Mot de passe."},

@@ -19,6 +19,8 @@ import (
 
 	"github.com/nicksnyder/go-i18n/v2/i18n"
 
+	"golang.org/x/time/rate"
+
 	"github.com/jp1337/easywall/internal/shared"
 )
 
@@ -356,6 +358,8 @@ key  = ""
 		store:               store,
 		pending:             pendingStore,
 		replay:              newTOTPReplay(dir + "/totp_replay.json"),
+		totpBudget:          newTOTPBudget(),
+		totpPaused:          rate.Sometimes{Interval: time.Hour},
 		passkeys:            newPasskeyStore(dir + "/passkeys.json"),
 		passkeyPending:      newPasskeyPendingStore("test-session-key-32bytes-padding!"),
 		loginPasskeyPending: newLoginPasskeyPendingStore("test-session-key-32bytes-padding!"),
@@ -457,6 +461,8 @@ key  = ""
 		store:               store,
 		pending:             pendingStore,
 		replay:              newTOTPReplay(dir + "/totp_replay.json"),
+		totpBudget:          newTOTPBudget(),
+		totpPaused:          rate.Sometimes{Interval: time.Hour},
 		passkeys:            newPasskeyStore(dir + "/passkeys.json"),
 		passkeyPending:      newPasskeyPendingStore("test-session-key-32bytes-padding!"),
 		loginPasskeyPending: newLoginPasskeyPendingStore("test-session-key-32bytes-padding!"),

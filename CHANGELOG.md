@@ -5,6 +5,34 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.33.0] — 2026-12-22
+
+**The sign-in is harder to guess, and a hijacked web process gets less far.**
+
+### Security
+
+- The account has its own limit for authenticator codes: 20, and one more every
+  ten minutes. Until now only each address was limited, so somebody who knew the
+  password could try codes from many addresses. Passkeys and recovery codes keep
+  working, and a notification says that the password is known.
+- The Debian units are confined further. Neither process may create namespaces,
+  and the web interface may use only the system calls it needs and 1 GB of
+  memory. systemd's own rating of the web unit goes from 6.0 to 1.5.
+
+### Added
+
+- [Security Emergency](https://easywall-project.org/docs/emergency/): what to do
+  when a serious hole is announced, or when somebody was in.
+- A daily check of the released version against the Go vulnerability database. It
+  opens an issue when it finds something.
+- Each Debian package comes with a `.sha256` file.
+
+### Changed
+
+- The documentation says plainly what a hijacked web process can do: everything
+  you can do in the interface.
+- The roadmap's planned releases move one number back.
+
 ## [2.32.0] — 2026-12-22
 
 **A security fix: update. The first-run wizard can leave the web port closed.**
@@ -3276,7 +3304,8 @@ After explicit configuration the following ICMPv6 types are allowed additionally
 - easywall Firewall Core Part running as root user finished
 - The New easywall will be one part running as root and one part running as easywall user which has access to config files.
 
-[unreleased]: https://github.com/jp1337/easywall/compare/v2.32.0...HEAD
+[unreleased]: https://github.com/jp1337/easywall/compare/v2.33.0...HEAD
+[2.33.0]: https://github.com/jp1337/easywall/compare/v2.32.0...v2.33.0
 [2.32.0]: https://github.com/jp1337/easywall/compare/v2.31.0...v2.32.0
 [2.31.0]: https://github.com/jp1337/easywall/compare/v2.30.0...v2.31.0
 [2.30.0]: https://github.com/jp1337/easywall/compare/v2.29.4...v2.30.0

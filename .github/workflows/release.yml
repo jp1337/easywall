@@ -265,7 +265,9 @@ jobs:
         run: |
           set -euo pipefail
           cp ../easywall_*.deb "easywall_${{ matrix.arch }}.deb"
-          gh release upload "$GITHUB_REF_NAME" "easywall_${{ matrix.arch }}.deb" --clobber
+          # checksums.txt is GoReleaser's and was finished before this job began.
+          sha256sum "easywall_${{ matrix.arch }}.deb" > "easywall_${{ matrix.arch }}.deb.sha256"
+          gh release upload "$GITHUB_REF_NAME" "easywall_${{ matrix.arch }}.deb" "easywall_${{ matrix.arch }}.deb.sha256" --clobber
           echo "uploaded easywall_${{ matrix.arch }}.deb to $GITHUB_REF_NAME"
 
   announce:

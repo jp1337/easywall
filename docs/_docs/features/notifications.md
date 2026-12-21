@@ -65,6 +65,10 @@ second hour of one attack is not news. Every other address keeps its own count;
 an IPv6 address counts with its /64, the unit the limiter refuses, and the
 message names the /64.
 
+One message has no address: somebody who knows the password used up the
+[attempts at the authenticator code]({{ '/docs/security/' | relative_url }}#authentication).
+It comes at most once an hour. Change the password.
+
 ## Prove it arrives
 
 **Send a test** posts one notification now, to the address in the field, whatever

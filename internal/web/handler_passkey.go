@@ -668,27 +668,27 @@ func (s *Server) handleLoginPasskeyFinish(w http.ResponseWriter, r *http.Request
 	// failed attempt consumes the challenge just as a verified one does.
 	s.clearLoginPasskeyChallenge(w, r)
 	if !ok || !spendChallenge(sd.Challenge, loginPasskeyPendingLifetime*time.Second) {
-		s.failVerifyAttempt(w, r, p, shared.Ev2FAFailed)
+		s.failVerifyAttempt(w, r, p, shared.Ev2FAFailed, "verify_failed")
 		return
 	}
 
 	wa, err := s.webAuthn()
 	if err != nil {
-		s.failVerifyAttempt(w, r, p, shared.Ev2FAFailed)
+		s.failVerifyAttempt(w, r, p, shared.Ev2FAFailed, "verify_failed")
 		return
 	}
 
 	parsed, err := protocol.ParseCredentialRequestResponseBody(strings.NewReader(r.FormValue("credential")))
 	if err != nil {
 		slog.Warn("a passkey login response did not parse", "error", err)
-		s.failVerifyAttempt(w, r, p, shared.Ev2FAFailed)
+		s.failVerifyAttempt(w, r, p, shared.Ev2FAFailed, "verify_failed")
 		return
 	}
 
 	cred, err := wa.ValidateLogin(s.passkeyUser(), *sd, parsed)
 	if err != nil {
 		slog.Warn("a passkey login assertion did not verify", "error", err)
-		s.failVerifyAttempt(w, r, p, shared.Ev2FAFailed)
+		s.failVerifyAttempt(w, r, p, shared.Ev2FAFailed, "verify_failed")
 		return
 	}
 
@@ -707,7 +707,7 @@ func (s *Server) handleLoginPasskeyFinish(w http.ResponseWriter, r *http.Request
 	if cred.Authenticator.CloneWarning {
 		slog.Warn("a passkey assertion verified but its signature counter did not advance; "+
 			"refusing it as a possible clone", "credential_id", hex.EncodeToString(cred.ID))
-		s.failVerifyAttempt(w, r, p, shared.EvPasskeyCloneSuspected)
+		s.failVerifyAttempt(w, r, p, shared.EvPasskeyCloneSuspected, "verify_failed")
 		return
 	}
 
