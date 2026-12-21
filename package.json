@@ -19,14 +19,11 @@
   "devDependencies": {
     "@tailwindcss/cli": "^4.1.0",
     "flag-icons": "7.9.0",
-    "mermaid": "^13.0.0",
     "playwright-core": "^1.50.0",
+    "subset-font": "^2.10.0",
     "tailwindcss": "^4.1.0"
   },
   "dependencies": {
     "htmx.org": "^2.0.10"
-  },
-  "overrides": {
-    "lodash-es": "^4.18.0"
   }
 }

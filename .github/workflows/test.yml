@@ -217,7 +217,7 @@ jobs:
           npm run build:docs-css
           git diff --exit-code --stat -- web/static/style.css docs/assets/css/style.css
 
-      - name: Diagrams match their .mmd sources
+      - name: Diagrams match their .drawio sources
         run: npm run check:diagrams
 
       # htmx is the third committed artefact and the only one nothing checked.

@@ -1,306 +1,180 @@
-// Renders every diagram in docs/_diagrams/*.mmd to a committed SVG, one per theme.
+// Exports every docs/_diagrams/*.drawio to two committed SVGs, one per theme.
 //
-// Why pre-render rather than ship mermaid.js: the runtime bundle is 3.5 MB to draw
-// a handful of boxes, the docs site deliberately makes no third-party requests, and
-// an SVG cannot shift the layout after paint. A diagram is a few kB and needs no
-// JavaScript at all.
+//   npm run build:diagrams     export everything (needs the draw.io desktop app)
+//   npm run check:diagrams     fail if a diagram is missing or out of date (CI;
+//                              reads files only, needs no draw.io)
 //
-// Diagrams are named files rather than fenced blocks inside pages, so a page can
-// reference one by a stable name, several pages can share one, and the source of a
-// picture is reviewable on its own in a diff.
-//
-//   npm run build:diagrams     render everything
-//   npm run check:diagrams     fail if a diagram is missing or out of date (CI)
-//
-// Reference one from Markdown with the snippet in docs/_diagrams/README.md.
+// A source is drawn in the light palette. Every colour in it must be one of
+// TOKENS from web/src/docs.css; the dark file is the same drawing with each
+// token swapped for its dark value. See docs/_diagrams/README.md.
 
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
+import { mkdtemp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { chromium } from 'playwright-core';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const SRC_DIR = path.join(ROOT, 'docs', '_diagrams');
 const OUT_DIR = path.join(ROOT, 'docs', 'assets', 'diagrams');
-const MERMAID = path.join(ROOT, 'node_modules', 'mermaid', 'dist', 'mermaid.min.js');
-const CHECK = process.argv.includes('--check');
-
-// Both themes, because the docs site follows the reader's. Values are the tokens
-// from DESIGN.md; keep them in step with web/src/docs.css.
-const THEMES = {
-  dark: {
-    background: 'transparent',
-    primaryColor: '#181b22',
-    primaryTextColor: '#f1f3f6',
-    primaryBorderColor: '#5e636e',
-    lineColor: '#7d8593',
-    secondaryColor: '#111318',
-    tertiaryColor: '#0a0b0f',
-    edgeLabelBackground: '#0a0b0f',
-    clusterBorder: '#5e636e',
-    noteBkgColor: '#181b22',
-    noteTextColor: '#a2aab8',
-    noteBorderColor: '#252932',
-    actorBkg: '#181b22',
-    actorBorder: '#5e636e',
-    actorTextColor: '#f1f3f6',
-    signalColor: '#a2aab8',
-    signalTextColor: '#a2aab8',
-    labelBoxBkgColor: '#181b22',
-    labelBoxBorderColor: '#5e636e',
-    labelTextColor: '#f1f3f6',
-    fontFamily: 'Inter, system-ui, sans-serif',
-    fontSize: '17px',
-  },
-  light: {
-    background: 'transparent',
-    primaryColor: '#f4f6f9',
-    primaryTextColor: '#0f1116',
-    primaryBorderColor: '#868a93',
-    lineColor: '#5a6270',
-    secondaryColor: '#ffffff',
-    tertiaryColor: '#fcfcfd',
-    edgeLabelBackground: '#fcfcfd',
-    clusterBorder: '#868a93',
-    noteBkgColor: '#f4f6f9',
-    noteTextColor: '#5a6270',
-    noteBorderColor: '#e4e8ee',
-    actorBkg: '#f4f6f9',
-    actorBorder: '#868a93',
-    actorTextColor: '#0f1116',
-    signalColor: '#5a6270',
-    signalTextColor: '#5a6270',
-    labelBoxBkgColor: '#f4f6f9',
-    labelBoxBorderColor: '#868a93',
-    labelTextColor: '#0f1116',
-    fontFamily: 'Inter, system-ui, sans-serif',
-    fontSize: '17px',
-  },
-};
-
-// The renderer is part of the input. mermaid 11.16.0 -> 11.16.1 moved the bezier
-// control points on every rounded container, so four committed SVGs no longer
-// matched what the pinned version produced — and --check, hashing the .mmd alone,
-// reported them current. Fold the version in so an upgrade is a re-render.
-const MERMAID_VERSION = JSON.parse(
-  await readFile(new URL('../node_modules/mermaid/package.json', import.meta.url), 'utf8'),
-).version;
-
-// The font is part of the input for the same reason the renderer is, and it is
-// the larger of the two: mermaid sizes every box from the text inside it, so the
-// face doing the measuring decides the whole layout. Replacing inter-var.woff2
-// would move every edge in every diagram, and hashing the .mmd alone would call
-// them current.
-const FONT = path.join(ROOT, 'docs', 'assets', 'fonts', 'inter-var.woff2');
-const FONT_BYTES = await readFile(FONT);
-const FONT_DIGEST = createHash('sha256').update(FONT_BYTES).digest('hex').slice(0, 16);
-
-const digest = (s) =>
-  createHash('sha256')
-    .update(`${MERMAID_VERSION}\n${FONT_DIGEST}\n${s.trim()}`)
-    .digest('hex')
-    .slice(0, 16);
-
-// Written into the SVG so --check can tell "not rendered yet" from "rendered
-// from an older version of the source, or by an older mermaid".
-//
-// The stamp describes the *inputs*, not the bytes, and it has to: `build:diagrams`
-// is not byte-reproducible even on one machine. Six of the fourteen files differ
-// between two consecutive runs, always in the same place — the `label-container
-// outer-path` of a rounded container, whose intermediate cubic control points
-// mermaid distributes along each straight edge at run-dependent positions.
-//
-// It is invisible, and that is measured rather than assumed: across two runs,
-// 4532 of those control points were checked for their perpendicular distance
-// from the straight line between their own segment's endpoints, and the largest
-// was 0.000000 px. They all lie on the line, so every curve drawn is the same
-// line. What it costs is a dirty diff on those six files after any rebuild —
-// worth knowing before spending an afternoon on it.
+const FONT_DIR = path.join(ROOT, 'docs', 'assets', 'fonts');
 const STAMP = 'data-source-digest';
 
+const FONTS = { Inter: 'inter-var.woff2', 'JetBrains Mono': 'jetbrains-mono-var.woff2' };
+const TOKENS = [
+  '--bg', '--surface', '--surface-2', '--border', '--control-edge', '--text', '--text-muted',
+  '--state-ok', '--state-warn', '--state-crit',
+];
+
+const css = await readFile(path.join(ROOT, 'web', 'src', 'docs.css'), 'utf8');
+function palette(opener) {
+  const start = css.indexOf(opener + ' {');
+  if (start < 0) throw new Error(`docs.css has no ${opener} block`);
+  const block = css.slice(start, css.indexOf('\n}', start));
+  return TOKENS.map((token) => {
+    const m = block.match(new RegExp(`${token}:\\s*(#[0-9a-f]{6});`));
+    if (!m) throw new Error(`docs.css ${opener} has no ${token}`);
+    return m[1];
+  });
+}
+const PALETTE = { light: palette('[data-theme="easywall-light"]'), dark: palette(':root') };
+
+const fontBytes = {};
+for (const [family, file] of Object.entries(FONTS)) fontBytes[family] = await readFile(path.join(FONT_DIR, file));
+
+// Everything the picture is made of that this repository holds. The draw.io
+// version is not in it: CI has no draw.io to ask.
+const digest = (source) => {
+  const h = createHash('sha256').update(JSON.stringify(PALETTE)).update(source.trim());
+  for (const bytes of Object.values(fontBytes)) h.update(bytes);
+  return h.digest('hex').slice(0, 16);
+};
+
 async function sources() {
-  if (!existsSync(SRC_DIR)) return [];
-  const names = (await readdir(SRC_DIR)).filter((n) => n.endsWith('.mmd')).sort();
-  return Promise.all(
-    names.map(async (name) => ({
-      name: name.replace(/\.mmd$/, ''),
-      source: await readFile(path.join(SRC_DIR, name), 'utf8'),
-    })),
-  );
+  const names = (await readdir(SRC_DIR)).filter((n) => n.endsWith('.drawio')).sort();
+  if (names.length === 0) throw new Error(`no .drawio files in ${SRC_DIR}`);
+  return Promise.all(names.map(async (n) => ({
+    name: path.basename(n, '.drawio'),
+    source: await readFile(path.join(SRC_DIR, n), 'utf8'),
+  })));
+}
+
+// What draw.io would export without complaint and the site would show wrong.
+function sourceProblems({ name, source }) {
+  if (!source.includes('<mxGraphModel')) {
+    return [`${name}.drawio is saved compressed — in draw.io: File → Properties, untick Compressed`];
+  }
+  const problems = [];
+  for (const [hex] of new Set([...source.matchAll(/#[0-9a-fA-F]{6}\b/g)].map((m) => [m[0]]))) {
+    if (!PALETTE.light.includes(hex.toLowerCase())) problems.push(`${name}.drawio uses ${hex}, which is no light token of docs.css`);
+  }
+  for (const [, family] of source.matchAll(/fontFamily=([^;"]+)/g)) {
+    if (!FONTS[family]) problems.push(`${name}.drawio uses the font ${family}; only ${Object.keys(FONTS).join(' and ')} are embedded`);
+  }
+  // An <img> parses SVG strictly, and draw.io writes HTML labels as foreignObject.
+  if (source.includes('html=1')) problems.push(`${name}.drawio has a formatted (HTML) label — untick Text → Formatted Text`);
+  return [...new Set(problems)];
+}
+
+function fail(problems) {
+  if (problems.length === 0) return;
+  console.error('Diagrams need attention:\n');
+  for (const p of problems) console.error('  ' + p);
+  process.exit(1);
 }
 
 async function check(diagrams) {
-  const problems = [];
+  const problems = diagrams.flatMap(sourceProblems);
+  const expected = new Set();
   for (const d of diagrams) {
-    for (const theme of Object.keys(THEMES)) {
-      const file = path.join(OUT_DIR, `${d.name}-${theme}.svg`);
-      if (!existsSync(file)) {
-        problems.push(`${d.name}-${theme}.svg is missing`);
-        continue;
-      }
-      const svg = await readFile(file, 'utf8');
-      // A picture in an <img> inherits nothing from the page, so a custom
-      // property the file does not define itself is black — and the digest,
-      // which covers the inputs, calls it current.
-      const undefinedVar = [...svg.matchAll(/var\((--[\w-]+)\)/g)].find(([, v]) => !svg.includes(`${v}:`));
-      if (undefinedVar) problems.push(`${d.name}-${theme}.svg uses ${undefinedVar[1]}, which it does not define`);
-      const m = svg.match(new RegExp(`${STAMP}="([a-f0-9]+)"`));
-      if (!m || m[1] !== digest(d.source)) {
-        problems.push(
-          `${d.name}-${theme}.svg is stale — ${d.name}.mmd changed, ` +
-            `or it was rendered by a mermaid other than ${MERMAID_VERSION}`,
-        );
-      }
+    for (const theme of Object.keys(PALETTE)) {
+      const file = `${d.name}-${theme}.svg`;
+      expected.add(file);
+      const svg = existsSync(path.join(OUT_DIR, file)) ? await readFile(path.join(OUT_DIR, file), 'utf8') : '';
+      if (!svg.includes(`${STAMP}="${digest(d.source)}"`)) problems.push(`${file} is missing or stale — run: npm run build:diagrams`);
     }
   }
-  if (problems.length) {
-    console.error('Diagrams out of date — run: npm run build:diagrams\n');
-    for (const p of problems) console.error('  ' + p);
-    process.exit(1);
-  }
+  for (const f of await readdir(OUT_DIR)) if (!expected.has(f)) problems.push(`${f} has no source in docs/_diagrams`);
+  fail(problems);
   console.log(`${diagrams.length} diagram(s), all current`);
 }
 
-// Looks for a Chromium the machine already has, newest first.
-async function findChromium() {
-  if (process.env.PLAYWRIGHT_CHROMIUM) return process.env.PLAYWRIGHT_CHROMIUM;
-  const cache = path.join(process.env.HOME || '', '.cache', 'ms-playwright');
-  if (existsSync(cache)) {
-    const dirs = (await readdir(cache)).filter((d) => d.startsWith('chromium-')).sort().reverse();
-    for (const d of dirs) {
-      for (const rel of [['chrome-linux64', 'chrome'], ['chrome-linux', 'chrome']]) {
-        const exe = path.join(cache, d, ...rel);
-        if (existsSync(exe)) return exe;
-      }
+// $DRAWIO, a drawio on PATH, or the Flatpak.
+function drawio(dir, args) {
+  const FONTCONFIG_FILE = path.join(dir, 'fonts', 'fonts.conf');
+  const flatpak = ['flatpak', ['run', `--filesystem=${dir}`, `--env=FONTCONFIG_FILE=${FONTCONFIG_FILE}`, 'com.jgraph.drawio.desktop']];
+  const candidates = process.env.DRAWIO ? [[process.env.DRAWIO, []]] : [['drawio', []], flatpak];
+  for (const [cmd, pre] of candidates) {
+    try {
+      return execFileSync(cmd, [...pre, ...args], { stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, FONTCONFIG_FILE } });
+    } catch (err) {
+      if (err.code !== 'ENOENT') throw err;
     }
   }
-  for (const exe of ['/usr/bin/chromium', '/usr/bin/chromium-browser', '/usr/bin/google-chrome']) {
-    if (existsSync(exe)) return exe;
-  }
-  throw new Error('no Chromium found — set PLAYWRIGHT_CHROMIUM to one');
+  throw new Error('draw.io not found — flatpak install flathub com.jgraph.drawio.desktop, or set DRAWIO');
 }
 
-async function main() {
-  const diagrams = await sources();
-  if (diagrams.length === 0) {
-    console.log(`no .mmd files in ${path.relative(ROOT, SRC_DIR)}`);
-    return;
+// draw.io sizes the gap a label cuts into its line by measuring the text. Without
+// these fonts it measures a fallback, and the line runs into the label.
+async function provideFonts(dir) {
+  const { default: subsetFont } = await import('subset-font');
+  await mkdir(dir);
+  const ascii = String.fromCharCode(...Array.from({ length: 95 }, (_, i) => i + 32)) + '·—';
+  for (const [family, bytes] of Object.entries(fontBytes)) {
+    await writeFile(path.join(dir, `${family}.ttf`), await subsetFont(bytes, ascii, { targetFormat: 'sfnt' }));
   }
-  if (CHECK) return check(diagrams);
+  await writeFile(path.join(dir, 'fonts.conf'),
+    `<?xml version="1.0"?><fontconfig><include ignore_missing="yes">/etc/fonts/fonts.conf</include>` +
+    // The variable file calls itself "Inter Variable"; the sources ask for Inter.
+    `<match target="scan"><test name="family"><string>Inter Variable</string></test>` +
+    `<edit name="family" mode="assign"><string>Inter</string></edit></match>` +
+    `<dir>${dir}</dir><cachedir>${dir}/cache</cachedir></fontconfig>`);
+}
 
+// An SVG in an <img> cannot use the page's fonts, so it carries the glyphs it needs.
+async function fontFaces(svg) {
+  const { default: subsetFont } = await import('subset-font');
+  const text = [...new Set(svg.replace(/<[^>]+>/g, ''))].sort().join('');
+  let out = '';
+  for (const [family, bytes] of Object.entries(fontBytes)) {
+    if (!new RegExp(`font-family="[^"]*${family}`).test(svg)) continue;
+    const subset = await subsetFont(bytes, text, { targetFormat: 'woff2', variationAxes: { wght: { min: 400, max: 700 } } });
+    out += `@font-face{font-family:'${family}';font-weight:400 700;src:url(data:font/woff2;base64,${subset.toString('base64')}) format('woff2')}`;
+  }
+  return `<style>${out}</style>`;
+}
+
+async function build(diagrams) {
+  fail(diagrams.flatMap(sourceProblems));
   await mkdir(OUT_DIR, { recursive: true });
-  const lib = await readFile(MERMAID, 'utf8');
-
-  // playwright-core rather than playwright: it ships no browser of its own, so a
-  // contributor who already has Chromium does not download a second one.
-  const browser = await chromium.launch({ executablePath: await findChromium() });
-  const page = await browser.newPage();
-  await page.setContent('<!doctype html><body></body>');
-
-  // Inter, from the file the documentation site serves, before anything is
-  // measured.
-  //
-  // The themes ask for `Inter, system-ui, sans-serif` and nothing ever loaded
-  // Inter into this page, so the layout was done in whatever the rendering
-  // machine happened to resolve that to. mermaid sizes every node from the text
-  // inside it, so the font decides the box widths, which decide the edge
-  // geometry: re-rendering on a host without Inter installed moved the bezier
-  // control points in six of the fourteen committed files, with the same mermaid
-  // and the same sources. The digest could not see it — it covers the .mmd and
-  // the mermaid version — so `--check` called them current while they no longer
-  // matched what the toolchain produced.
-  //
-  // Embedded rather than linked: this page has no origin to resolve a relative
-  // URL against, and a diagram build must not depend on the network.
-  await page.addStyleTag({
-    content:
-      `@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;` +
-      `font-display:block;src:url(data:font/woff2;base64,${FONT_BYTES.toString('base64')}) format('woff2');}`,
-  });
-  // addStyleTag does not wait for the face to be usable, and a measurement taken
-  // before it is would silently fall back — the very thing this is here to stop.
-  await page.evaluate(async () => {
-    await document.fonts.load('400 17px Inter');
-    await document.fonts.load('700 17px Inter');
-    await document.fonts.ready;
-    if (!document.fonts.check('400 17px Inter')) {
-      throw new Error('Inter did not load; the layout would be measured in a fallback font');
-    }
-  });
-
-  await page.addScriptTag({ content: lib });
-
-  for (const d of diagrams) {
-    for (const [theme, vars] of Object.entries(THEMES)) {
-      let svg = await page.evaluate(
-        async ({ source, vars, id }) => {
-          window.mermaid.initialize({
-            startOnLoad: false,
-            theme: 'base',
-            themeVariables: vars,
-            // Global, not just per-diagram-type. With HTML labels mermaid puts a
-            // <foreignObject> full of HTML into the SVG, and an unclosed <br>
-            // makes the file invalid XML. Inline in a page that is survivable; as
-            // an <img> source it is not — SVG in an <img> is parsed strictly, so
-            // one <br> silently kills the whole picture.
-            htmlLabels: false,
-            // Literal colours: the theme is fixed per file, and mermaid 13's
-            // default derives the text colour with color(from …), which a
-            // browser older than mid-2024 drops.
-            output: { cssVariables: false },
-            // useMaxWidth would emit width="100%", which leaves the SVG with no
-            // intrinsic size. That is fine inline, but as an <img> source the
-            // browser cannot size it: naturalWidth is 0 and nothing renders.
-            // Concrete pixels here; the stylesheet scales it to the column.
-            flowchart: { curve: 'basis', htmlLabels: false, useMaxWidth: false },
-            sequence: { useMaxWidth: false, actorMargin: 60 },
-            state: { useMaxWidth: false },
-            securityLevel: 'strict',
-          });
-          const { svg } = await window.mermaid.render(id, source);
-          return svg;
-        },
-        { source: d.source, vars, id: `d-${d.name}-${theme}` },
-      );
-      svg = svg.replace('<svg ', `<svg ${STAMP}="${digest(d.source)}" `);
-      // An <img> needs an intrinsic aspect ratio to reserve space before the file
-      // arrives. Mermaid gives width and height but not always both, so derive
-      // whatever is missing from the viewBox.
-      const vb = svg.match(/viewBox="([-\d.]+) ([-\d.]+) ([\d.]+) ([\d.]+)"/);
-      if (vb) {
-        const w = Math.ceil(parseFloat(vb[3]));
-        const h = Math.ceil(parseFloat(vb[4]));
-        // The style attribute stays: mermaid 13 defines every colour in it, and
-        // dropping it here drew each box solid black.
-        svg = svg.replace(/<svg([^>]*)>/, (m0, attrs) => {
-          const cleaned = attrs
-            .replace(/\swidth="[^"]*"/, '')
-            .replace(/\sheight="[^"]*"/, '');
-          return `<svg${cleaned} width="${w}" height="${h}">`;
-        });
+  const tmp = await mkdtemp(path.join(tmpdir(), 'easywall-diagrams-'));
+  try {
+    for (const d of diagrams) {
+      for (const theme of Object.keys(PALETTE)) {
+        const themed = d.source.replace(/#[0-9a-fA-F]{6}\b/g, (hex) => PALETTE[theme][PALETTE.light.indexOf(hex.toLowerCase())]);
+        await writeFile(path.join(tmp, `${d.name}-${theme}.drawio`), themed);
       }
-      // An SVG used as an <img> source is parsed as strict XML. Anything that
-      // does not parse fails silently — the browser reports naturalWidth 0 and
-      // shows the alt text. Catch it here rather than in a screenshot.
-      const bad = await page.evaluate((markup) => {
-        const doc = new DOMParser().parseFromString(markup, 'image/svg+xml');
-        const err = doc.querySelector('parsererror');
-        return err ? err.textContent.slice(0, 200) : null;
-      }, svg);
-      if (bad) {
-        throw new Error(`${d.name}-${theme}.svg is not valid XML and would not render:\n${bad}`);
-      }
-
-      await writeFile(path.join(OUT_DIR, `${d.name}-${theme}.svg`), svg, 'utf8');
     }
-    console.log(`  ${d.name}`);
+    await provideFonts(path.join(tmp, 'fonts'));
+    await mkdir(path.join(tmp, 'out')); // draw.io refuses a folder export into a path that does not exist
+    // --theme light for both: the colours are already the theme's, and draw.io's
+    // own dark mode would invert them again.
+    drawio(tmp, ['-x', '-f', 'svg', '--theme', 'light', '-b', '8', '-o', path.join(tmp, 'out'), tmp]);
+    for (const d of diagrams) {
+      for (const theme of Object.keys(PALETTE)) {
+        const file = `${d.name}-${theme}.svg`;
+        let svg = await readFile(path.join(tmp, 'out', file), 'utf8');
+        svg = svg.slice(svg.indexOf('<svg')).replace('<svg ', `<svg ${STAMP}="${digest(d.source)}" `).replace('<defs/>', await fontFaces(svg));
+        if (svg.includes('<foreignObject') || !svg.includes('@font-face')) throw new Error(`${file}: draw.io's output changed shape`);
+        await writeFile(path.join(OUT_DIR, file), svg.trimEnd() + '\n');
+      }
+      console.log(`  ${d.name}`);
+    }
+  } finally {
+    await rm(tmp, { recursive: true });
   }
-  await browser.close();
-  console.log(`rendered ${diagrams.length} diagram(s) x ${Object.keys(THEMES).length} themes`);
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+const diagrams = await sources();
+await (process.argv.includes('--check') ? check(diagrams) : build(diagrams));

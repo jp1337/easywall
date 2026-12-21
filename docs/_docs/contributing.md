@@ -32,10 +32,10 @@ npm run build:docs-css    # docs/assets/css/style.css — this site
 npm run build:diagrams    # docs/assets/diagrams/*.svg — two per source
 ```
 
-CI rebuilds the two stylesheets and fails on any difference. A diagram render is
-not reproducible byte-for-byte — mermaid jitters its curve control points between
-runs. Don't verify one by rebuilding and diffing; `npm run check:diagrams` checks
-a digest instead, and fails if a `.mmd` source changed without a re-render.
+CI rebuilds the two stylesheets and fails on any difference. Diagrams are
+`.drawio` files, and exporting one needs the draw.io desktop app. CI has none, so
+`npm run check:diagrams` compares a digest: it fails if a source or a palette
+colour changed without a re-export.
 `npx @google/design.md lint DESIGN.md` validates the design system; some warnings
 are expected and explained inside the file.
 

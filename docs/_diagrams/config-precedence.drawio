@@ -1,0 +1,21 @@
+<mxfile compressed="false">
+  <diagram id="config-precedence" name="config-precedence">
+    <mxGraphModel grid="1" gridSize="10" guides="1" page="0" background="none" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="n1" value="" style="html=0;rounded=1;absoluteArcSize=1;arcSize=16;fillColor=#ffffff;strokeColor=#868a93;strokeWidth=1;" vertex="1" parent="1"><mxGeometry x="0" y="0" width="340" height="66" as="geometry"/></mxCell>
+        <mxCell id="t2" value="1 · Stored value" style="html=0;text;align=center;verticalAlign=middle;fontFamily=Inter;fontSize=15;fontStyle=1;fontColor=#0f1116;" vertex="1" parent="n1"><mxGeometry x="0" y="14.5" width="340" height="18" as="geometry"/></mxCell>
+        <mxCell id="t3" value="web.toml / easywall.toml, differing from the default" style="html=0;text;align=center;verticalAlign=middle;fontFamily=Inter;fontSize=12.5;fontColor=#5a6270;" vertex="1" parent="n1"><mxGeometry x="0" y="35.5" width="340" height="16" as="geometry"/></mxCell>
+        <mxCell id="n4" value="" style="html=0;rounded=1;absoluteArcSize=1;arcSize=16;fillColor=#ffffff;strokeColor=#868a93;strokeWidth=1;" vertex="1" parent="1"><mxGeometry x="0" y="126" width="340" height="66" as="geometry"/></mxCell>
+        <mxCell id="t5" value="2 · Environment variable" style="html=0;text;align=center;verticalAlign=middle;fontFamily=Inter;fontSize=15;fontStyle=1;fontColor=#0f1116;" vertex="1" parent="n4"><mxGeometry x="0" y="14.5" width="340" height="18" as="geometry"/></mxCell>
+        <mxCell id="t6" value="EASYWALL_*" style="html=0;text;align=center;verticalAlign=middle;fontFamily=Inter;fontSize=12.5;fontColor=#5a6270;" vertex="1" parent="n4"><mxGeometry x="0" y="35.5" width="340" height="16" as="geometry"/></mxCell>
+        <mxCell id="n7" value="" style="html=0;rounded=1;absoluteArcSize=1;arcSize=16;fillColor=#ffffff;strokeColor=#868a93;strokeWidth=1;" vertex="1" parent="1"><mxGeometry x="0" y="252" width="340" height="66" as="geometry"/></mxCell>
+        <mxCell id="t8" value="3 · Built-in default" style="html=0;text;align=center;verticalAlign=middle;fontFamily=Inter;fontSize=15;fontStyle=1;fontColor=#0f1116;" vertex="1" parent="n7"><mxGeometry x="0" y="14.5" width="340" height="18" as="geometry"/></mxCell>
+        <mxCell id="t9" value="the shipped .toml" style="html=0;text;align=center;verticalAlign=middle;fontFamily=Inter;fontSize=12.5;fontColor=#5a6270;" vertex="1" parent="n7"><mxGeometry x="0" y="35.5" width="340" height="16" as="geometry"/></mxCell>
+        <mxCell id="e10" value="beats" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=14;html=0;strokeColor=#5a6270;strokeWidth=1.25;endArrow=block;endSize=5;endFill=1;fontFamily=Inter;fontSize=12.5;fontColor=#5a6270;labelBackgroundColor=#f4f6f9;labelPadding=4;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n1" target="n4"><mxGeometry x="0" relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="e11" value="beats" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=14;html=0;strokeColor=#5a6270;strokeWidth=1.25;endArrow=block;endSize=5;endFill=1;fontFamily=Inter;fontSize=12.5;fontColor=#5a6270;labelBackgroundColor=#f4f6f9;labelPadding=4;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n4" target="n7"><mxGeometry x="0" relative="1" as="geometry"></mxGeometry></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

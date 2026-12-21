@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [unreleased]
+
+**The documentation diagrams are redrawn in draw.io.**
+
+### Changed
+
+- **The diagrams in the documentation are drawn in draw.io**, not Mermaid.
+  Accept, drop and degraded are coloured the same way in all of them, and
+  Mermaid is no longer a build dependency.
+
 ## [2.30.0] — 2026-12-22
 
 **The second factor can be made optional, by the host.**
