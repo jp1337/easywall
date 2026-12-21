@@ -70,7 +70,7 @@ func TestGoToolchainIsTheSameEverywhere(t *testing.T) {
 			{[]string{"docs", "index.md"}, `<strong>Go ([0-9.]+)</strong>`},
 			{[]string{"docs", "index.md"}, `Go ([0-9.]+), no runtime dependencies`},
 			{[]string{"docs", "_docs", "installation", "manual.md"}, `Go ([0-9.]+)\+ on the \*\*build\*\* machine`},
-			{[]string{"docs", "_diagrams", "install-choice.mmd"}, `From source<br/>Go ([0-9.]+) \+ make`},
+			{[]string{"docs", "_diagrams", "install-choice.drawio"}, `value="Go ([0-9.]+) \+ make"`},
 		} {
 			name := strings.Join(pin.file, "/")
 			m := regexp.MustCompile(pin.pattern).FindStringSubmatch(repoFile(t, pin.file...))
@@ -424,7 +424,7 @@ func TestRenovateNotesDoNotDeferARequiredStep(t *testing.T) {
 			}
 		}
 	}
-	if steps < 3 {
-		t.Errorf("found %d notes naming a regeneration step, want 3 (htmx, mermaid, Go toolchain)", steps)
+	if steps < 2 {
+		t.Errorf("found %d notes naming a regeneration step, want 2 (htmx, Go toolchain)", steps)
 	}
 }

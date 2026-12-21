@@ -72,13 +72,13 @@
       "managerFilePatterns": [
         "/^README\\.md$/",
         "/^docs/index\\.md$/",
-        "/^docs/_diagrams/install-choice\\.mmd$/"
+        "/^docs/_diagrams/install-choice\\.drawio$/"
       ],
       "matchStrings": [
         "\\| Go (?<currentValue>\\d+\\.\\d+), single binary \\|",
         "<strong>Go (?<currentValue>\\d+\\.\\d+)</strong>",
         "Go (?<currentValue>\\d+\\.\\d+), no runtime dependencies",
-        "From source<br/>Go (?<currentValue>\\d+\\.\\d+) \\+ make"
+        "value=\"Go (?<currentValue>\\d+\\.\\d+) \\+ make\""
       ],
       "datasourceTemplate": "golang-version",
       "depNameTemplate": "go",
@@ -117,7 +117,7 @@
       "semanticCommitScope": "go",
       "labels": ["renovate", "dependencies", "go", "needs-review"],
       "prBodyNotes": [
-        "Before this can merge, on this branch: `npm ci && npm run build:diagrams`, commit, push. `docs/_diagrams/install-choice.mmd` names the Go version and the rendered SVGs carry a digest of it, so the required check *Generated assets are current* stays red until then. Renovate cannot do it: the hosted app runs no postUpgradeTasks.",
+        "Before this can merge, on this branch: `npm ci && npm run build:diagrams` (needs the draw.io desktop app), commit, push. `docs/_diagrams/install-choice.drawio` names the Go version and the rendered SVGs carry a digest of it, so the required check *Generated assets are current* stays red until then. Renovate cannot do it: the hosted app runs no postUpgradeTasks.",
         "`internal/shared/go_version_test.go` fails if any of the places that write the toolchain down disagree, so CI proves this PR is complete."
       ]
     },
@@ -172,14 +172,6 @@
       "matchPackageNames": ["ruby"],
       "groupName": "Ruby",
       "semanticCommitScope": "docs"
-    },
-    {
-      "description": "mermaid renders the committed diagrams and its version is folded into their digest, so an upgrade makes every SVG stale by design — see scripts/render-diagrams.mjs.",
-      "matchManagers": ["npm"],
-      "matchPackageNames": ["mermaid"],
-      "prBodyNotes": [
-        "Before this can merge, on this branch: `npm ci && npm run build:diagrams`, commit, push. Every diagram is stale until then, and the required check *Generated assets are current* stays red. Renovate cannot do it: the hosted app runs no postUpgradeTasks."
-      ]
     }
   ],
 
@@ -192,7 +184,7 @@
   },
 
   "lockFileMaintenance": {
-    "description": "The only way a transitive npm dependency moves. vulnerabilityAlerts raises a pull request only for a dependency Renovate extracted from package.json; an advisory against something mermaid pulls in (lodash-es in #183, dompurify in GHSA-hrxw-jjj6-2g2j) produced a Dependabot alert and no pull request, and the lock file held the vulnerable version until someone noticed. Weekly, in Renovate's default window. Auto-merged once CI is green, unlike every other minor update here, for one reason only: no npm package reaches a shipped artefact. The container, the .deb and the release binaries are built without npm, htmx.min.js and the flags are vendored copies whose job diffs them against node_modules, and the diagrams are committed SVGs. If npm ever enters a release path, this goes back to false.",
+    "description": "The only way a transitive npm dependency moves. vulnerabilityAlerts raises a pull request only for a dependency Renovate extracted from package.json; an advisory against something mermaid pulled in, while it drew the diagrams (lodash-es in #183, dompurify in GHSA-hrxw-jjj6-2g2j) produced a Dependabot alert and no pull request, and the lock file held the vulnerable version until someone noticed. Weekly, in Renovate's default window. Auto-merged once CI is green, unlike every other minor update here, for one reason only: no npm package reaches a shipped artefact. The container, the .deb and the release binaries are built without npm, htmx.min.js and the flags are vendored copies whose job diffs them against node_modules, and the diagrams are committed SVGs. If npm ever enters a release path, this goes back to false.",
     "enabled": true,
     "automerge": true,
     "automergeType": "pr",

@@ -1,13 +1,21 @@
 # Diagrams
 
-One `.mmd` file per picture. `npm run build:diagrams` renders each to two SVGs —
-`<name>-light.svg` and `<name>-dark.svg` — under `docs/assets/diagrams/`, in the
-palette from `DESIGN.md`. Both are committed; `npm run check:diagrams` fails if a
-source changed without a re-render.
+One `.drawio` file per picture, drawn in [draw.io](https://www.drawio.com).
 
-Pre-rendered rather than drawn in the browser: mermaid's runtime is 3.5 MB, the
-docs site makes no third-party requests, and an SVG cannot shift the layout after
-paint.
+1. Open the file in the draw.io desktop app, edit, save.
+2. `npm run build:diagrams` exports `<name>-light.svg` and `<name>-dark.svg` to
+   `docs/assets/diagrams/`. Commit them with the source.
+
+The app: `flatpak install flathub com.jgraph.drawio.desktop`, or set `$DRAWIO` to the
+binary. `npm run check:diagrams` runs in CI without it.
+
+| Rule | Because |
+|---|---|
+| Draw in the light colours of `web/src/docs.css`, nothing else | the build swaps each one for its dark counterpart; it refuses any other colour |
+| Fonts: Inter, and JetBrains Mono for names from the system | those two are embedded in the SVG |
+| Green accepts, red drops, amber is unconfirmed or degraded | colour means state, as in `DESIGN.md` |
+| **Formatted Text** off for every label | an HTML label does not render in an `<img>` |
+| Save uncompressed | Renovate and the guard tests read the text |
 
 Reference one from a page through the include, which emits both variants and
 lets CSS show the one matching the current theme:

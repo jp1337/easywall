@@ -180,7 +180,8 @@ npm run build:docs-css   # docs/assets/css/style.css — the documentation site
 npm run build:diagrams   # docs/assets/diagrams/     — one SVG per theme
 ```
 
-`npm run check:diagrams` fails if a `.mmd` source changed without a re-render.
+`npm run check:diagrams` fails if a `.drawio` source or a palette token changed without
+a re-render. Only `build:diagrams` needs the draw.io desktop app.
 `npx @google/design.md lint DESIGN.md` validates the design system itself; some
 warnings are expected and are explained inside the file.
 
@@ -208,8 +209,8 @@ has to remember to extend, and `TestTheTechnicalDocsAreNotPublished` holds it.
 **User pages: maximum information, minimum text.** Reach for a diagram before a
 paragraph, a table before a list of sentences, and a screenshot before a description
 of a screen. A thorough page nobody finishes is worth less than a short one that gets
-read. Diagrams are `.mmd` sources in `docs/_diagrams/`, rendered to committed SVGs —
-see the [README](docs/_diagrams/README.md) there for how to reference one.
+read. Diagrams are `.drawio` files in `docs/_diagrams/`, exported to committed SVGs —
+see the [README](docs/_diagrams/README.md) there for how to edit and reference one.
 
 **Technical pages: the rule *and* the incident behind it.** Without the incident a
 rule gets optimised away at the next rewrite — which is how the Debian package came

@@ -16,6 +16,7 @@ until you open them. This page is generated from
 which is the file GitHub and the release tooling read.
 
 <nav class="changelog-versions" aria-label="Versions">
+  <a href="#unreleased">Unreleased</a>
   <a href="#2.30.0">2.30.0</a>
   <a href="#2.29.4">2.29.4</a>
   <a href="#2.29.3">2.29.3</a>
@@ -90,7 +91,20 @@ which is the file GitHub and the release tooling read.
   addEventListener('hashchange', openTarget);
 </script>
 
-<details open id="2.30.0" markdown="1">
+<details open id="unreleased" markdown="1">
+<summary><strong>Unreleased</strong> — The documentation diagrams are redrawn in draw.io</summary>
+
+### Changed
+
+- **The diagrams in the documentation are drawn in draw.io**, not Mermaid.
+  Accept, drop and degraded are coloured the same way in all of them, and
+  Mermaid is no longer a build dependency.
+
+[See everything changed since the last release](https://github.com/jp1337/easywall/compare/v2.30.0...HEAD)
+
+</details>
+
+<details id="2.30.0" markdown="1">
 <summary><strong>2.30.0</strong> · 2026-12-22 — The second factor can be made optional, by the host</summary>
 
 ### Added

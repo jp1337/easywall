@@ -8,6 +8,7 @@
 #   ./.git                  version control internals
 #   ./docs/Gemfile.lock     Ruby lockfile: dependency hashes, not prose
 #   ./docs/assets/css/style.css   generated, minified Tailwind output
+#   ./docs/assets/diagrams  exported SVGs with fonts embedded as base64
 #   ./web/static            generated JS/CSS bundle shipped with easywall-web
 #   ./docs/vendor           bundler installs gems here (docs/.bundle/config);
 #                           local-only (.git/info/exclude), same class as
@@ -33,7 +34,7 @@
 #                           docs/_docs/changelog.md by exact path.
 #   ./docs-tech/specs       same as plans
 [codespell]
-skip = ./docs/_site,./node_modules,./.git,./docs/Gemfile.lock,./docs/assets/css/style.css,./web/static,./docs/vendor,./go.sum,./locales/de.json,./locales/fr.json,./docs/datenschutz.md,./docs-tech/plans,./docs-tech/specs
+skip = ./docs/_site,./node_modules,./.git,./docs/Gemfile.lock,./docs/assets/css/style.css,./docs/assets/diagrams,./web/static,./docs/vendor,./go.sum,./locales/de.json,./locales/fr.json,./docs/datenschutz.md,./docs-tech/plans,./docs-tech/specs
 
 # Every entry below is a real word codespell misreads as a typo of something
 # else, verified by hand against every hit in this corpus (see

@@ -1,0 +1,26 @@
+<mxfile compressed="false">
+  <diagram id="apply-flow" name="apply-flow">
+    <mxGraphModel grid="1" gridSize="10" guides="1" page="0" background="none" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="n1" value="" style="html=0;rounded=1;absoluteArcSize=1;arcSize=16;fillColor=#ffffff;strokeColor=#868a93;strokeWidth=1;" vertex="1" parent="1"><mxGeometry x="0" y="0" width="180" height="68" as="geometry"/></mxCell>
+        <mxCell id="t2" value="Staged" style="html=0;text;align=center;verticalAlign=middle;fontFamily=Inter;fontSize=15;fontStyle=1;fontColor=#0f1116;" vertex="1" parent="n1"><mxGeometry x="0" y="15.5" width="180" height="18" as="geometry"/></mxCell>
+        <mxCell id="t3" value="your edits, not live yet" style="html=0;text;align=center;verticalAlign=middle;fontFamily=Inter;fontSize=12.5;fontColor=#5a6270;" vertex="1" parent="n1"><mxGeometry x="0" y="36.5" width="180" height="16" as="geometry"/></mxCell>
+        <mxCell id="n4" value="" style="html=0;rounded=1;absoluteArcSize=1;arcSize=16;fillColor=#ffffff;strokeColor=#96620d;strokeWidth=1.5;" vertex="1" parent="1"><mxGeometry x="290" y="-8" width="230" height="84" as="geometry"/></mxCell>
+        <mxCell id="t5" value="Live" style="html=0;text;align=center;verticalAlign=middle;fontFamily=Inter;fontSize=15;fontStyle=1;fontColor=#0f1116;" vertex="1" parent="n4"><mxGeometry x="0" y="15.5" width="230" height="18" as="geometry"/></mxCell>
+        <mxCell id="t6" value="open a second connection&#xa;and check you still get in" style="html=0;text;align=center;verticalAlign=middle;fontFamily=Inter;fontSize=12.5;fontColor=#5a6270;" vertex="1" parent="n4"><mxGeometry x="0" y="36.5" width="230" height="32" as="geometry"/></mxCell>
+        <mxCell id="n7" value="" style="html=0;rounded=1;absoluteArcSize=1;arcSize=16;fillColor=#ffffff;strokeColor=#12855c;strokeWidth=1.5;" vertex="1" parent="1"><mxGeometry x="690" y="0" width="170" height="68" as="geometry"/></mxCell>
+        <mxCell id="t8" value="Confirmed" style="html=0;text;align=center;verticalAlign=middle;fontFamily=Inter;fontSize=15;fontStyle=1;fontColor=#0f1116;" vertex="1" parent="n7"><mxGeometry x="0" y="15.5" width="170" height="18" as="geometry"/></mxCell>
+        <mxCell id="t9" value="the rules stay" style="html=0;text;align=center;verticalAlign=middle;fontFamily=Inter;fontSize=12.5;fontColor=#5a6270;" vertex="1" parent="n7"><mxGeometry x="0" y="36.5" width="170" height="16" as="geometry"/></mxCell>
+        <mxCell id="n10" value="" style="html=0;rounded=1;absoluteArcSize=1;arcSize=16;fillColor=#ffffff;strokeColor=#cf2d38;strokeWidth=1.5;" vertex="1" parent="1"><mxGeometry x="290" y="156" width="230" height="84" as="geometry"/></mxCell>
+        <mxCell id="t11" value="Rolled back" style="html=0;text;align=center;verticalAlign=middle;fontFamily=Inter;fontSize=15;fontStyle=1;fontColor=#0f1116;" vertex="1" parent="n10"><mxGeometry x="0" y="15.5" width="230" height="18" as="geometry"/></mxCell>
+        <mxCell id="t12" value="the previous rules are back,&#xa;nothing staged was lost" style="html=0;text;align=center;verticalAlign=middle;fontFamily=Inter;fontSize=12.5;fontColor=#5a6270;" vertex="1" parent="n10"><mxGeometry x="0" y="36.5" width="230" height="32" as="geometry"/></mxCell>
+        <mxCell id="e13" value="apply" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=14;html=0;strokeColor=#5a6270;strokeWidth=1.25;endArrow=block;endSize=5;endFill=1;fontFamily=Inter;fontSize=12.5;fontColor=#5a6270;labelBackgroundColor=#f4f6f9;labelPadding=4;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n1" target="n4"><mxGeometry x="0" relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="e14" value="confirm within&#xa;the window" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=14;html=0;strokeColor=#5a6270;strokeWidth=1.25;endArrow=block;endSize=5;endFill=1;fontFamily=Inter;fontSize=12.5;fontColor=#5a6270;labelBackgroundColor=#f4f6f9;labelPadding=4;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n4" target="n7"><mxGeometry x="0" relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="e15" value="window expires" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=14;html=0;strokeColor=#5a6270;strokeWidth=1.25;endArrow=block;endSize=5;endFill=1;fontFamily=Inter;fontSize=12.5;fontColor=#5a6270;labelBackgroundColor=#f4f6f9;labelPadding=4;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n4" target="n10"><mxGeometry x="0" relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="e16" value="edits are still there" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=14;html=0;strokeColor=#5a6270;strokeWidth=1.25;endArrow=block;endSize=5;endFill=1;fontFamily=Inter;fontSize=12.5;fontColor=#5a6270;labelBackgroundColor=#f4f6f9;labelPadding=4;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="n10" target="n1"><mxGeometry x="-0.4" relative="1" as="geometry"></mxGeometry></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
