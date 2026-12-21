@@ -46,13 +46,29 @@ const LangCookie = "easywall_lang"
 // langCandidates lists the languages to try, best first: the cookie the operator
 // chose, then what their browser asks for, then the configured default, then
 // English as the last resort.
+//
+// Both of the visitor's sources are bounded, because go-i18n matches the whole
+// list again for every string on the page: one GET /login with 900 KB of
+// languages took 2.3 seconds, before any sign-in and outside the login limit.
 func langCandidates(r *http.Request, defaultLang string) []string {
 	var langs []string
-	if c, err := r.Cookie(LangCookie); err == nil && c.Value != "" {
+	if c, err := r.Cookie(LangCookie); err == nil && plausibleLang(c.Value) {
 		langs = append(langs, c.Value)
 	}
 	langs = append(langs, parseAcceptLanguage(r.Header.Get("Accept-Language"))...)
 	return append(langs, defaultLang, "en")
+}
+
+const (
+	maxAcceptLanguages = 10
+	// maxLangTag is what RFC 5646 section 4.4.1 asks an implementation to allow.
+	maxLangTag = 35
+)
+
+// plausibleLang tells one language tag from a list or a blob. go-i18n splits a
+// value at its commas, so a single cookie would otherwise carry any number.
+func plausibleLang(s string) bool {
+	return s != "" && len(s) <= maxLangTag && !strings.Contains(s, ",")
 }
 
 // NewLocalizer creates a localizer for the given request and default language.
@@ -121,7 +137,8 @@ func T(l *i18n.Localizer, id string, args ...interface{}) string {
 	return msg
 }
 
-// parseAcceptLanguage extracts language tags from an Accept-Language header.
+// parseAcceptLanguage extracts the first maxAcceptLanguages language tags from
+// an Accept-Language header.
 func parseAcceptLanguage(header string) []string {
 	if header == "" {
 		return nil
@@ -129,8 +146,11 @@ func parseAcceptLanguage(header string) []string {
 	var langs []string
 	for _, part := range strings.Split(header, ",") {
 		lang := strings.TrimSpace(strings.SplitN(part, ";", 2)[0])
-		if lang != "" {
-			langs = append(langs, lang)
+		if !plausibleLang(lang) {
+			continue
+		}
+		if langs = append(langs, lang); len(langs) == maxAcceptLanguages {
+			break
 		}
 	}
 	return langs

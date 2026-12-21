@@ -7,7 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [2.32.0] — 2026-12-22
 
-**The first-run wizard can leave the web port closed.**
+**A security fix: update. The first-run wizard can leave the web port closed.**
+
+### Security
+
+- The syntax check for custom rules could be made to read files on the host. A
+  line such as `include "/etc/shadow"` made `nft`, running as root, open the
+  file and quote it in the error message. It needed a signed-in session, or a
+  web process already taken over. Every version since 2.3.0 is affected. Rules
+  are now checked in the form in which they are applied, where `nft` refuses
+  `include`.
+- A visitor who is not signed in could keep the web interface busy for seconds
+  with one request, by sending a very long language list. easywall now reads
+  ten languages and at most 32 KB of headers.
+- A session ended by enrolling a second factor could work again once that factor
+  was removed, if somebody held the stolen cookie and kept it fresh. It stays
+  ended.
 
 ### Added
 

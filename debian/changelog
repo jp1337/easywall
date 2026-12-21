@@ -1,5 +1,9 @@
 easywall (2.32.0) unstable; urgency=medium
 
+  * Security: the syntax check for custom rules could be made to read files as
+    root and return their content to a signed-in browser. Affects 2.3.0 on.
+  * Security: a long language list no longer costs seconds of CPU before the
+    sign-in, and a session ended by a new second factor stays ended.
   * The first-run wizard can leave the web port closed, for a host reached
     through a tunnel or a proxy on the same machine.
 

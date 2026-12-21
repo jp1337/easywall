@@ -113,7 +113,7 @@ func ValidateRules(r Rules) error {
 		return fmt.Errorf("%d countries are switched on; at most %d may be", countries, MaxCountries)
 	}
 	for i, rule := range r.Custom {
-		if err := validateCustomRule(rule); err != nil {
+		if err := ValidateCustomRule(rule); err != nil {
 			return fmt.Errorf("custom rule %d: %w", i+1, err)
 		}
 	}
@@ -184,7 +184,7 @@ func validatePortRule(r PortRule) error {
 // and the start of the next.
 const customRuleSeparators = "\n\r;"
 
-// validateCustomRule checks that a rule is one nft statement and not several.
+// ValidateCustomRule checks that a rule is one nft statement and not several.
 //
 // Custom rules are appended to a script as `add rule inet easywall input <rule>`,
 // and nft takes both a newline and a semicolon as a command separator. A rule
@@ -198,7 +198,7 @@ const customRuleSeparators = "\n\r;"
 // a JSON string can hold anything. Structural rather than a parser check on
 // purpose: it does not depend on nft's grammar, on a subprocess being available,
 // or on the wrapper used for syntax checking happening to be unbalanced.
-func validateCustomRule(rule string) error {
+func ValidateCustomRule(rule string) error {
 	if i := strings.IndexAny(rule, customRuleSeparators); i >= 0 {
 		return fmt.Errorf("contains %q, which nft reads as the end of the command; "+
 			"a custom rule is a single statement, so put each on its own line",

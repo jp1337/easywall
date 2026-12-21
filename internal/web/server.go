@@ -407,6 +407,8 @@ func NewServer(cfg *Config) (*Server, error) {
 		ReadTimeout:  15 * time.Second,
 		WriteTimeout: writeTimeout(),
 		IdleTimeout:  60 * time.Second,
+		// Read before anybody has signed in; Go's default is 1 MB.
+		MaxHeaderBytes: maxHeaderBytes,
 		// The certificate comes from the manager on every handshake instead of
 		// being read once from disk, so a renewed or replaced certificate takes
 		// effect without restarting the service.
@@ -418,6 +420,10 @@ func NewServer(cfg *Config) (*Server, error) {
 
 	return s, nil
 }
+
+// maxHeaderBytes bounds a request's headers on both listeners. The session
+// cookie, the largest thing easywall puts there, stays under 4 KB.
+const maxHeaderBytes = 32 << 10
 
 // writeTimeout is the HTTP server's WriteTimeout: long enough to outlast the
 // slowest command a handler can be waiting on when it writes its reply.
