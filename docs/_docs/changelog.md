@@ -16,6 +16,7 @@ until you open them. This page is generated from
 which is the file GitHub and the release tooling read.
 
 <nav class="changelog-versions" aria-label="Versions">
+  <a href="#2.30.0">2.30.0</a>
   <a href="#2.29.4">2.29.4</a>
   <a href="#2.29.3">2.29.3</a>
   <a href="#2.29.2">2.29.2</a>
@@ -89,7 +90,32 @@ which is the file GitHub and the release tooling read.
   addEventListener('hashchange', openTarget);
 </script>
 
-<details open id="2.29.4" markdown="1">
+<details open id="2.30.0" markdown="1">
+<summary><strong>2.30.0</strong> · 2026-12-22 — The second factor can be made optional, by the host</summary>
+
+### Added
+
+- **`require_second_factor`** in `web.toml` (env
+  `EASYWALL_WEB_REQUIRE_SECOND_FACTOR`, default `true`), for an interface that
+  a VPN or an authenticating proxy already guards. `false` lifts the
+  requirement: the first-run wizard creates the account from the password
+  alone, and the last factor can be switched off under **Password**, taking its
+  recovery codes with it. An enrolled factor is still asked for at every
+  sign-in. Nobody signed in to the interface can change the key. Upgrades keep
+  the requirement.
+
+### Changed
+
+- The documentation's diagrams are drawn by mermaid 13, at a fraction of the
+  size.
+- `golang.org/x/crypto` 0.62.0, `boombuler/barcode` 1.2.0; country flags from
+  flag-icons 7.9.0.
+
+[See the code changes between 2.29.4 and 2.30.0](https://github.com/jp1337/easywall/compare/v2.29.4...v2.30.0)
+
+</details>
+
+<details id="2.29.4" markdown="1">
 <summary><strong>2.29.4</strong> · 2026-12-12 — Built with Go 1.27.5</summary>
 
 ### Security

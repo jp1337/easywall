@@ -5,6 +5,28 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.30.0] — 2026-12-22
+
+**The second factor can be made optional, by the host.**
+
+### Added
+
+- **`require_second_factor`** in `web.toml` (env
+  `EASYWALL_WEB_REQUIRE_SECOND_FACTOR`, default `true`), for an interface that
+  a VPN or an authenticating proxy already guards. `false` lifts the
+  requirement: the first-run wizard creates the account from the password
+  alone, and the last factor can be switched off under **Password**, taking its
+  recovery codes with it. An enrolled factor is still asked for at every
+  sign-in. Nobody signed in to the interface can change the key. Upgrades keep
+  the requirement.
+
+### Changed
+
+- The documentation's diagrams are drawn by mermaid 13, at a fraction of the
+  size.
+- `golang.org/x/crypto` 0.62.0, `boombuler/barcode` 1.2.0; country flags from
+  flag-icons 7.9.0.
+
 ## [2.29.4] — 2026-12-12
 
 **Built with Go 1.27.5.**
@@ -3207,7 +3229,8 @@ After explicit configuration the following ICMPv6 types are allowed additionally
 - easywall Firewall Core Part running as root user finished
 - The New easywall will be one part running as root and one part running as easywall user which has access to config files.
 
-[Unreleased]: https://github.com/jp1337/easywall/compare/v2.29.4...HEAD
+[unreleased]: https://github.com/jp1337/easywall/compare/v2.30.0...HEAD
+[2.30.0]: https://github.com/jp1337/easywall/compare/v2.29.4...v2.30.0
 [2.29.4]: https://github.com/jp1337/easywall/compare/v2.29.3...v2.29.4
 [2.29.3]: https://github.com/jp1337/easywall/compare/v2.29.2...v2.29.3
 [2.29.2]: https://github.com/jp1337/easywall/compare/v2.29.1...v2.29.2
