@@ -330,6 +330,7 @@ func TestIntegration_ApplyNeverLeavesTheTableWithoutChains(t *testing.T) {
 		t.Fatal(err)
 	}
 
+	// The bound itself, not a list's size: what validation lets in must load.
 	one := FeedContents{"hagezi-tif": syntheticFeed(shared.FeedMaxEntries, false, 1)}
 	all := FeedContents{}
 	var ids []string
@@ -346,7 +347,7 @@ func TestIntegration_ApplyNeverLeavesTheTableWithoutChains(t *testing.T) {
 		feeds FeedContents
 	}{
 		{"no feed", nil, nil},
-		{"one feed, 100 000 IPv4", []string{"hagezi-tif"}, one},
+		{"one full feed, IPv4", []string{"hagezi-tif"}, one},
 		{"the catalogue", ids, all},
 	} {
 		rules := base

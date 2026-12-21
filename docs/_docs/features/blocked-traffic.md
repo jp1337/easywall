@@ -69,7 +69,7 @@ is loaded and when it was checked.
 |---|---|
 | Table in memory | about 4 MB; `easywall-web` about +10 MB after a download |
 | Lookup per row | about 70 ns |
-| Archive / unpacked | at most 8 MiB / 64 MiB |
+| Archive / unpacked | at most 16 MiB / 64 MiB |
 | One country file | at most 2 MiB |
 | Prefixes in all | at most 524 288 |
 | Skipped | prefixes broader than IPv4 /4 or IPv6 /16 |

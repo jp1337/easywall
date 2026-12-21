@@ -5,12 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [unreleased]
+## [2.31.0] — 2026-12-22
 
-**The documentation diagrams are redrawn in draw.io.**
+**A feed may hold 250 000 entries, up from 100 000.**
 
 ### Changed
 
+- **A feed may hold 250 000 entries in a file of up to 16 MiB**, from 100 000
+  and 8 MiB. Larger lists were refused as too large, among them the
+  AbuseIPDB lists on GitHub.
+- The socket between the two processes carries 16 MiB each way, from 8 MiB.
 - **The diagrams in the documentation are drawn in draw.io**, not Mermaid.
   Accept, drop and degraded are coloured the same way in all of them, and
   Mermaid is no longer a build dependency.
@@ -3239,7 +3243,8 @@ After explicit configuration the following ICMPv6 types are allowed additionally
 - easywall Firewall Core Part running as root user finished
 - The New easywall will be one part running as root and one part running as easywall user which has access to config files.
 
-[unreleased]: https://github.com/jp1337/easywall/compare/v2.30.0...HEAD
+[unreleased]: https://github.com/jp1337/easywall/compare/v2.31.0...HEAD
+[2.31.0]: https://github.com/jp1337/easywall/compare/v2.30.0...v2.31.0
 [2.30.0]: https://github.com/jp1337/easywall/compare/v2.29.4...v2.30.0
 [2.29.4]: https://github.com/jp1337/easywall/compare/v2.29.3...v2.29.4
 [2.29.3]: https://github.com/jp1337/easywall/compare/v2.29.2...v2.29.3

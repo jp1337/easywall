@@ -191,9 +191,10 @@ const (
 	MaxOwnFeeds = 3
 	// OwnFeedInterval: CrowdSec's free tier allows one pull a day.
 	OwnFeedInterval = 24 * time.Hour
-	// FeedMaxEntries bounds one feed's copy. Hagezi TIF was the largest
-	// offered at 79 175 (2026-09-24); 36 487 on 2026-10-15.
-	FeedMaxEntries = 100000
+	// FeedMaxEntries bounds one feed's copy. 100 000 until 2.31, which refused
+	// AbuseIPDB's lists as own feeds: 103 301 entries for one day, 195 544 for
+	// thirty (2026-12-21).
+	FeedMaxEntries = 250000
 	// FeedShrinkPercent: a version with fewer than 70 % of the stored count is
 	// refused (spec D5 — shrink only; CINS rotates 13.9 % at constant size).
 	FeedShrinkPercent = 70

@@ -31,18 +31,17 @@ Twenty-five command types:
 
 ## Size
 
-`shared.MaxMessageBytes`, **8 MiB**, each way (1 MiB before 2.23). Both ends read
+`shared.MaxMessageBytes`, **16 MiB**, each way (8 before 2.31, 1 before 2.23). Both ends read
 one byte past it:
 
 | | Over the limit |
 |---|---|
 | request, at the core (`handleConn`) | answered `request too large` (`ErrRequestTooLargeText`), nothing dispatched. It used to be cut at the limit and answered `invalid JSON command` |
 | request, at the sender (`SendCommand`) | not sent: `ErrRequestTooLarge`. The core stops reading at the limit, so the rest of the write would end in a broken pipe instead of the answer |
-| reply, at `SendCommand` | `read response: longer than 8388608 bytes`, not truncated JSON |
+| reply, at `SendCommand` | `read response: longer than 16777216 bytes`, not truncated JSON |
 
-Why 8: 100 000 entries in one `UPDATE_FEED`. The longest IPv6 address, 100 000
-times, is 4 200 059 bytes bare and 4 600 059 as `/128` — both over 4 MiB, the
-first limit planned (plan P12). `TestMaxMessageBytesCarriesAFullFeed` pins both,
+Why 16: 250 000 entries in one `UPDATE_FEED`. The longest IPv6 address, 250 000
+times, is 10 500 059 bytes bare and 11 500 059 as `/128` — both over 8 MiB. `TestMaxMessageBytesCarriesAFullFeed` pins both,
 `TestSendCommand_RequestLimitIsExact`,
 `TestSendCommand_ResponseLimitIsExact`, `TestDaemonHandleConn_RequestLimitIsExact`.
 
@@ -70,7 +69,7 @@ nothing in it, and checks in this order:
 |---|---|---|
 | 1 | panic is not engaged (checked again once the apply slot is held, so PANIC landing between the two finds nothing to interrupt), and the slot is free | refused, `panic mode is engaged` / exactly `ErrApplyInProgressText` (P7) — the web resends that one later |
 | 2 | `id` is a catalogue id or `own-1`…`own-3`, enabled in Staged or Current | refused |
-| 3 | ≤ 100 000 entries, each parsed again with `netip`, `::ffff:` unmapped | refused; a bad entry is named by position, never quoted |
+| 3 | ≤ 250 000 entries, each parsed again with `netip`, `::ffff:` unmapped | refused; a bad entry is named by position, never quoted |
 | 4 | wholly inside non-global space — RFC 1918, 100.64/10, 127/8, 169.254/16, 0/8, 224/3; IPv6 outside 2000::/3 or inside 2001:db8::/32 (documentation) — checked **before** the breadth refusal, so a feed's own bogon documentation (FireHOL level1's `224.0.0.0/3`, `10.0.0.0/8`…) is dropped rather than refusing the whole update (review finding, D4-4 revision) | dropped and counted (`dropped`); nothing left at all is refused |
 | 5 | no prefix broader than /8 (v4) or /16 (v6) — only what row 4 left standing reaches this; `0.0.0.0/0` and `::/0` overlap non-global space without being wholly inside it, so they still refuse here | the whole update refused |
 | 6 | for a feed enabled in **Current** only: at least 70 % of the stored count. Staged-only or switched off, any size — off, apply, on is how a list that really shrank is accepted (the web's switch-on fetches a feed refused as a shrink although a copy is stored) | refused, exactly `ErrFeedShrankText` — unless it has been refused three fetches in a row over at least 24 h (memory-only watch, reset by any stored copy or 304): then taken, and `feed_shrink_accepted` is audited once the copy is stored (2.29 D5) |
