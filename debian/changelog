@@ -1,3 +1,10 @@
+easywall (2.32.0) unstable; urgency=medium
+
+  * The first-run wizard can leave the web port closed, for a host reached
+    through a tunnel or a proxy on the same machine.
+
+ -- JP <12394156+jp1337@users.noreply.github.com>  Tue, 22 Dec 2026 00:45:05 +0100
+
 easywall (2.31.0) unstable; urgency=medium
 
   * A feed may hold 250 000 entries in a file of up to 16 MiB, from 100 000

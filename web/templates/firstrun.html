@@ -92,9 +92,16 @@
               </div>
 
               {{if .WebPort}}
-              <div class="firstrun-fixed">
-                <span class="switch-name">{{T "firstrun_web_port" (dict "Port" .WebPort)}}</span>
-                <span class="switch-desc">{{T "firstrun_web_port_desc"}}</span>
+              <input type="hidden" name="keep_web_port" value="off">
+              <label class="switch-row">
+                <span class="switch-text">
+                  <span class="switch-name">{{T "firstrun_web_port" (dict "Port" .WebPort)}}</span>
+                  <span class="switch-desc">{{T "firstrun_web_port_desc"}}</span>
+                </span>
+                <input type="checkbox" name="keep_web_port" value="on" class="toggle" aria-describedby="web-port-warning" {{if not .CloseWebPort}}checked{{end}}>
+              </label>
+              <div class="firstrun-warning">
+                <div class="alert alert-warn" id="web-port-warning"><span>{{T "firstrun_web_port_warning"}}</span></div>
               </div>
               {{end}}
 

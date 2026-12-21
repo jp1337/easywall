@@ -16,6 +16,7 @@ until you open them. This page is generated from
 which is the file GitHub and the release tooling read.
 
 <nav class="changelog-versions" aria-label="Versions">
+  <a href="#2.32.0">2.32.0</a>
   <a href="#2.31.0">2.31.0</a>
   <a href="#2.30.0">2.30.0</a>
   <a href="#2.29.4">2.29.4</a>
@@ -91,7 +92,28 @@ which is the file GitHub and the release tooling read.
   addEventListener('hashchange', openTarget);
 </script>
 
-<details open id="2.31.0" markdown="1">
+<details open id="2.32.0" markdown="1">
+<summary><strong>2.32.0</strong> · 2026-12-22 — The first-run wizard can leave the web port closed</summary>
+
+### Added
+
+- **Keep port 12227 open** is a switch in the first-run wizard, on by default.
+  Off is for a host whose easywall is reached through a tunnel or a proxy on
+  the same machine; the wizard says so while it is off. The port used to be
+  staged without asking.
+- [Dependencies](https://easywall-project.org/docs/dependencies/): a page that
+  names every third-party component, what it is for and which process it runs
+  in.
+
+### Changed
+
+- The roadmap's planned releases move three numbers back.
+
+[See the code changes between 2.31.0 and 2.32.0](https://github.com/jp1337/easywall/compare/v2.31.0...v2.32.0)
+
+</details>
+
+<details id="2.31.0" markdown="1">
 <summary><strong>2.31.0</strong> · 2026-12-22 — A feed may hold 250 000 entries, up from 100 000</summary>
 
 ### Changed

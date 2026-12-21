@@ -7,6 +7,7 @@ import (
 	"net"
 	"net/http"
 	"net/http/httptest"
+	"slices"
 	"strings"
 	"sync"
 	"testing"
@@ -485,5 +486,56 @@ func TestPublicOriginCarriesTheListeningPort(t *testing.T) {
 				t.Errorf("publicOrigin() with bind_addr %q = %q, want %q", tc.bindAddr, got, tc.want)
 			}
 		})
+	}
+}
+
+// Behind a tunnel the web port need not be open. Only the switch turned off
+// closes it: a form without the field — an older cached page — keeps it.
+func TestHandleFirstRunPOST_TheWebPortCanBeLeftClosed(t *testing.T) {
+	const account = "username=admin&password=averysecurepass1!&password_confirm=averysecurepass1!"
+	for _, tc := range []struct {
+		name, field string
+		open        bool
+	}{
+		{"switch on", "&keep_web_port=off&keep_web_port=on", true},
+		{"switch off", "&keep_web_port=off", false},
+		{"field missing", "", true},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			fc := newFakeCore(t)
+			s := newFirstRunTestServer(t, fc)
+			fc.SetResponse(shared.CmdGetSettings, successResp(shared.NetworkSettings{}))
+			var saved []shared.PortRule
+			fc.OnCommand(shared.CmdSaveRules, func(cmd shared.Command) {
+				var p shared.SaveRulesPayload
+				if err := json.Unmarshal(cmd.Payload, &p); err != nil {
+					return
+				}
+				raw, _ := json.Marshal(p.Rules)
+				_ = json.Unmarshal(raw, &saved)
+			})
+			completeWizard(t, s, account+tc.field)
+
+			open := slices.ContainsFunc(saved, func(r shared.PortRule) bool { return r.Port == s.webPort() })
+			if open != tc.open {
+				t.Errorf("web port staged = %v, want %v; got %+v", open, tc.open, saved)
+			}
+			if !slices.ContainsFunc(saved, func(r shared.PortRule) bool { return r.SSH }) {
+				t.Error("the SSH port was lost")
+			}
+		})
+	}
+}
+
+func TestHandleFirstRunPOST_RejectedSubmissionKeepsTheClosedWebPort(t *testing.T) {
+	s := newFirstRunTestServer(t, newFakeCore(t))
+	const on = `name="keep_web_port" value="on" class="toggle" aria-describedby="web-port-warning" checked`
+	if !strings.Contains(doRequest(s, "GET", "/firstrun", nil).Body.String(), on) {
+		t.Error("the switch is not on by default")
+	}
+	rec := doFormRequest(s, "POST", "/firstrun",
+		"username=operator&password=averysecurepass1!&password_confirm=mismatch&keep_web_port=off"+withSetupToken)
+	if strings.Contains(doRequest(s, "GET", "/firstrun", nil, rec.Result().Cookies()...).Body.String(), on) {
+		t.Error("the re-rendered wizard switched the port back on")
 	}
 }

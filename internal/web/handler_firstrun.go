@@ -8,6 +8,7 @@ import (
 	"log/slog"
 	"net"
 	"net/http"
+	"slices"
 	"strings"
 	"time"
 
@@ -32,6 +33,10 @@ type firstRunData struct {
 	// WebPort is the port this page is being served on. It is staged as open,
 	// and the wizard says so rather than doing it quietly.
 	WebPort string
+
+	// CloseWebPort is the operator switching that off. Phrased as the
+	// exception, so an answer that never arrived leaves the port open.
+	CloseWebPort bool
 }
 
 // firstRunHash is HashPassword, named so a test can count the calls: an
@@ -141,6 +146,8 @@ func (s *Server) handleFirstRunPOST(w http.ResponseWriter, r *http.Request) {
 		OpenWeb:   r.FormValue("open_web") != "",
 		IPv6Mode:  ipv6ModeFromForm(r.FormValue("ipv6_mode")),
 		Telemetry: r.FormValue("telemetry") != "",
+		// The hidden "off" is always sent and the switch adds "on".
+		CloseWebPort: slices.Equal(r.PostForm["keep_web_port"], []string{"off"}),
 	}
 
 	// The setup token before any answer is judged and before the password is
@@ -312,8 +319,9 @@ func (s *Server) applyFirstRunChoices(a *firstRunData) error {
 	// off the interface the operator is standing in: the input policy is drop,
 	// nothing opens 12227 by itself, and the acceptance window then rolls the
 	// whole apply back. The operator sees an apply that will not stick and no
-	// stated reason for it.
-	if p := s.webPort(); p != "" && p != a.SSHPort {
+	// stated reason for it. Behind a tunnel or a proxy on this host none of that
+	// happens, and the operator may say so.
+	if p := s.webPort(); p != "" && p != a.SSHPort && !a.CloseWebPort {
 		tcp = append(tcp, shared.PortRule{Port: p, Description: "easywall web interface"})
 	}
 

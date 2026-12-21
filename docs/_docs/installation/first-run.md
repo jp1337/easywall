@@ -11,7 +11,7 @@ and nothing else. It asks for a setup token, then two things.
 
 <figure class="docs-shot">
   {% include themed-figure.html base="/assets/img/screens/firstrun" ext="png"
-     alt="The first-run page: an account section with a setup-token field, username, password and confirmation on the left, and a first-choices section on the right with the SSH port, a note that the web port stays open, a switch for 80 and 443, three IPv6 options and a switch for counting the installation." %}
+     alt="The first-run page: an account section with a setup-token field, username, password and confirmation on the left, and a first-choices section on the right with the SSH port, a switch that keeps the web port open, a switch for 80 and 443, three IPv6 options and a switch for counting the installation." %}
   <figcaption>The choices on the right are staged. Nothing reaches the firewall here.</figcaption>
 </figure>
 
@@ -70,7 +70,7 @@ there is still a way through: see
 | Answer | What it does |
 |---|---|
 | **SSH port** | staged as an open TCP port with brute-force protection ticked. Default 22 |
-| **Port 12227** | added for you, because the firewall drops what it was not told to allow — including this page |
+| **Keep port 12227 open** | on unless you switch it off, because the firewall drops what it was not told to allow — including this page. Off is for a host whose easywall you reach through a tunnel or a proxy on the same machine |
 | **Also open 80 and 443** | two more staged ports, for a host serving a website |
 | **IPv6** | filter it (almost always right), leave it alone, or drop it. Saved as a **setting**, not staged — it decides how every later rule is evaluated |
 | **Count this installation** | off unless you switch it on. What it sends is printed in full under [Configuration]({{ '/docs/configuration/' | relative_url }}#counting-installations) |
