@@ -37,6 +37,8 @@ const THEMES = {
     lineColor: '#7d8593',
     secondaryColor: '#111318',
     tertiaryColor: '#0a0b0f',
+    edgeLabelBackground: '#0a0b0f',
+    clusterBorder: '#5e636e',
     noteBkgColor: '#181b22',
     noteTextColor: '#a2aab8',
     noteBorderColor: '#252932',
@@ -59,6 +61,8 @@ const THEMES = {
     lineColor: '#5a6270',
     secondaryColor: '#ffffff',
     tertiaryColor: '#fcfcfd',
+    edgeLabelBackground: '#fcfcfd',
+    clusterBorder: '#868a93',
     noteBkgColor: '#f4f6f9',
     noteTextColor: '#5a6270',
     noteBorderColor: '#e4e8ee',
@@ -136,6 +140,11 @@ async function check(diagrams) {
         continue;
       }
       const svg = await readFile(file, 'utf8');
+      // A picture in an <img> inherits nothing from the page, so a custom
+      // property the file does not define itself is black — and the digest,
+      // which covers the inputs, calls it current.
+      const undefinedVar = [...svg.matchAll(/var\((--[\w-]+)\)/g)].find(([, v]) => !svg.includes(`${v}:`));
+      if (undefinedVar) problems.push(`${d.name}-${theme}.svg uses ${undefinedVar[1]}, which it does not define`);
       const m = svg.match(new RegExp(`${STAMP}="([a-f0-9]+)"`));
       if (!m || m[1] !== digest(d.source)) {
         problems.push(
@@ -236,6 +245,10 @@ async function main() {
             // an <img> source it is not — SVG in an <img> is parsed strictly, so
             // one <br> silently kills the whole picture.
             htmlLabels: false,
+            // Literal colours: the theme is fixed per file, and mermaid 13's
+            // default derives the text colour with color(from …), which a
+            // browser older than mid-2024 drops.
+            output: { cssVariables: false },
             // useMaxWidth would emit width="100%", which leaves the SVG with no
             // intrinsic size. That is fine inline, but as an <img> source the
             // browser cannot size it: naturalWidth is 0 and nothing renders.
@@ -258,11 +271,12 @@ async function main() {
       if (vb) {
         const w = Math.ceil(parseFloat(vb[3]));
         const h = Math.ceil(parseFloat(vb[4]));
+        // The style attribute stays: mermaid 13 defines every colour in it, and
+        // dropping it here drew each box solid black.
         svg = svg.replace(/<svg([^>]*)>/, (m0, attrs) => {
           const cleaned = attrs
             .replace(/\swidth="[^"]*"/, '')
-            .replace(/\sheight="[^"]*"/, '')
-            .replace(/\sstyle="[^"]*"/, '');
+            .replace(/\sheight="[^"]*"/, '');
           return `<svg${cleaned} width="${w}" height="${h}">`;
         });
       }
