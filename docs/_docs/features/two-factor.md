@@ -115,6 +115,27 @@ phone with the correct time and a server with the wrong one looks, from the
 six digits alone, exactly like a mistyped key. Fixing the wrong thing is how
 people lock themselves out of their own firewall.
 
+## Running without one
+
+Only for an interface nobody can reach without passing something else first — a
+VPN, a tunnel client, an authenticating proxy. Anywhere else, one guessed
+password opens the firewall.
+
+```bash
+EASYWALL_WEB_REQUIRE_SECOND_FACTOR=false   # or require_second_factor = false in web.toml
+```
+
+Restart `easywall-web`. Then:
+
+| | |
+|---|---|
+| First run | the password alone creates the account; no setup step |
+| No factor enrolled | the interface opens after the password |
+| A factor enrolled | still asked for at every sign-in, until you switch it off |
+| The last factor | can be switched off under **Password**; its recovery codes go with it |
+
+Set it back to `true` and an account without a factor has to enrol one first.
+
 ## The way back
 
 ### If you lose the phone
@@ -137,8 +158,8 @@ still asks for it:
 
 Restart `easywall-web`. The password alone signs you in again — onto
 **Password → Second factor**, where you enrol a new one before the rest of the
-interface opens. Clearing all three is the way back in, not a way to run
-without a factor. There is no reset link: this interface sends no mail and
+interface opens. That last step falls away when you are
+[running without one](#running-without-one). There is no reset link: this interface sends no mail and
 reaches no outside service.
 
 Every step above — enrolling, signing in with a code, using a recovery code,

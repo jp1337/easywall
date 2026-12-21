@@ -61,6 +61,7 @@ the one in effect.
 | `EASYWALL_WEB_DEMO_MODE` | `demo_mode` | bool | — | Run against an in-memory mock instead of the core — the public demo only |
 | `EASYWALL_WEB_CLOUDFLARE_WEB_ANALYTICS` | `cloudflare_web_analytics` | bool | — | Admit Cloudflare's Web Analytics beacon in the Content-Security-Policy — only behind Cloudflare with it switched on |
 | `EASYWALL_WEB_COUNTRY_LOOKUP` | `country_lookup` | bool | — | Name the country each refused source is registered to, on **Blocked traffic** — on unless set `false`, which makes no request |
+| `EASYWALL_WEB_REQUIRE_SECOND_FACTOR` | `require_second_factor` | bool | — | Require a second factor before the interface opens — on unless set `false`. See [Running without one]({{ '/docs/features/two-factor/' | relative_url }}#running-without-one) |
 | `EASYWALL_WEB_TELEMETRY` | `telemetry` | bool | **System** | Report this installation once a day — off unless set. Set, the dashboard never asks after an update |
 | `EASYWALL_WEB_TRUSTED_PROXIES` | `trusted_proxies` | list | — | Comma-separated addresses and networks whose `X-Forwarded-For` header is believed |
 | `EASYWALL_WEB_HEALTH_ALLOW` | `health_allow` | list | — | Comma-separated addresses and networks that may read `/healthz`. Loopback unless you widen it — and a non-loopback `bind_addr` must be added here, or the container's own HEALTHCHECK is refused |

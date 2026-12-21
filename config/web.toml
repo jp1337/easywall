@@ -127,9 +127,17 @@ password = ""  # argon2id hash, set by the first-run wizard
 
 # ─── Second factor ──────────────────────────────────────────────────────────
 # Written by the interface under Password → Second factor. Leaving both empty
-# does not get you an interface without one: since 2.18 a second factor is a
-# precondition for using easywall, so signing in with nothing enrolled lands on
-# Password → Second factor and goes nowhere else until one is.
+# does not get you an interface without one while require_second_factor is true:
+# signing in with nothing enrolled lands on Password → Second factor and goes
+# nowhere else until one is.
+#
+# require_second_factor = false lifts that: the first-run wizard creates the
+# account from the password alone, and the last factor can be switched off under
+# Password. A factor that is enrolled is still asked for at every sign-in. Only
+# for an interface nobody can reach without passing something else first — a VPN
+# or an authenticating proxy; otherwise a guessed password opens your firewall.
+#
+# EASYWALL_WEB_REQUIRE_SECOND_FACTOR sets the same switch.
 #
 # totp_secret is the base32 shared secret your authenticator app holds.
 # recovery_codes holds the argon2id hashes of the eight one-time codes — never
@@ -141,9 +149,10 @@ password = ""  # argon2id hash, set by the first-run wizard
 # /var/lib/easywall/web by default), then restart easywall-web. The password
 # alone signs you in again —
 # onto Password → Second factor, where you enrol a new one before the rest of
-# the interface opens. That is the way back in, not a way to stay without one.
+# the interface opens (unless require_second_factor is false).
 # A passkey left behind is a second factor of its own: it still sends you to
 # /login/verify, where the browser may refuse to offer it at all.
+require_second_factor = true
 totp_secret    = ""
 recovery_codes = []
 

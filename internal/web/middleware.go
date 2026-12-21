@@ -198,14 +198,15 @@ func backgroundRequest(r *http.Request) bool {
 // A gate that refused the login would strand an operator whose only route to
 // the host is this interface, which is the direction 2.7 exists to prevent.
 //
-// hasFactor and isDemo are callbacks rather than a *Server for the reason
+// mandateMet and isDemo are callbacks rather than a *Server for the reason
 // LoginRateLimit's resolve is: a middleware that reaches for Config is a
 // middleware that cannot be tested without one.
 //
-// There is no deferral. A gate with a "remind me later" is a gate nobody
+// There is no deferral in the interface, only require_second_factor = false on
+// the host. A gate with a "remind me later" is a gate nobody
 // passes through, and the operators who most need the factor are exactly the
 // ones who would press it.
-func RequireSecondFactor(hasFactor func() bool, isDemo func() bool) func(http.Handler) http.Handler {
+func RequireSecondFactor(mandateMet func() bool, isDemo func() bool) func(http.Handler) http.Handler {
 	// The routes enrolment itself needs. Exact matches, not a prefix: a prefix
 	// of "/password" would also admit anything a later release mounts below it,
 	// and the gate would widen without anyone deciding that it should. Nothing
@@ -235,7 +236,7 @@ func RequireSecondFactor(hasFactor func() bool, isDemo func() bool) func(http.Ha
 
 	return func(next http.Handler) http.Handler {
 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-			if isDemo() || hasFactor() || allowed[r.URL.Path] {
+			if isDemo() || mandateMet() || allowed[r.URL.Path] {
 				next.ServeHTTP(w, r)
 				return
 			}

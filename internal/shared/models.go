@@ -616,6 +616,12 @@ type WebConfig struct {
 	// LoadConfig restores the shipped value for a file that predates the key.
 	CountryLookup bool `toml:"country_lookup"`
 
+	// RequireSecondFactor makes a second factor a precondition for using the
+	// interface. false lifts the requirement and nothing else: a factor that is
+	// enrolled is still asked for at every login until it is removed. Ships
+	// true, so LoadConfig restores it for a file that predates the key.
+	RequireSecondFactor bool `toml:"require_second_factor"`
+
 	// TrustedProxies lists the addresses and networks whose forwarding header
 	// may be believed. Empty — the default — means no header's value is ever
 	// read and the TCP peer stays authoritative, which is 2.12's behaviour

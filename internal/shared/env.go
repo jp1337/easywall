@@ -179,6 +179,16 @@ var WebEnvVars = []EnvVar[WebConfig]{
 			c.CountryLookup = b
 			return nil
 		}},
+	{"EASYWALL_WEB_REQUIRE_SECOND_FACTOR", "require_second_factor", EnvBool,
+		func(c *WebConfig) string { return strconv.FormatBool(c.RequireSecondFactor) },
+		func(c *WebConfig, v string) error {
+			b, err := parseBool(v)
+			if err != nil {
+				return err
+			}
+			c.RequireSecondFactor = b
+			return nil
+		}},
 	{"EASYWALL_WEB_TELEMETRY", "telemetry", EnvBool,
 		func(c *WebConfig) string { return boolValue(c.Telemetry) },
 		func(c *WebConfig, v string) error {

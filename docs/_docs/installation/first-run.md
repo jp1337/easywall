@@ -46,20 +46,22 @@ Paste the value after `"token":` — with or without its spaces.
 shows a setup step instead: the QR code, the typed key and the server's own
 clock, exactly as on [Second Factor]({{ '/docs/features/two-factor/' | relative_url }}).
 Only a confirmed six-digit code writes the account, together with eight
-recovery codes shown once.
+recovery codes shown once. A host behind a VPN can
+[lift the requirement]({{ '/docs/features/two-factor/' | relative_url }}#running-without-one)
+before the first start; Finish then creates the account at once.
 
 <figure class="docs-shot">
   {% include themed-figure.html base="/assets/img/screens/firstrun-2fa" ext="png"
      alt="The first-run wizard's setup step: a QR code on a white plate on the left, and on the right the typed key, the server's own clock, and a field for the six-digit confirmation code with a Confirm button." %}
-  <figcaption>Nothing is saved until the code is confirmed. There is no way past this step without one.</figcaption>
+  <figcaption>Nothing is saved until the code is confirmed. The page itself offers no way past this step.</figcaption>
 </figure>
 
 You need an authenticator app already installed and in hand to confirm it on
 this page. The first run is the moment an operator is least likely to have
 one. It happens mid-installation, on a machine that may not even have a
 browser tab to spare for scanning a QR code. The wizard does not offer a way
-to skip the factor — a password with no second factor is exactly the state
-this release makes unreachable. If a code simply never verifies, though,
+to skip the factor: whoever is on this page cannot decide that, only the host
+can. If a code simply never verifies, though,
 there is still a way through: see
 [If the code never matches](#if-the-code-never-matches).
 

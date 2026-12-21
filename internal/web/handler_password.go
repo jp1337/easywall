@@ -40,8 +40,8 @@ type passwordPageData struct {
 	Codes []string
 	Demo  bool
 	// MustEnrol is true when this page is the gate rather than a settings page:
-	// the operator has no second factor and cannot go anywhere else until they
-	// have one. It changes the copy at the top of the page.
+	// the operator has no second factor, needs one, and cannot go anywhere else
+	// until they have it. It changes the copy at the top of the page.
 	MustEnrol bool
 	// JustGated is true on the one response that both shows fresh recovery
 	// codes and was the operator's first factor. The codes cannot move to a
@@ -83,7 +83,7 @@ func (s *Server) passwordPage(setup *totpSetup, codes []string) passwordPageData
 		Setup:         setup,
 		Codes:         codes,
 		Demo:          s.client.IsDemo(),
-		MustEnrol:     !s.hasSecondFactor() && !s.client.IsDemo(),
+		MustEnrol:     !s.mandateMet() && !s.client.IsDemo(),
 		Passkeys:      views,
 		PasskeyReason: s.passkeyUnavailableReason(),
 	}
