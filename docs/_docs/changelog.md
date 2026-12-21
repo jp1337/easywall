@@ -16,7 +16,7 @@ until you open them. This page is generated from
 which is the file GitHub and the release tooling read.
 
 <nav class="changelog-versions" aria-label="Versions">
-  <a href="#unreleased">Unreleased</a>
+  <a href="#2.31.0">2.31.0</a>
   <a href="#2.30.0">2.30.0</a>
   <a href="#2.29.4">2.29.4</a>
   <a href="#2.29.3">2.29.3</a>
@@ -91,16 +91,20 @@ which is the file GitHub and the release tooling read.
   addEventListener('hashchange', openTarget);
 </script>
 
-<details open id="unreleased" markdown="1">
-<summary><strong>Unreleased</strong> — The documentation diagrams are redrawn in draw.io</summary>
+<details open id="2.31.0" markdown="1">
+<summary><strong>2.31.0</strong> · 2026-12-22 — A feed may hold 250 000 entries, up from 100 000</summary>
 
 ### Changed
 
+- **A feed may hold 250 000 entries in a file of up to 16 MiB**, from 100 000
+  and 8 MiB. Larger lists were refused as too large, among them the
+  AbuseIPDB lists on GitHub.
+- The socket between the two processes carries 16 MiB each way, from 8 MiB.
 - **The diagrams in the documentation are drawn in draw.io**, not Mermaid.
   Accept, drop and degraded are coloured the same way in all of them, and
   Mermaid is no longer a build dependency.
 
-[See everything changed since the last release](https://github.com/jp1337/easywall/compare/v2.30.0...HEAD)
+[See the code changes between 2.30.0 and 2.31.0](https://github.com/jp1337/easywall/compare/v2.30.0...v2.31.0)
 
 </details>
 

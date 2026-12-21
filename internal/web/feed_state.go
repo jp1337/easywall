@@ -44,7 +44,7 @@ const (
 	feedErrRedirected      = "redirected"       // refused, never followed
 	feedErrHTTPStatus      = "http_status"      // anything but 200 or an expected 304; HTTPStatus says which
 	feedErrRateLimited     = "rate_limited"     // 429: the next try waits a whole interval
-	feedErrTooLarge        = "too_large"        // over 8 MiB, over FeedMaxEntries, or over the socket limit
+	feedErrTooLarge        = "too_large"        // over feedMaxBody, over FeedMaxEntries, or over the socket limit
 	feedErrHTML            = "html"             // a web page, not a list
 	feedErrEmpty           = "empty"            // 200 and not one entry
 	feedErrRefused         = "refused"          // the core's guards refused it; the core's audit log says which

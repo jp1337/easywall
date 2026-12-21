@@ -66,9 +66,9 @@ func TestIntegration_ARefreshKeepsTheCounter(t *testing.T) {
 // Spec §3 step 8: FlushSet and the new elements are one batch, which the kernel
 // commits as one transaction. An observer on its own socket asks, as fast as it
 // can, for an address that is in both the old and the new contents, while the
-// set is replaced five times with 100 000 entries: it must always be there.
+// set is replaced five times with a full feed: it must always be there.
 // Split into two flushes, the set is empty for as long as the kernel takes to
-// load 100 000 elements, and the observer finds it missing.
+// load that many elements, and the observer finds it missing.
 func TestIntegration_ARefreshNeverEmptiesTheSet(t *testing.T) {
 	m := newIntegrationManager(t)
 	big := syntheticFeed(shared.FeedMaxEntries, false, 1)

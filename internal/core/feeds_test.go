@@ -219,7 +219,7 @@ func TestUpdateFeed_EveryRefusalLeavesThePreviousCopy(t *testing.T) {
 			want: "not a feed id", audited: true},
 		{name: "not switched on", p: shared.UpdateFeedPayload{ID: "cins", Entries: hosts(21)},
 			want: "not switched on"},
-		{name: "more than 100 000", p: shared.UpdateFeedPayload{ID: "dshield", Entries: hosts(shared.FeedMaxEntries + 1)},
+		{name: "more than the entry limit", p: shared.UpdateFeedPayload{ID: "dshield", Entries: hosts(shared.FeedMaxEntries + 1)},
 			want: "at most", audited: true},
 		{name: "only what is not globally routable", p: shared.UpdateFeedPayload{ID: "dshield",
 			Entries: []string{"10.0.0.1", "192.168.1.1", "fe80::1"}}, want: "no entry is globally routable", audited: true},

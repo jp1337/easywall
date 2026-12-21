@@ -477,7 +477,7 @@ the password alone.
   redirected to, can name the wrong country on /blocked and on a *Block
   country* button. That is the whole reach: the table is a label in the web
   process, never a rule, and staging a country still goes through /apply's
-  verdict and window. The download is bounded — 8 MiB fetched, 64 MiB
+  verdict and window. The download is bounded — 16 MiB fetched, 64 MiB
   unpacked, 2 MiB per country, 524 288 prefixes — and follows redirects only
   to `github.com` and `release-assets.githubusercontent.com`, over HTTPS on
   the default port with no user in the URL, three at most.

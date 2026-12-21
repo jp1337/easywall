@@ -1,3 +1,11 @@
+easywall (2.31.0) unstable; urgency=medium
+
+  * A feed may hold 250 000 entries in a file of up to 16 MiB, from 100 000
+    and 8 MiB. The socket between the two processes carries 16 MiB each way.
+  * The documentation diagrams are drawn in draw.io.
+
+ -- JP <12394156+jp1337@users.noreply.github.com>  Tue, 22 Dec 2026 00:36:40 +0100
+
 easywall (2.30.0) unstable; urgency=medium
 
   * New key require_second_factor (EASYWALL_WEB_REQUIRE_SECOND_FACTOR), default

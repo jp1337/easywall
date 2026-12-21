@@ -56,7 +56,7 @@ const defaultCommandTimeout = 5 * time.Second
 //
 // UPDATE_FEED joins them for PANIC's reason: it takes the nft mutex to replace
 // a live set, so it can queue behind an apply's nft subprocess for up to
-// NftTimeout, and it writes up to 100 000 elements while holding it.
+// NftTimeout, and it writes up to 250 000 elements while holding it.
 //
 // Everything else keeps the short deadline, because a status poll that hangs
 // for half a minute is its own problem.
@@ -368,13 +368,13 @@ type ValidateCustomResult struct {
 }
 
 // MaxMessageBytes bounds one request and one reply on the socket, each way.
-// Eight MiB since 2.23: one UPDATE_FEED carries up to FeedMaxEntries entries,
-// and 100 000 of the longest IPv6 addresses measure 4 200 059 bytes bare and
-// 4 600 059 as /128 prefixes — over four MiB either way (plan P12,
-// TestMaxMessageBytesCarriesAFullFeed). It was 1 MiB, and a longer request
+// Sixteen MiB since 2.31: one UPDATE_FEED carries up to FeedMaxEntries entries,
+// and 250 000 of the longest IPv6 addresses measure 10 500 059 bytes bare and
+// 11 500 059 as /128 prefixes (TestMaxMessageBytesCarriesAFullFeed). It was
+// 1 MiB until 2.23, and a longer request
 // was cut at the limit and answered "invalid JSON command" — a truncation
 // indistinguishable from a malformed message.
-const MaxMessageBytes = 8 << 20
+const MaxMessageBytes = 16 << 20
 
 // ErrRequestTooLargeText is the exact Response.Error the core returns for a
 // request longer than MaxMessageBytes. SendCommand refuses to send one in the

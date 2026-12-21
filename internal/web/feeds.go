@@ -37,7 +37,7 @@ const (
 	// asks for gzip and decompresses on its own while nobody sets
 	// Accept-Encoding (net/http transport.go, requestedGzip); the cap is read
 	// through that, so it bounds what a gzip bomb expands to.
-	feedMaxBody = 8 << 20
+	feedMaxBody = 16 << 20
 
 	// feedApplyRetry: the core refuses UPDATE_FEED while an apply cycle holds
 	// the slot, which it does for the whole window (P7). The parsed update is

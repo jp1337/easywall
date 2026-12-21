@@ -24,7 +24,7 @@ import (
 // holds only what UPDATE_FEED let through.
 //
 // Not rules.json: that holds three copies of the rule set and Status()
-// re-marshals it on every poll, and a feed is up to 100 000 prefixes.
+// re-marshals it on every poll, and a feed is up to 250 000 prefixes.
 
 // storedFeed is one feed's record in feeds.json.
 type storedFeed struct {

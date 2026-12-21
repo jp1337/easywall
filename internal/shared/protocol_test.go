@@ -42,20 +42,18 @@ func TestFeedCommandsHaveTheirDeadlineClasses(t *testing.T) {
 	}
 }
 
-// Why the limit is 8 MiB (plan P12): one UPDATE_FEED of FeedMaxEntries
-// entries fits at the longest spelling any entry can have. Measured: 100 000
-// of the longest IPv6 addresses are 4 200 059 bytes bare and 4 600 059 as /128
-// prefixes — both over 4 MiB, which is what the limit was first set to — and
-// the /128 case leaves 3 788 549 bytes of the 8 388 608. The longest IPv4
-// spelling, a /31, is 2 100 059.
+// Why the limit is 16 MiB: one UPDATE_FEED of FeedMaxEntries entries fits at
+// the longest spelling any entry can have. Measured: 250 000 of the longest
+// IPv6 addresses are 10 500 059 bytes bare and 11 500 059 as /128 prefixes —
+// both over 8 MiB. The longest IPv4 spelling, a /31, is 5 250 059.
 func TestMaxMessageBytesCarriesAFullFeed(t *testing.T) {
 	for _, tc := range []struct {
 		entry string
 		want  int
 	}{
-		{"ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff", 4200059},
-		{"ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff/128", 4600059},
-		{"255.255.255.254/31", 2100059},
+		{"ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff", 10500059},
+		{"ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff/128", 11500059},
+		{"255.255.255.254/31", 5250059},
 	} {
 		entries := make([]string, FeedMaxEntries)
 		for i := range entries {

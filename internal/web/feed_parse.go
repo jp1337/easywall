@@ -22,7 +22,7 @@ const (
 
 // parseFeed reads one body in one of the catalogue's four formats. It returns
 // the entries canonical and deduplicated — a full-length prefix as a bare
-// address (plan P12), so 100 000 IPv6 entries fit the socket — the number of
+// address (plan P12), so 250 000 IPv6 entries fit the socket — the number of
 // lines that were neither blank, a comment, nor an entry, and the first five
 // of those.
 //

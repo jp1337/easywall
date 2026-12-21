@@ -25,7 +25,7 @@ import (
 // countryArchiveMaxUnpacked bounds what one archive may decompress to: 8 657 778
 // bytes on 2026-10-14, so 64 MiB is 7.7 times that. A body is capped at
 // feedMaxBody before it gets here, and deflate expands at most about 1 032:1,
-// so without this an 8 MiB bomb could make the reader inflate gigabytes.
+// so without this a 16 MiB bomb could make the reader inflate gigabytes.
 // A var so a test can prove the bound without a 64 MiB fixture.
 var countryArchiveMaxUnpacked int64 = 64 << 20
 
@@ -42,7 +42,7 @@ var (
 const countryArchiveMaxPrefixes = 1 << 19
 
 // countryFileMax bounds one aggregated.json: the largest, the US's, is 753 323
-// bytes on 2026-10-14, so 2 MiB is 2.7 times that. feedMaxBody's 8 MiB let one
+// bytes on 2026-10-14, so 2 MiB is 2.7 times that. feedMaxBody alone let one
 // hostile file be decoded whole before the prefix bound counted anything.
 const countryFileMax = 2 << 20
 

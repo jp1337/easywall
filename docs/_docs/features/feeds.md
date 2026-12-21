@@ -86,6 +86,10 @@ address or network per line, `#` and `;` start a comment.
 | `https://` to any host | a user or password inside the URL — use the two fields |
 | `http://` to a literal loopback address, such as `127.0.0.1` | `http://localhost`, and `http://` to any other host |
 
+A list may hold up to 250 000 entries in a file of up to 16 MiB. A full one
+keeps about 25 MiB in `easywall-core`, and about 90 MiB for a moment while it
+loads.
+
 An own feed is fetched once every 24 hours. It is not part of an
 [export]({{ '/docs/features/export-import/' | relative_url }}); where its
 password is stored is on the [security page]({{ '/docs/security/' | relative_url }}).
@@ -137,7 +141,7 @@ acceptance window; switching a feed on or off does.
 | *Refused: shrank from N to M* | the core refuses a list under 70 % of the copy it holds. A list that stays that small for a day and three fetches in a row is taken, and the audit log says so. To take it sooner, switch the feed off and apply, then on — which fetches it at once — and apply |
 | *N lines were not an address* | the first five are shown — often a notice from the server among the addresses, such as a rate-limit sentence |
 
-The core also refuses, whole, a list of more than 100 000 entries, or one with a
+The core also refuses, whole, a list of more than 250 000 entries, or one with a
 network broader than /8 (IPv4) or /16 (IPv6). Private and reserved ranges are
 dropped from every feed without a warning, and *Entries* counts what is left.
 
