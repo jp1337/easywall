@@ -3,7 +3,10 @@ package web
 import (
 	"crypto/rand"
 	"encoding/base64"
+	"encoding/json"
+	"log/slog"
 	"net/http"
+	"os"
 	"sync"
 	"time"
 
@@ -32,14 +35,83 @@ const SessionIDKey = "sid"
 // set's lock — not at each caller. See threat-model.md, which states it as an
 // invariant.
 //
-// A restart clears it. That is a real gap and a narrow one: it needs a logout,
-// a restart, and a reuse of the same cookie, all inside one session lifetime.
-// Closing it properly means server-side sessions, which is a different design
-// and is on the roadmap with multi-user support.
+// The set is written to <data_dir>/web/revoked_sessions.json on every logout
+// and read back at startup, so a restart inside the retention window no longer
+// forgets a logout. Losing the record on a restart was the last gap in this
+// control: a copied cookie signed out, a web process restart, and the same
+// cookie still inside its ten minutes worked again. The file is in the web
+// process's own 0700 state directory and written atomically like
+// totp_replay.json. A failed write is logged and the in-memory revocation
+// still applies; refusing to log the operator out because the disk is full
+// would be a worse trade.
 var revokedSessions = struct {
-	mu sync.Mutex
-	at map[string]time.Time
+	mu   sync.Mutex
+	at   map[string]time.Time
+	path string
 }{at: make(map[string]time.Time)}
+
+// revokedSessionsFile is the on-disk shape: session id to logout time in Unix
+// seconds. Seconds are what the signed cookie's own timestamp uses.
+type revokedSessionsFile struct {
+	Revoked map[string]int64 `json:"revoked"`
+}
+
+// configureRevokedSessions points the revocation set at its state file and
+// loads the entries a previous process wrote. Expired entries are dropped on
+// load for the same reason revokeSession prunes them: the cookie they name is
+// refused on its own age.
+func configureRevokedSessions(path string) {
+	revokedSessions.mu.Lock()
+	defer revokedSessions.mu.Unlock()
+
+	revokedSessions.path = path
+	revokedSessions.at = make(map[string]time.Time)
+	if path == "" {
+		return
+	}
+	data, err := os.ReadFile(path) // #nosec G304 -- fixed name in this process's own state dir
+	if err != nil {
+		if !os.IsNotExist(err) {
+			slog.Warn("could not read the session revocation store; a session logged out "+
+				"before this start may be accepted once more", "path", path, "error", err)
+		}
+		return
+	}
+	var f revokedSessionsFile
+	if err := json.Unmarshal(data, &f); err != nil {
+		slog.Warn("the session revocation store does not parse and is being ignored",
+			"path", path, "error", err)
+		return
+	}
+	now := time.Now()
+	for sid, ts := range f.Revoked {
+		at := time.Unix(ts, 0)
+		if sid != "" && now.Sub(at) <= revocationRetention {
+			revokedSessions.at[sid] = at
+		}
+	}
+}
+
+// persistRevokedLocked writes the set while its lock is held, so the file
+// cannot record an older state than a concurrent logout already returned.
+func persistRevokedLocked() {
+	if revokedSessions.path == "" {
+		return
+	}
+	f := revokedSessionsFile{Revoked: make(map[string]int64, len(revokedSessions.at))}
+	for sid, at := range revokedSessions.at {
+		f.Revoked[sid] = at.Unix()
+	}
+	data, err := json.Marshal(f)
+	if err != nil {
+		slog.Warn("could not encode the session revocation store", "error", err)
+		return
+	}
+	if err := writeFileAtomic(revokedSessions.path, data, 0600); err != nil {
+		slog.Warn("could not persist the session revocation store; a session logged out "+
+			"now may work again after a restart", "path", revokedSessions.path, "error", err)
+	}
+}
 
 // revocationRetention is how long a revocation is remembered: one session
 // lifetime and one second. securecookie stamps a cookie in whole seconds and
@@ -75,7 +147,14 @@ func revokeSession(id string) {
 			delete(revokedSessions.at, sid)
 		}
 	}
+	// Logging out an id that is already revoked changes nothing, and this
+	// route is public: replaying one captured cookie must not force a rewrite
+	// and fsync of the state file while every session check waits on this lock.
+	if at, ok := revokedSessions.at[id]; ok && now.Sub(at) <= revocationRetention {
+		return
+	}
 	revokedSessions.at[id] = now
+	persistRevokedLocked()
 }
 
 // sessionRevoked reports whether this session was logged out.

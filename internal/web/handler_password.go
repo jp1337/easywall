@@ -113,14 +113,10 @@ func (s *Server) handlePasswordPOST(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	current := r.FormValue("current_password")
 	newPw := r.FormValue("new_password")
 	confirm := r.FormValue("confirm_password")
 
-	username, currentHash := s.cfg.Credentials()
-	if !VerifyPassword(current, currentHash) {
-		s.setFlash(w, r, "password_wrong")
-		http.Redirect(w, r, "/password", http.StatusSeeOther)
+	if !s.requireCurrentPassword(w, r) {
 		return
 	}
 
@@ -144,6 +140,7 @@ func (s *Server) handlePasswordPOST(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	username, _ := s.cfg.Credentials()
 	if err := s.cfg.SaveCredentials(username, hash); err != nil {
 		slog.Error("save credentials error", "error", err)
 		s.setFlash(w, r, "internal_error")

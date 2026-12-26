@@ -319,6 +319,7 @@ key  = ""
 	}
 	// NewServer makes data_dir/web before it opens a store; so does this.
 	prepareStateDir(cfg.DataDir)
+	configureRevokedSessions(cfg.RevokedSessionsPath())
 	// Set a real hashed password for login tests
 	hash, err := HashPassword("testpassword123!")
 	if err != nil {
@@ -429,6 +430,7 @@ key  = ""
 	}
 	// NewServer makes data_dir/web before it opens a store; so does this.
 	prepareStateDir(cfg.DataDir)
+	configureRevokedSessions(cfg.RevokedSessionsPath())
 
 	client := NewCoreClient(fc.socketPath)
 

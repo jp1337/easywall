@@ -118,17 +118,16 @@ func (s *Server) sessionID(r *http.Request) string {
 // checkCurrentPassword is the gate on the four routes that change which factors
 // exist — enrol, disable and re-mint here, and passkey enrolment in
 // handler_passkey.go — the same rule the page already applies to changing the
-// password.
-func (s *Server) checkCurrentPassword(r *http.Request) bool {
-	_, hash := s.cfg.Credentials()
-	return VerifyPassword(r.FormValue("current_password"), hash)
+// password. It keeps its name for the call sites but delegates to
+// requireCurrentPassword, which also enforces the re-authentication budget and
+// answers the refusal itself.
+func (s *Server) checkCurrentPassword(w http.ResponseWriter, r *http.Request) bool {
+	return s.requireCurrentPassword(w, r)
 }
 
 // handle2FABegin generates a secret and shows it. Nothing is stored.
 func (s *Server) handle2FABegin(w http.ResponseWriter, r *http.Request) {
-	if !s.checkCurrentPassword(r) {
-		s.setFlash(w, r, "password_wrong")
-		http.Redirect(w, r, "/password", http.StatusSeeOther)
+	if !s.checkCurrentPassword(w, r) {
 		return
 	}
 
@@ -365,9 +364,7 @@ func (s *Server) renderSetupAgain(w http.ResponseWriter, r *http.Request, secret
 // create a new lockout case — phone gone *and* codes gone means the factor
 // cannot even be switched off — against no attacker it stops.
 func (s *Server) handle2FADisable(w http.ResponseWriter, r *http.Request) {
-	if !s.checkCurrentPassword(r) {
-		s.setFlash(w, r, "password_wrong")
-		http.Redirect(w, r, "/password", http.StatusSeeOther)
+	if !s.checkCurrentPassword(w, r) {
 		return
 	}
 	if s.client.IsDemo() {
@@ -420,9 +417,7 @@ func (s *Server) handle2FARecovery(w http.ResponseWriter, r *http.Request) {
 		http.Redirect(w, r, "/password", http.StatusSeeOther)
 		return
 	}
-	if !s.checkCurrentPassword(r) {
-		s.setFlash(w, r, "password_wrong")
-		http.Redirect(w, r, "/password", http.StatusSeeOther)
+	if !s.checkCurrentPassword(w, r) {
 		return
 	}
 	plain, hashes, err := newRecoveryCodes()

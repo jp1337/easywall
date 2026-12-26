@@ -470,6 +470,18 @@ func (c *Config) PasskeysPath() string {
 	return c.SSLDir + "/../passkeys.json"
 }
 
+// RevokedSessionsPath returns the path for the logout revocation store.
+//
+// In <data_dir>/web like TOTPReplayPath. Written on logout rather than login,
+// and read at startup so a restart inside a session's lifetime still refuses
+// the cookie a logout revoked.
+func (c *Config) RevokedSessionsPath() string {
+	if c.DataDir != "" {
+		return c.StateDir() + "/revoked_sessions.json"
+	}
+	return c.SSLDir + "/../revoked_sessions.json"
+}
+
 // SaveTelemetry records the operator's answer to being counted.
 //
 // Separate from every other save on purpose: withdrawing consent must work

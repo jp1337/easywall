@@ -85,8 +85,11 @@ password hash it was issued under. There is nothing to revoke server-side in a
 signed cookie, so this is how "changing the password ends every other session"
 works — a session whose fingerprint no longer matches is refused.
 
-The revocation record is in memory. A restart inside the same ten minutes forgets
-it, which is stated on the operator page rather than hidden.
+The revocation record lives in `<data_dir>/web/revoked_sessions.json` and is
+loaded at startup, so a restart inside the same ten minutes no longer forgets a
+logout. Expired entries are dropped from memory on load and on every logout.
+A write that fails is logged and the in-memory revocation still applies for this
+process; a full disk must not stop the operator logging out.
 
 ## Two pieces of login state, two different decisions
 
@@ -331,12 +334,27 @@ a flood that ends in the OOM killer.
 "Five in any ten minutes" means a half-open window: a sixth at exactly +600 s
 gets through, which is the next window.
 
-Only the login path is limited. The rest of the interface is behind
-authentication, and the protection modules in the firewall itself are what limit
-unauthenticated traffic — those are counted per source address in the kernel, in a
-set whose entries expire when a source goes quiet. Four of them held a single
-counter for the whole machine until 2.5.0, which meant the module meant to prevent
-a lockout produced one from a single attacker at negligible cost.
+Only the login path has an unauthenticated limiter. The rest of the interface is
+behind authentication, and the protection modules in the firewall itself are what
+limit unauthenticated traffic — those are counted per source address in the
+kernel, in a set whose entries expire when a source goes quiet. Four of them held
+a single counter for the whole machine until 2.5.0, which meant the module meant
+to prevent a lockout produced one from a single attacker at negligible cost.
+
+Re-authentication is limited too: `requireCurrentPassword` is the
+one gate on every route where a signed-in session submits the current password
+(`/password`, `/password/2fa/begin|disable|recovery`,
+`/password/passkey/begin|remove`); `/password/2fa/confirm`,
+`/password/2fa/enrol-unverified` and `/password/passkey/finish` inherit the gate
+through the pending secret or challenge only a gated begin can issue.
+A wrong current password is charged to that session's identifier — not the
+client address, which a cookie thief can change at will — and after five wrong
+guesses in ten minutes the session's re-authentication routes answer `429`
+until the window passes. The attempt is reserved before the hash runs, so a
+concurrent burst cannot get past the budget. A correct password clears the
+count. The check waits at most `loginHashWait` like the sign-in and answers
+`503` if the Argon2 slot stays busy, and each wrong guess records `login_failed`
+(the refusal records `login_ratelimited`) in the audit log.
 
 ## The one place a string reaches a command
 
