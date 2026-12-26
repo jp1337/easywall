@@ -3,7 +3,9 @@ package core
 import (
 	"encoding/json"
 	"fmt"
+	"os"
 	"os/exec"
+	"path/filepath"
 	"strings"
 	"testing"
 	"time"
@@ -203,5 +205,44 @@ func TestValidateCustomRules_ValidSetChecksInOnePass(t *testing.T) {
 	if perRule := elapsed / time.Duration(len(rules)); perRule > 3*time.Millisecond {
 		t.Errorf("checking %d valid rules took %s (%s each), which is the per-rule path; "+
 			"a valid set should need a single nft run", len(rules), elapsed, perRule)
+	}
+}
+
+// nft runs as root here and quotes the line it cannot parse, so a rule that
+// makes it open a file hands that file to whoever may check a rule: a signed-in
+// browser, or a web process somebody has taken over.
+func TestValidateCustomRules_CannotReadAFile(t *testing.T) {
+	secret := filepath.Join(t.TempDir(), "secret")
+	if err := os.WriteFile(secret, []byte("root:FAKEHASH:1\n"), 0600); err != nil {
+		t.Fatal(err)
+	}
+	include := fmt.Sprintf("include %q", secret)
+
+	// Without nft: every line of the script is a command easywall wrote.
+	for _, line := range strings.Split(strings.TrimSpace(checkScript(include, "accept")), "\n") {
+		if !strings.HasPrefix(line, "add ") {
+			t.Errorf("nft reads this line as a command of its own: %q", line)
+		}
+	}
+
+	attempts := []string{include, "accept\n" + include, "accept; " + include, "accept\r" + include}
+	for _, rule := range attempts[1:] {
+		if errs, _ := validateCustomRules([]string{rule}); !strings.Contains(errs[0], "end of the command") {
+			t.Errorf("%q reached nft: %v", rule, errs)
+		}
+	}
+	if !nftAvailable() {
+		t.Skip("nft not available")
+	}
+	for _, rule := range attempts {
+		for _, rules := range [][]string{{rule}, {"tcp dport 80 accept", rule}} {
+			errs, err := validateCustomRules(rules)
+			if err != nil || len(errs) != 1 {
+				t.Errorf("%q: errs %v, err %v; want one refusal", rules, errs, err)
+			}
+			if strings.Contains(fmt.Sprint(errs), "FAKEHASH") {
+				t.Errorf("%q returned the file's content: %v", rules, errs)
+			}
+		}
 	}
 }

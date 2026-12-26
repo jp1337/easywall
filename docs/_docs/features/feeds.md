@@ -152,7 +152,7 @@ On a production host, CINS's 15 000 addresses were 10 410 ranges, and
 blocklist.de's 23 680 were 14 786.
 
 *Another change is being written*, with no window open, means a feed refresh
-held the apply slot for a moment. That is under a second, even at the largest list the core accepts.
+held the apply slot for a moment. That is one to two seconds at the largest list the core accepts, and far less for most.
 Press **Apply now** again; `easywall-core resume` waits for it on its own.
 
 ## Reference: the catalogue

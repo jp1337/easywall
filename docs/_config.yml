@@ -16,7 +16,7 @@ timezone: Europe/Berlin
 # Shown as the badge in the sidebar. Must match shared.CurrentVersion in
 # internal/shared/version.go — TestDocsVersionMatchesRelease enforces that.
 # It was hardcoded in the layout as "v2.4" and drifted a patch release behind.
-version: "2.31.0"
+version: "2.32.0"
 
 tagline: "Your firewall. Your rules. No surprises."
 logo: /assets/img/icon.svg
@@ -181,5 +181,7 @@ nav:
         path: /docs/contributing/
       - title: Changelog
         path: /docs/changelog/
+      - title: Dependencies
+        path: /docs/dependencies/
       - title: License
         path: /docs/license/

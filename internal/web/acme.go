@@ -130,6 +130,7 @@ func (s *Server) startACMEChallengeListener() error {
 	srv := &http.Server{
 		Handler:           acmeChallengeHandler(s.certs.acme),
 		ReadHeaderTimeout: 10 * time.Second,
+		MaxHeaderBytes:    maxHeaderBytes,
 	}
 	s.acmeSrv.Store(srv)
 	go func() {

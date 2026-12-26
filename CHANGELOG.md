@@ -5,6 +5,39 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.32.0] — 2026-12-22
+
+**A security fix: update. The first-run wizard can leave the web port closed.**
+
+### Security
+
+- The syntax check for custom rules could be made to read files on the host. A
+  line such as `include "/etc/shadow"` made `nft`, running as root, open the
+  file and quote it in the error message. It needed a signed-in session, or a
+  web process already taken over. Every version since 2.3.0 is affected. Rules
+  are now checked in the form in which they are applied, where `nft` refuses
+  `include`.
+- A visitor who is not signed in could keep the web interface busy for seconds
+  with one request, by sending a very long language list. easywall now reads
+  ten languages and at most 32 KB of headers.
+- A session ended by enrolling a second factor could work again once that factor
+  was removed, if somebody held the stolen cookie and kept it fresh. It stays
+  ended.
+
+### Added
+
+- **Keep port 12227 open** is a switch in the first-run wizard, on by default.
+  Off is for a host whose easywall is reached through a tunnel or a proxy on
+  the same machine; the wizard says so while it is off. The port used to be
+  staged without asking.
+- [Dependencies](https://easywall-project.org/docs/dependencies/): a page that
+  names every third-party component, what it is for and which process it runs
+  in.
+
+### Changed
+
+- The roadmap's planned releases move three numbers back.
+
 ## [2.31.0] — 2026-12-22
 
 **A feed may hold 250 000 entries, up from 100 000.**
@@ -3243,7 +3276,8 @@ After explicit configuration the following ICMPv6 types are allowed additionally
 - easywall Firewall Core Part running as root user finished
 - The New easywall will be one part running as root and one part running as easywall user which has access to config files.
 
-[unreleased]: https://github.com/jp1337/easywall/compare/v2.31.0...HEAD
+[unreleased]: https://github.com/jp1337/easywall/compare/v2.32.0...HEAD
+[2.32.0]: https://github.com/jp1337/easywall/compare/v2.31.0...v2.32.0
 [2.31.0]: https://github.com/jp1337/easywall/compare/v2.30.0...v2.31.0
 [2.30.0]: https://github.com/jp1337/easywall/compare/v2.29.4...v2.30.0
 [2.29.4]: https://github.com/jp1337/easywall/compare/v2.29.3...v2.29.4

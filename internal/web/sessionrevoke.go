@@ -151,9 +151,13 @@ func (s *sessionStore) Save(r *http.Request, w http.ResponseWriter, sess *sessio
 // anonymous visitor is still a flash. sessionStore.Save now drops it too, at
 // the moment of signing; this earlier strip remains so render sees no user in
 // a revoked session it reads.
+//
+// An identity stamped under earlier credentials goes too. The stamp depends on
+// the password and the factors alone, so removing a factor again restores the
+// old one: a stolen cookie kept fresh in the meantime was a session once more.
 func (s *Server) sessionForWrite(r *http.Request) *sessions.Session {
 	sess, _ := s.store.Get(r, SessionName)
-	if id, _ := sess.Values[SessionIDKey].(string); sessionRevoked(id) {
+	if sessionUser(sess, s.currentCredential()) == "" {
 		delete(sess.Values, SessionUserKey)
 		delete(sess.Values, SessionIDKey)
 	}

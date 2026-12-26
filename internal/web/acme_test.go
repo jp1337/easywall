@@ -220,6 +220,9 @@ func TestTheChallengeListenerActuallyBindsAndServes(t *testing.T) {
 	if s.acmeSrv.Load() == nil {
 		t.Fatal("no listener recorded as started")
 	}
+	if got := s.acmeSrv.Load().MaxHeaderBytes; got != maxHeaderBytes {
+		t.Errorf("port 80 accepts %d bytes of headers, want %d", got, maxHeaderBytes)
+	}
 
 	resp, err := http.Get("http://127.0.0.1" + acmeChallengePort + "/not-a-challenge")
 	if err != nil {

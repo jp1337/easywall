@@ -1180,6 +1180,21 @@ func validateCustomRules(rules []string) (map[int]string, error) {
 		return nil, fmt.Errorf("too many custom rules: %d, the limit is %d", len(rules), maxCustomRules)
 	}
 
+	// A newline or a semicolon starts a second command, and checkScript's
+	// guarantee holds for one command per rule.
+	refused := map[int]string{}
+	for i, rule := range rules {
+		if rule = strings.TrimSpace(rule); shared.IsListComment(rule) {
+			continue
+		}
+		if err := shared.ValidateCustomRule(rule); err != nil {
+			refused[i] = err.Error()
+		}
+	}
+	if len(refused) > 0 {
+		return refused, nil
+	}
+
 	ctx, cancel := context.WithTimeout(context.Background(), nftTimeout)
 	defer cancel()
 
@@ -1191,23 +1206,33 @@ func validateCustomRules(rules []string) (map[int]string, error) {
 
 // checkCustomScript checks every statement in one table, in one nft run.
 func checkCustomScript(ctx context.Context, rules []string) error {
-	var body strings.Builder
-	found := false
+	var statements []string
 	for _, rule := range rules {
 		rule = strings.TrimSpace(rule)
 		if rule == "" || strings.HasPrefix(rule, "#") {
 			continue
 		}
-		body.WriteString("    " + rule + "\n")
-		found = true
+		statements = append(statements, rule)
 	}
-	if !found {
+	if len(statements) == 0 {
 		return nil
 	}
-	_, err := runNftCheck(ctx,
-		"table inet easywall_validate {\n  chain test_input {\n    type filter hook input priority 0;\n"+
-			body.String()+"  }\n}\n")
+	_, err := runNftCheck(ctx, checkScript(statements...))
 	return err
+}
+
+// checkScript writes the rules the way applyCustomRules does: each one behind
+// "add rule", never on a line of its own. On its own line, nft accepts
+// `include "/path"`, reads the file as root and quotes its lines in the error,
+// which goes back to the browser. Until 2.32 that is what this did.
+func checkScript(rules ...string) string {
+	var b strings.Builder
+	b.WriteString("add table inet easywall_validate\n" +
+		"add chain inet easywall_validate test_input { type filter hook input priority 0; }\n")
+	for _, rule := range rules {
+		b.WriteString("add rule inet easywall_validate test_input " + rule + "\n")
+	}
+	return b.String()
 }
 
 // validateCustomRulesEach attributes failures to individual lines.
@@ -1218,9 +1243,7 @@ func validateCustomRulesEach(ctx context.Context, rules []string) map[int]string
 		if rule == "" || strings.HasPrefix(rule, "#") {
 			continue // skip blanks and comments
 		}
-		// Wrap in a test table context for nft -c
-		script := "table inet easywall_validate {\n  chain test_input {\n    type filter hook input priority 0;\n    " + rule + "\n  }\n}\n"
-		out, err := runNftCheck(ctx, script)
+		out, err := runNftCheck(ctx, checkScript(rule))
 		// The deadline is shared by the whole validation rather than granted to
 		// each statement: one request must not be able to hold the daemon for
 		// the timeout times the number of lines.
