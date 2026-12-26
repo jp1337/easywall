@@ -20,6 +20,7 @@ import (
 	"github.com/go-chi/chi/v5/middleware"
 	"github.com/gorilla/sessions"
 	"github.com/nicksnyder/go-i18n/v2/i18n"
+	"golang.org/x/time/rate"
 
 	"github.com/jp1337/easywall/internal/shared"
 )
@@ -105,6 +106,16 @@ type Server struct {
 	// replay remembers the last accepted TOTP step, so a code cannot be used
 	// twice inside its own thirty-second validity window.
 	replay *totpReplay
+
+	// totpBudget bounds authenticator codes for the account, whatever address
+	// they come from. The per-address limit alone left somebody who knows the
+	// password 65,536 /64s in one /48, and 1,680 codes were checked in 20
+	// seconds. Every code counts, a right one too: one is returned every ten
+	// minutes. Passkeys and recovery codes stay open, so whoever empties this
+	// does not lock the operator out.
+	totpBudget *rate.Limiter
+	// totpPaused spaces the notification about that.
+	totpPaused rate.Sometimes
 	// passkeys holds every enrolled passkey; see passkeystore.go. passkeyCount
 	// below reads its count, and Task 12/13 add and verify against it.
 	passkeys *passkeyStore
@@ -332,6 +343,8 @@ func NewServer(cfg *Config) (*Server, error) {
 		store:               store,
 		pending:             pending,
 		replay:              newTOTPReplay(cfg.TOTPReplayPath()),
+		totpBudget:          newTOTPBudget(),
+		totpPaused:          rate.Sometimes{Interval: time.Hour},
 		passkeys:            newPasskeyStore(cfg.PasskeysPath()),
 		passkeyPending:      newPasskeyPendingStore(cfg.SessionKey),
 		loginPasskeyPending: newLoginPasskeyPendingStore(cfg.SessionKey),
@@ -420,6 +433,11 @@ func NewServer(cfg *Config) (*Server, error) {
 
 	return s, nil
 }
+
+// newTOTPBudget allows 20 authenticator codes at once and one more every ten
+// minutes: more than the fifteen one address gets, and about 150 a day for an
+// attacker with every address there is, against one chance in 333,333 each.
+func newTOTPBudget() *rate.Limiter { return rate.NewLimiter(rate.Every(10*time.Minute), 20) }
 
 // maxHeaderBytes bounds a request's headers on both listeners. The session
 // cookie, the largest thing easywall puts there, stays under 4 KB.

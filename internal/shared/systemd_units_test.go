@@ -337,3 +337,28 @@ func TestTheWebUnitCanWriteOnlyItsOwnStateDir(t *testing.T) {
 		}
 	}
 }
+
+// An unprivileged process that may create a user namespace holds every
+// capability inside it and can talk to nf_tables. "The web process has no path
+// to the kernel" needs these, and the package runs without them just as well,
+// so nothing else would notice one missing.
+func TestTheLongRunningUnitsAreConfined(t *testing.T) {
+	units := unitFiles(t)
+	both := []string{"NoNewPrivileges=yes", "RestrictNamespaces=yes", "SystemCallArchitectures=native", "MemoryDenyWriteExecute=yes"}
+	for unit, want := range map[string][]string{
+		"easywall-core.service": both,
+		"easywall-web.service": append([]string{
+			"SystemCallFilter=@system-service", "SystemCallFilter=~@privileged @resources",
+			"PrivateDevices=yes", "MemoryMax=1G",
+			// The filter refuses the call Go raises its own limit with.
+			"LimitNOFILE=8192",
+		}, both...),
+	} {
+		lines := strings.Split(units[unit], "\n")
+		for _, l := range want {
+			if !slices.Contains(lines, l) {
+				t.Errorf("systemd/%s does not say %s", unit, l)
+			}
+		}
+	}
+}

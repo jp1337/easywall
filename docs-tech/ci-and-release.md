@@ -9,7 +9,7 @@ wrote, all behind green ticks.
 |---|---|---|
 | `test.yml` | push to `main`/`develop`, every PR | unit tests with `-race`, an integration suite against a real kernel, that the committed assets match their sources, and that the interface works in a browser |
 | `build.yml` | push, every PR | both binaries cross-compile, the image builds, and the `.deb` **installs, starts and answers** on both architectures |
-| `security.yml` | push to `main`, every PR, Mondays 08:00 UTC | CodeQL, `govulncheck`, `gosec` |
+| `security.yml` | push to `main`, every PR, daily 08:00 UTC | CodeQL, `govulncheck`, `gosec`; on the schedule also `govulncheck` over the latest **release**, which opens an issue |
 | `docs.yml` | changes under `docs/`, `scripts/`, `package*.json` and a few more (its `paths:`) | the site builds (PR) and deploys to Pages (main) |
 | `publish-edge.yml` | push to `main` | multi-arch image to three registries as `:edge` and `:sha-…` |
 | `release.yml` | a `v*.*.*` tag | GoReleaser, then one `.deb` per architecture uploaded as a release asset, then one Discord embed |

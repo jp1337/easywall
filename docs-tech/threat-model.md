@@ -5,9 +5,15 @@ holds the reasoning and the internals behind it — the parts that matter when
 changing the code, not when running it.
 
 The design follows from one decision: **the process reachable from the network
-holds no privilege worth stealing.** A flaw in form parsing or template rendering
-cannot reach the kernel, because the process holding that flaw has no kernel
-access to misuse.
+has no kernel access and cannot read root's files.** What it does have is the
+socket, and the core cannot tell a hijacked web process from the operator: it can
+stage, apply **and** accept rules, and switch the acceptance window off. PANIC and
+RESUME need uid 0. "No privilege worth stealing", as this page said until 2.33,
+was too strong.
+
+An unprivileged process can still reach kernel code through a user namespace,
+nf_tables included. The Debian units close that with `RestrictNamespaces` and a
+system call filter. In the container, seccomp and `no-new-privileges` do.
 
 ## Sessions
 
@@ -318,6 +324,12 @@ budget every time (`TestFloodingTheLimiterDoesNotResetABudget`). Only the
 sweep frees a slot, every minute, and only a bucket that limits nobody: back to
 the full budget, or idle 15 minutes. The price: a source not yet tracked waits
 while 65,536 others are live.
+
+**Authenticator codes have a second limit, for the account** (`totpBudget`,
+2.33): 20, one returned every ten minutes. Fifteen per address says nothing about
+somebody with a /48, who has 65,536 of the /64s it is counted by: 1,680 codes were
+checked in 20 seconds. Only somebody who already knows the password can use it up,
+and passkeys and recovery codes stay open. In memory, like the other counts.
 
 Each attempt that passes costs a 64 MiB Argon2id run. `argon2Slots` lets one run
 at a time; the rest wait as goroutines, not allocations: ten parallel attempts

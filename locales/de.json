@@ -31,6 +31,7 @@
   {"id": "verify_submit",   "translation": "Weiter"},
   {"id": "verify_cancel",   "translation": "Abbrechen und neu anmelden"},
   {"id": "verify_failed",   "translation": "Dieser Code hat nicht funktioniert."},
+  {"id": "verify_codes_paused", "translation": "Dieser Code wurde nicht geprüft: zu viele waren falsch. Nehmen Sie einen Passkey oder einen Wiederherstellungscode und ändern Sie danach Ihr Passwort."},
   {"id": "login_again",     "translation": "Bitte melden Sie sich erneut an."},
   {"id": "recovery_left",   "translation": "Wiederherstellungscode verwendet. Noch {{.N}} übrig — neue erzeugen Sie unter Passwort."},
   {"id": "recovery_not_consumed", "translation": "Wiederherstellungscode akzeptiert, konnte aber nicht als verbraucht markiert werden und funktioniert weiterhin. Prüfen Sie den Speicherplatz und erzeugen Sie neue Codes unter Passwort."},

@@ -52,7 +52,7 @@ is what brings the old rules back.
 
 ## Architecture
 
-Two processes. The one exposed to the network holds no privilege worth stealing.
+Two processes. The one exposed to the network has no access to the kernel or to root's files.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/diagrams/architecture-dark.svg">

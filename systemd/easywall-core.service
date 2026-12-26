@@ -118,5 +118,21 @@ ReadWritePaths=/etc/easywall /var/lib/easywall /var/log/easywall /run/easywall
 AmbientCapabilities=CAP_NET_ADMIN
 CapabilityBoundingSet=CAP_NET_ADMIN
 
+# What neither netlink nor nft needs. No SystemCallFilter=~@privileged and no
+# MemoryMax here: this process is the firewall, and it must not die of either.
+# RestrictNamespaces costs nothing: CLONE_NEWNET already fails without
+# CAP_SYS_ADMIN, which is why easywall-selftest.service exists.
+RestrictNamespaces=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+SystemCallArchitectures=native
+MemoryDenyWriteExecute=yes
+LockPersonality=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+ProtectClock=yes
+ProtectControlGroups=yes
+ProtectHostname=yes
+ProtectKernelLogs=yes
+
 [Install]
 WantedBy=multi-user.target
