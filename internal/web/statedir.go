@@ -36,6 +36,7 @@ var stateFiles = []string{
 	"feed_fetch.json",
 	"countries.tar.gz",
 	"telemetry_prompt.json",
+	"revoked_sessions.json",
 }
 
 // prepareStateDir creates <data_dir>/web and brings in any state file still

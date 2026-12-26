@@ -344,9 +344,7 @@ func (s *Server) passkeyUser() passkeyUser {
 // through the challenge only a gated Begin can issue, the way handle2FAConfirm
 // inherits handle2FABegin's.
 func (s *Server) handlePasskeyBegin(w http.ResponseWriter, r *http.Request) {
-	if !s.checkCurrentPassword(r) {
-		s.setFlash(w, r, "password_wrong")
-		http.Redirect(w, r, "/password", http.StatusSeeOther)
+	if !s.checkCurrentPassword(w, r) {
 		return
 	}
 	if reason := s.passkeyUnavailableReason(); reason != "" {
@@ -525,9 +523,7 @@ func (s *Server) handlePasskeyFinish(w http.ResponseWriter, r *http.Request) {
 // the one rule for whether any factor may be taken away; this does not
 // reimplement it.
 func (s *Server) handlePasskeyRemove(w http.ResponseWriter, r *http.Request) {
-	if !s.checkCurrentPassword(r) {
-		s.setFlash(w, r, "password_wrong")
-		http.Redirect(w, r, "/password", http.StatusSeeOther)
+	if !s.checkCurrentPassword(w, r) {
 		return
 	}
 	if s.client.IsDemo() {

@@ -325,6 +325,7 @@ func NewServer(cfg *Config) (*Server, error) {
 	}
 
 	prepareStateDir(cfg.DataDir)
+	configureRevokedSessions(cfg.RevokedSessionsPath())
 
 	s := &Server{
 		cfg:                 cfg,
