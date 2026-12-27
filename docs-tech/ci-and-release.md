@@ -11,7 +11,7 @@ wrote, all behind green ticks.
 | `build.yml` | push, every PR | both binaries cross-compile, the image builds, and the `.deb` **installs, starts and answers** on both architectures |
 | `security.yml` | push to `main`, every PR, daily 08:00 UTC | CodeQL, `govulncheck`, `gosec`; on the schedule also `govulncheck` over the latest **release**, which opens an issue |
 | `docs.yml` | changes under `docs/`, `scripts/`, `package*.json` and a few more (its `paths:`) | the site builds (PR) and deploys to Pages (main) |
-| `publish-edge.yml` | push to `main` | multi-arch image to three registries as `:edge` and `:sha-…` |
+| `publish-edge.yml` | push to `main` | multi-arch image to GHCR and Docker Hub as `:edge` and `:sha-…`; Quay is skipped while `QUAY_SKIP=1` |
 | `release.yml` | a `v*.*.*` tag | GoReleaser, then one `.deb` per architecture uploaded as a release asset, then one Discord embed |
 | `ai-disclosure.yml` | an issue or pull request opened or edited | nothing about the code: it labels `ai-generated` a description that begins with the disclosure `AGENTS.md` asks for. `pull_request_target`, so it checks nothing out and reads the text only from `env`. Catches only bots that read the repository |
 
@@ -248,11 +248,13 @@ looking for a job that does not exist.
 ### `publish-edge.yml`
 
 Native build per platform, pushed **by digest** with no tag; a merge job then
-creates the manifest in all three registries. Cross-building with QEMU inside one
-buildx invocation is dramatically slower.
+creates the manifest in each published registry — GHCR and Docker Hub, plus Quay
+when it is enabled. Cross-building with QEMU inside one buildx invocation is
+dramatically slower.
 
-GHCR must succeed, Docker Hub must succeed if its token is configured, Quay is
-best-effort and downgrades to a workflow warning.
+GHCR must succeed, Docker Hub must succeed if its token is configured, and Quay
+is best-effort and downgrades to a workflow warning. `QUAY_SKIP=1` disables the
+Quay push; it is currently set, so Quay does not receive `:edge`.
 
 Nothing in it deploys. The public demo follows `:edge` through a reset that runs
 outside this repository every six hours and recreates the container with the
