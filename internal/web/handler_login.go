@@ -186,7 +186,8 @@ func (s *Server) spendPendingAttempt(r *http.Request) (pendingLogin, bool) {
 
 // handleLoginVerifyPOST is the second step.
 //
-// It has no IP limit of its own, and the arithmetic is why: one intermediate
+// It has no IP limit of its own (totpBudget bounds the account), and the
+// arithmetic is why: one intermediate
 // state allows pendingMaxAttempts code attempts; a new intermediate state costs
 // one password round; those are capped at 5 per 10 minutes per address. That is
 // 15 code attempts per 10 minutes per address against a target that rotates
@@ -220,6 +221,20 @@ func (s *Server) handleLoginVerifyPOST(w http.ResponseWriter, r *http.Request) {
 	}
 
 	code := strings.TrimSpace(r.FormValue("code"))
+
+	if isTOTPShape(code) && !s.totpBudget.Allow() {
+		s.totpPaused.Do(func() {
+			go s.dispatchNotification(Notification{
+				Event:    "failed_logins",
+				Severity: "critical",
+				Detail: "somebody who knows the password has used up the attempts at the authenticator code. " +
+					"Sign in with a passkey or a recovery code and change the password",
+				Time: time.Now().UTC(),
+			})
+		})
+		s.failVerifyAttempt(w, r, p, shared.Ev2FAFailed, "verify_codes_paused")
+		return
+	}
 
 	// One field; the shape decides. isTOTPShape and isRecoveryShape are disjoint
 	// by construction — six digits against ten Crockford symbols — which is the
@@ -265,7 +280,7 @@ func (s *Server) handleLoginVerifyPOST(w http.ResponseWriter, r *http.Request) {
 
 	// Everything else, including a six-digit code that did not match and a
 	// recovery-shaped value that is not one of the eight.
-	s.failVerifyAttempt(w, r, p, shared.Ev2FAFailed)
+	s.failVerifyAttempt(w, r, p, shared.Ev2FAFailed, "verify_failed")
 }
 
 // failVerifyAttempt is the second step's one budget, shared by both doors: a
@@ -277,7 +292,7 @@ func (s *Server) handleLoginVerifyPOST(w http.ResponseWriter, r *http.Request) {
 // The charge was already taken by spendPendingAttempt, in the server's map and
 // before the check; p.Attempts is that charge. Nothing is written back to the
 // cookie, so there is nothing for a client to decline to keep.
-func (s *Server) failVerifyAttempt(w http.ResponseWriter, r *http.Request, p pendingLogin, ev shared.LoginEvent) {
+func (s *Server) failVerifyAttempt(w http.ResponseWriter, r *http.Request, p pendingLogin, ev shared.LoginEvent, flash string) {
 	s.recordLoginEvent(r, ev, 0)
 	if p.Attempts >= pendingMaxAttempts {
 		// Back to /login without saying whether the password or the factor
@@ -287,7 +302,7 @@ func (s *Server) failVerifyAttempt(w http.ResponseWriter, r *http.Request, p pen
 		http.Redirect(w, r, "/login", http.StatusSeeOther)
 		return
 	}
-	s.setFlash(w, r, "verify_failed")
+	s.setFlash(w, r, flash)
 	http.Redirect(w, r, "/login/verify", http.StatusSeeOther)
 }
 

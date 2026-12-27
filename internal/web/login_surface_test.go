@@ -1,11 +1,16 @@
 package web
 
 import (
+	"fmt"
+	"io"
 	"net/http"
 	"net/http/httptest"
+	"net/url"
 	"strings"
 	"testing"
 	"time"
+
+	"golang.org/x/time/rate"
 )
 
 // Everything here is reachable without signing in.
@@ -89,5 +94,71 @@ func TestASessionEndedByAFactorStaysEnded(t *testing.T) {
 	}
 	if got := status(fresh); got != http.StatusSeeOther {
 		t.Errorf("the ended session works again once the factor is gone: %d", got)
+	}
+}
+
+// The per-address limit bounds one address. Somebody who knows the password and
+// holds a /48 has 65,536 of them, so the codes are bounded for the account too —
+// and a passkey or a recovery code still gets the operator in.
+func TestTheAuthenticatorCodeHasAnAccountWideBudget(t *testing.T) {
+	s := newTestServer(t, newFakeCore(t))
+	secret, recovery := enrol(t, s)
+	resetLoginLimiter()
+	t.Cleanup(resetLoginLimiter)
+	sent := make(chan string, 8)
+	hook := httptest.NewServer(http.HandlerFunc(func(_ http.ResponseWriter, r *http.Request) {
+		body, _ := io.ReadAll(r.Body)
+		sent <- string(body)
+	}))
+	t.Cleanup(hook.Close)
+	if err := s.cfg.SaveNotifications("webhook", hook.URL, false, false, false, true); err != nil {
+		t.Fatal(err)
+	}
+	s.rebuildNotifier()
+
+	// Every try comes from a /64 of its own.
+	n := 0
+	try := func(code string) *httptest.ResponseRecorder {
+		n++
+		post := func(path, body string, cookies []*http.Cookie) *httptest.ResponseRecorder {
+			req := httptest.NewRequest(http.MethodPost, path, strings.NewReader(body))
+			req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+			req.RemoteAddr = fmt.Sprintf("[2001:db8:1:%x::1]:4444", n)
+			for _, c := range cookies {
+				req.AddCookie(c)
+			}
+			rec := httptest.NewRecorder()
+			s.router.ServeHTTP(rec, req)
+			return rec
+		}
+		login := post("/login", "username=admin&password=testpassword123%21", nil)
+		assertRedirect(t, login, "/login/verify")
+		return post("/login/verify", "code="+code, login.Result().Cookies())
+	}
+
+	s.totpBudget = rate.NewLimiter(0, 3) // the real size is checked below
+	for range 3 {
+		assertRedirect(t, try("000000"), "/login/verify")
+	}
+	assertRedirect(t, try(currentCode(t, secret)), "/login/verify") // right, and not looked at
+	assertRedirect(t, try("000000"), "/login/verify")
+	assertRedirect(t, try(url.QueryEscape(recovery[0])), "/dashboard")
+
+	select {
+	case body := <-sent:
+		if !strings.Contains(body, "knows the password") {
+			t.Errorf("the notification does not say what happened: %s", body)
+		}
+	case <-time.After(5 * time.Second):
+		t.Error("nobody was told that the password is known")
+	}
+	select {
+	case body := <-sent:
+		t.Errorf("a second notification within the hour: %s", body)
+	case <-time.After(200 * time.Millisecond):
+	}
+
+	if b := newTOTPBudget(); b.Burst() != 20 || b.Limit() != rate.Every(10*time.Minute) {
+		t.Errorf("budget = %d at %v per second, want 20 and one every ten minutes", b.Burst(), b.Limit())
 	}
 }

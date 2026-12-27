@@ -16,6 +16,7 @@ until you open them. This page is generated from
 which is the file GitHub and the release tooling read.
 
 <nav class="changelog-versions" aria-label="Versions">
+  <a href="#2.33.0">2.33.0</a>
   <a href="#2.32.0">2.32.0</a>
   <a href="#2.31.0">2.31.0</a>
   <a href="#2.30.0">2.30.0</a>
@@ -92,7 +93,38 @@ which is the file GitHub and the release tooling read.
   addEventListener('hashchange', openTarget);
 </script>
 
-<details open id="2.32.0" markdown="1">
+<details open id="2.33.0" markdown="1">
+<summary><strong>2.33.0</strong> · 2026-12-22 — The sign-in is harder to guess, and a hijacked web process gets less far</summary>
+
+### Security
+
+- The account has its own limit for authenticator codes: 20, and one more every
+  ten minutes. Until now only each address was limited, so somebody who knew the
+  password could try codes from many addresses. Passkeys and recovery codes keep
+  working, and a notification says that the password is known.
+- The Debian units are confined further. Neither process may create namespaces,
+  and the web interface may use only the system calls it needs and 1 GB of
+  memory. systemd's own rating of the web unit goes from 6.0 to 1.5.
+
+### Added
+
+- [Security Emergency](https://easywall-project.org/docs/emergency/): what to do
+  when a serious hole is announced, or when somebody was in.
+- A daily check of the released version against the Go vulnerability database. It
+  opens an issue when it finds something.
+- Each Debian package comes with a `.sha256` file.
+
+### Changed
+
+- The documentation says plainly what a hijacked web process can do: everything
+  you can do in the interface.
+- The roadmap's planned releases move one number back.
+
+[See the code changes between 2.32.0 and 2.33.0](https://github.com/jp1337/easywall/compare/v2.32.0...v2.33.0)
+
+</details>
+
+<details id="2.32.0" markdown="1">
 <summary><strong>2.32.0</strong> · 2026-12-22 — A security fix: update. The first-run wizard can leave the web port closed</summary>
 
 ### Security

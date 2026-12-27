@@ -64,5 +64,33 @@ ReadWritePaths=/var/lib/easywall/web /etc/easywall -/run/easywall
 AmbientCapabilities=CAP_NET_BIND_SERVICE
 CapabilityBoundingSet=CAP_NET_BIND_SERVICE
 
+# What a bug in the web process could still reach is the kernel. A user
+# namespace hands an unprivileged process every capability inside it, nf_tables
+# among them; these close that, and the rest of what a web server never calls.
+# AF_NETLINK stays: net.InterfaceAddrs asks over it.
+RestrictNamespaces=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources
+SystemCallErrorNumber=EPERM
+MemoryDenyWriteExecute=yes
+LockPersonality=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+PrivateDevices=yes
+ProtectClock=yes
+ProtectControlGroups=yes
+ProtectHostname=yes
+ProtectKernelLogs=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+ProtectProc=invisible
+
+# A flood ends this process and not the host. Three full feeds took 205 MB.
+MemoryMax=1G
+# Set here because the filter above refuses the setrlimit Go raises it with.
+LimitNOFILE=8192
+
 [Install]
 WantedBy=multi-user.target

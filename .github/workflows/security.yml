@@ -5,7 +5,7 @@ on:
     branches: [main]
   pull_request:
   schedule:
-    - cron: "0 8 * * 1"  # every Monday at 08:00 UTC
+    - cron: "0 8 * * *"  # every day at 08:00 UTC
 
 permissions:
   contents: read
@@ -71,6 +71,60 @@ jobs:
 
       - name: Run govulncheck
         run: govulncheck ./...
+
+  # main can be fixed while what people run is not: 2.29.3 followed three red
+  # Mondays. This asks the release, every day, and leaves an issue behind,
+  # because a red scheduled run is a mail somebody has to read.
+  released:
+    name: govulncheck on the release
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-26.04
+    permissions:
+      contents: read
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Find the latest release
+        id: latest
+        run: |
+          set -euo pipefail
+          tag=$(gh release view --json tagName --jq .tagName)
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ steps.latest.outputs.tag }}
+
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          cache: false
+
+      - name: Install govulncheck
+        run: go install golang.org/x/vuln/cmd/govulncheck@v1.11.0
+
+      - name: Run govulncheck
+        env:
+          TAG: ${{ steps.latest.outputs.tag }}
+        run: |
+          set -uo pipefail
+          govulncheck ./... | tee report.txt
+          status=${PIPESTATUS[0]}
+          # 3 is "found something"; anything else that is not 0 is a broken scan.
+          if [ "$status" -eq 3 ]; then
+            title="$TAG contains a known vulnerability"
+            open=$(gh issue list --state open --search "in:title \"$title\"" --json number --jq length)
+            if [ "$open" = 0 ]; then
+              { echo "govulncheck on the released version found:"; echo
+                grep -E '^Vulnerability #|Fixed in:|More info:' report.txt
+                echo; echo "Log: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+              } > body.md
+              gh issue create --title "$title" --body-file body.md
+            fi
+          fi
+          exit "$status"
 
   gosec:
     name: gosec
@@ -166,7 +220,7 @@ jobs:
     # measurement of upstream's lists (internal/shared/countries.go); the v6 one
     # has no headroom. Upstream rebuilds daily on its own schedule, so a prefix
     # broader than a limit would make the core refuse the whole country update
-    # with only a feed_refused line. This re-measures weekly and fails first.
+    # with only a feed_refused line. This re-measures daily and fails first.
     #
     # Only on the schedule: it fetches live data, and push/pull_request runs stay
     # hermetic and offline.
