@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Docker
-description: One multi-arch image, three registries, four tags — and why it needs host networking.
+description: One multi-arch image, two registries, four tags — and why it needs host networking.
 ---
 
 # Docker
@@ -157,17 +157,16 @@ docker exec easywall supervisorctl status
 
 ## Where to pull from
 
-The same `linux/amd64` + `linux/arm64` image, pushed to all three by CI. Public, no
-authentication.
+The same `linux/amd64` + `linux/arm64` image, published to two registries by CI.
+Public, no authentication.
 
 | Registry | Image |
 |---|---|
 | GitHub Container Registry | `ghcr.io/jp1337/easywall` |
 | Docker Hub | `docker.io/kermit1337/easywall` |
-| Quay.io | `quay.io/jp1337/easywall` |
 
-> **Quay is behind.** The publishing token is being rejected, so that mirror is
-> skipped until it is replaced, and it does not have the recent releases. Use
+> **Quay is a paused mirror.** `QUAY_SKIP=1` is set, so CI does not publish
+> `quay.io/jp1337/easywall`; the registry does not have the recent releases. Use
 > GHCR or Docker Hub.
 
 ## Which tag
