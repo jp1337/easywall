@@ -1,6 +1,10 @@
 source "https://rubygems.org"
 
 gem "jekyll", "~> 4.3"
+# Jekyll pulls in EventMachine via em-websocket. Remove this pin once RubyGems
+# ships eventmachine/eventmachine#1027 (Ruby 4.1 removed Data_Wrap_Struct).
+gem "eventmachine", git: "https://github.com/eventmachine/eventmachine.git",
+                    ref: "79f05e4c2853167c4f70fe39c1a9555ff04cf5f1"
 gem "jekyll-seo-tag", "~> 2.8"
 gem "jekyll-sitemap", "~> 1.4"
 gem "jekyll-redirect-from", "~> 0.16"
