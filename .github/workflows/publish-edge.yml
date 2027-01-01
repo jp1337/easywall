@@ -2,8 +2,8 @@ name: Publish edge
 
 # Multi-arch container builds for the public demo deployment.
 #
-# Triggers on every push to main. The image is pushed to three registries
-# (GHCR, Docker Hub, Quay.io) under the :edge and :sha-<sha> tags. The public
+# Triggers on every push to main. The image is published under the :edge
+# and :sha-<sha> tags. Quay.io is skipped while QUAY_SKIP=1. The public
 # demo follows :edge on its own: a scheduled reset outside this repository
 # recreates it every six hours with the image pulled fresh. Nothing here
 # reaches the demo host.
@@ -108,6 +108,7 @@ jobs:
     env:
       DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
       QUAY_TOKEN: ${{ secrets.QUAY_TOKEN }}
+      QUAY_SKIP: ${{ vars.QUAY_SKIP }}
 
     steps:
       - name: Download digest artifacts
@@ -152,7 +153,7 @@ jobs:
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
       - name: Log in to Quay.io
-        if: env.QUAY_TOKEN != ''
+        if: env.QUAY_TOKEN != '' && env.QUAY_SKIP != '1'
         uses: docker/login-action@v4
         with:
           registry: quay.io
@@ -193,7 +194,7 @@ jobs:
           # sometimes 401 on the manifest HEAD before push. Don't block
           # the demo deploy on this; surface as a workflow warning so the
           # operator can fix it and rerun without losing this build.
-          if [[ -n "${QUAY_TOKEN:-}" ]]; then
+          if [[ -n "${QUAY_TOKEN:-}" && "${QUAY_SKIP:-}" != 1 ]]; then
             if ! push_to "quay.io"; then
               echo "::warning title=Quay push failed::Manifest push to quay.io did not succeed. GHCR and Docker Hub are up to date; the demo will still update. Fix the robot account permissions on quay.io and rerun if you need quay.io in sync. See docs/installation/docker.md for the registry list."
             fi
